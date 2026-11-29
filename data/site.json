@@ -14,7 +14,9 @@
     "large_webp": "img/banner-full.webp",
     "width": 2172,
     "height": 724,
-    "alt": "Committed Presentism: time, physics, and custodial truth. Banner showing past spacetime slices sealed into a ledger, a bright present slice, and quantum wave amplitudes beyond it."
+    "alt": "Committed Presentism: time, physics, and custodial truth. Banner showing past spacetime slices sealed into a ledger, a bright present slice, and quantum wave amplitudes beyond it.",
+    "link": "committed-presentism",
+    "caption": "Flagship: Committed Presentism: Quantum Mechanics, Becoming, and Historical Truth"
   },
   "tools_intro": "Work is done on Ubuntu under WSL2. Tools in regular use include:",
   "tools": [
@@ -156,5 +158,9 @@
     }
   ],
   "favicon": true,
-  "pdf_host": "zenodo"
+  "pdf_host": "zenodo",
+  "contact": {
+    "service": "web3forms",
+    "key": "3236d5bb-9134-45cb-92cc-3189f5526783"
+  }
 }

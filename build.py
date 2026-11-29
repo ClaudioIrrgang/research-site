@@ -79,10 +79,31 @@ def clean(desc):
     return re.sub(r"\s+</p>", "</p>", "".join(s.out)).strip()
 
 
+TEX_SYMBOLS = {"pm": "±", "times": "×", "cdot": "·", "le": "≤", "leq": "≤", "ge": "≥", "geq": "≥", "neq": "≠",
+               "ne": "≠", "approx": "≈", "sim": "~", "infty": "∞", "to": "→", "rightarrow": "→", "in": "∈",
+               "alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "varepsilon": "ε",
+               "theta": "θ", "lambda": "λ", "mu": "μ", "nu": "ν", "pi": "π", "rho": "ρ", "sigma": "σ",
+               "tau": "τ", "phi": "φ", "psi": "ψ", "omega": "ω", "Delta": "Δ", "Theta": "Θ", "Lambda": "Λ",
+               "Sigma": "Σ", "Phi": "Φ", "Psi": "Ψ", "Omega": "Ω", "langle": "⟨", "rangle": "⟩", "ldots": "…",
+               "dots": "…", "partial": "∂", "nabla": "∇", "sum": "Σ", "int": "∫", "hbar": "ħ"}
+
+
+def tex_to_text(tex):
+    """Readable plain text for a TeX formula (descriptions and JSON-LD; the page itself shows MathML)."""
+    s = re.sub(r"\\(?:mathrm|mathit|mathbf|text|textrm|operatorname|mathcal|mathbb)\s*\{([^{}]*)\}", r"\1", tex)
+    s = re.sub(r"\\(?:left|right|Big|big|quad|qquad|[,;!])", " ", s)
+    s = re.sub(r"\\([A-Za-z]+)", lambda m: TEX_SYMBOLS.get(m.group(1), m.group(1)), s)
+    s = s.replace("{", "").replace("}", "").replace("~", " ")
+    return re.sub(r"\s+", " ", s).strip()
+
+
 def plain(desc, n=None):
+    desc = re.sub(r'<math\b.*?<annotation encoding="application/x-tex">(.*?)</annotation>.*?</math>',
+                  lambda m: tex_to_text(html.unescape(m.group(1))), desc, flags=re.S)
     desc = re.sub(r"<annotation[^>]*>.*?</annotation>", "", desc, flags=re.S)
     t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", desc))).strip()
-    t = re.sub(r" ([.,;:!?)])", r"\1", t)      # tags around math leave a space before punctuation
+    t = re.sub(r" ([.,;:!?)\]])", r"\1", t)      # tags around math leave a space before punctuation
+    t = re.sub(r"([(\[]) ", r"\1", t)
     if n and len(t) > n:
         t = t[:n].rsplit(" ", 1)[0] + "…"
     return t
@@ -152,6 +173,17 @@ def save_cfg(root, cfg):
         raise SystemExit(f"write verification failed: {p}")
 
 
+def real_date(d):
+    if not DATE_RE.match(d or ""):
+        return False
+    try:
+        import datetime
+        datetime.date.fromisoformat(d)
+        return True
+    except ValueError:
+        return False
+
+
 def validate_cfg(cfg):
     """Return a list of configuration problems (empty = valid)."""
     errs = []
@@ -162,6 +194,9 @@ def validate_cfg(cfg):
         return errs
     if not cfg["base_url"].startswith("https://"):
         errs.append("base_url must start with https://")
+    c = cfg.get("contact")
+    if c is not None and (not isinstance(c, dict) or c.get("service") not in CONTACT_SERVICES or not c.get("key")):
+        errs.append("contact needs a service (web3forms or formspree) and a key")
     if cfg.get("pdf_host", "local") not in ("local", "zenodo"):
         errs.append("pdf_host must be 'local' or 'zenodo'")
     gids = [g["id"] for g in cfg["groups"]]
@@ -179,6 +214,10 @@ def validate_cfg(cfg):
             errs.append(f"bad slug: {s!r}")
         if p.get("group") not in gids:
             errs.append(f"{s}: unknown group {p.get('group')!r}")
+        if p.get("license") and p["license"] not in LICENSES:
+            errs.append(f"{s}: unknown license {p['license']!r} (known: {', '.join(sorted(LICENSES))})")
+        if p.get("url") and not p["url"].startswith("https://"):
+            errs.append(f"{s}: url must start with https://")
         src = p.get("source")
         if src == "zenodo":
             try:
@@ -186,10 +225,12 @@ def validate_cfg(cfg):
             except ValueError as e:
                 errs.append(f"{s}: {e}")
         elif src == "local":
-            for k in ("title", "date", "abstract_html"):
+            for k in ("title", "date"):
                 if not p.get(k):
                     errs.append(f"{s}: local paper needs {k}")
-            if p.get("date") and not DATE_RE.match(p["date"]):
+            if not p.get("abstract_html") and not p.get("tex"):
+                errs.append(f"{s}: local paper needs abstract_html (or a tex source)")
+            if p.get("date") and not real_date(p["date"]):
                 errs.append(f"{s}: date must be YYYY-MM-DD")
         else:
             errs.append(f"{s}: source must be 'zenodo' or 'local'")
@@ -262,20 +303,25 @@ def collect(root, cfg=None, include_hidden=False):
                 "orcids": {**owner_orcid(cfg),
                            **{c["name"]: c["orcid"] for c in md.get("creators", []) if c.get("orcid")}},
                 "landing": f"https://doi.org/{rec['conceptdoi']}",
+                "versions_url": (f"https://zenodo.org/search?q=parent.id%3A{rec['conceptrecid']}"
+                                 "&f=allversions%3Atrue") if rec.get("conceptrecid") else "",
                 "extras": [f["key"] for f in rec["files"] if not f["key"].lower().endswith(".pdf")],
                 "zenodo": True,
             }
         else:
             base = {
                 "title": p["title"], "date": p["date"], "version": p.get("version", ""),
-                "doi": p.get("doi", ""), "description": p["abstract_html"],
+                "doi": p.get("doi", ""), "description": p.get("abstract_html", ""),
                 "keywords": p.get("keywords", []), "license": p.get("license", ""),
                 "authors": p.get("authors") or [cfg["citation_name"]],
                 "orcids": owner_orcid(cfg),
                 "landing": f"https://doi.org/{p['doi']}" if p.get("doi") else (p.get("url") or ""),
                 "extras": [], "zenodo": False,
             }
-        for k in ("title", "keywords", "license"):              # per-paper overrides
+        base["citation_title"] = base["title"]              # what Scholar matches against the PDF
+        if p.get("title") and p["source"] == "zenodo":
+            base["title"] = p["title"]                      # display title only
+        for k in ("keywords", "license"):                   # per-paper overrides
             if p.get(k) and p["source"] == "zenodo":
                 base[k] = p[k]
         if p.get("abstract_html") and p["source"] == "zenodo":
@@ -283,13 +329,14 @@ def collect(root, cfg=None, include_hidden=False):
         base.update(slug=p["slug"], group=p["group"], order=p.get("order"),
                     hidden=bool(p.get("hidden")), banner=p.get("banner"))
         tex = load_tex(root, p["slug"])
-        if tex.get("abstract_html") and not p.get("abstract_html"):
+        if tex.get("abstract_html") and not p.get("abstract_override"):
             # generated by pandoc from the author's own .tex (MathML, links): kept as is
             base["abstract_html"] = tex["abstract_html"]
             base["abstract_txt"] = plain(tex["abstract_html"])
         else:
             base["abstract_html"] = clean(base["description"])
             base["abstract_txt"] = plain(base["description"])
+        base["tex_warnings"] = tex.get("warnings", [])
         base["references_html"] = tex.get("references_html", "")
         base["references"] = tex.get("references", [])
         papers.append(base)
@@ -323,7 +370,7 @@ def _neg_date(d):
 
 
 # ================================================================ rendering
-def page(cfg, title, body, rel, head_extra="", desc="", canonical=""):
+def page(cfg, title, body, rel, head_extra="", desc="", canonical="", prev=None, nxt=None):
     foot = [esc(cfg["name"])]
     if cfg.get("orcid"):
         foot.append(f'<a href="https://orcid.org/{cfg["orcid"]}">ORCID {cfg["orcid"]}</a>')
@@ -340,7 +387,7 @@ def page(cfg, title, body, rel, head_extra="", desc="", canonical=""):
 {style_tag(cfg, rel)}
 {favicon_tags(cfg, rel)}{head_extra}</head>
 <body>
-<header class="site"><a href="{rel}index.html">{esc(cfg['name'])}</a><span>{esc(cfg.get('tagline', 'Research papers'))}</span></header>
+<header class="site">{header_nav(cfg, rel)}{prevnext(prev, nxt)}</header>
 <main>
 {body}
 </main>
@@ -366,6 +413,59 @@ def favicon_tags(cfg, rel):
     return (f'<link rel="icon" href="{rel}favicon.ico" sizes="48x48">\n'
             f'<link rel="icon" href="{rel}img/favicon.svg" type="image/svg+xml">\n'
             f'<link rel="apple-touch-icon" href="{rel}img/apple-touch-icon.png">\n')
+
+
+PLACEHOLDER_KEY = "REPLACE-WITH-YOUR-KEY"
+CONTACT_SERVICES = {
+    "web3forms": {"action": "https://api.web3forms.com/submit", "key_field": "access_key", "honeypot": "botcheck"},
+    "formspree": {"action": "https://formspree.io/f/{key}", "key_field": "", "honeypot": "_gotcha"},
+}
+
+
+def header_nav(cfg, rel):
+    """The one bar at the top of every page: [All papers] [Contact Author] on the left."""
+    links = f'<a href="{rel}index.html">All papers</a>'
+    if cfg.get("contact"):
+        links += f'<a href="{rel}contact/index.html">Contact Author</a>'
+    return f'<nav class="top">{links}</nav>'
+
+
+def prevnext(prev, nxt):
+    """Right side of the bar on paper pages: compact Previous / Next (full titles on hover)."""
+    side = ""
+    if prev:
+        side += f'<a rel="prev" href="../{prev["slug"]}/index.html" title="{esc(prev["title"])}">← Previous</a>'
+    if prev and nxt:
+        side += " · "
+    if nxt:
+        side += f'<a rel="next" href="../{nxt["slug"]}/index.html" title="{esc(nxt["title"])}">Next →</a>'
+    return f'<span class="pn">{side}</span>' if side else ""
+
+
+def contact_page(cfg, papers):
+    """A form that a mail-forwarding service delivers to the author: no address appears on the site."""
+    c = cfg["contact"]
+    svc = CONTACT_SERVICES[c["service"]]
+    action = svc["action"].replace("{key}", c["key"])
+    hidden = f'<input type="hidden" name="{svc["key_field"]}" value="{esc(c["key"])}">\n' if svc["key_field"] else ""
+    hidden += f'<input type="hidden" name="from_name" value="{esc(cfg["name"])} website">\n'
+    options = '<option value="">General enquiry</option>' + "".join(
+        f'<option>Comment on: {esc(p["title"])}</option>' for p in papers)
+    body = f"""<article>
+<h1>Contact the author</h1>
+<p>Questions, comments on a paper, or corrections are welcome. Messages are forwarded to {esc(cfg['name'])}.</p>
+<form class="contact" action="{esc(action)}" method="POST">
+{hidden}<input type="checkbox" name="{svc['honeypot']}" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Your email<input name="email" type="email" required autocomplete="email"></label>
+<label>Subject<select name="subject" id="subject">{options}</select></label>
+<label>Message<textarea name="message" rows="8" required></textarea></label>
+<button class="btn" type="submit">Send</button>
+</form>
+<script>var s=new URLSearchParams(location.search).get("paper");if(s){{var o=document.getElementById("subject").options;for(var i=0;i<o.length;i++)if(o[i].text==="Comment on: "+s)o[i].selected=true;}}</script>
+</article>"""
+    base = cfg["base_url"].rstrip("/")
+    return page(cfg, f"Contact | {cfg['name']}", body, "../", "", f"Contact {cfg['name']}.", base + "/contact/")
 
 
 def lic_line(p):
@@ -418,7 +518,13 @@ def banner_html(b, prefix=""):
         src = (f'<source type="image/webp" srcset="{prefix}{b["small_webp"]} 1200w, '
                f'{prefix}{b["large_webp"]} {w}w" {sizes}>')
         img = f"<picture>{src}{img}</picture>"
-    return f'<figure class="banner">{img}</figure>\n'
+    if b.get("link"):                             # a flagship banner opens its paper
+        img = f'<a href="{prefix}papers/{b["link"]}/index.html">{img}</a>'
+    cap = f'<figcaption>{esc(b["caption"])}</figcaption>' if b.get("caption") else ""
+    if cap and b.get("link"):
+        cap = (f'<figcaption><a href="{prefix}papers/{b["link"]}/index.html">'
+               f'{esc(b["caption"])}</a></figcaption>')
+    return f'<figure class="banner">{img}{cap}</figure>\n'
 
 
 def minify_css(css):
@@ -449,7 +555,8 @@ def paper_page(cfg, p, prev=None, nxt=None):
     pname = pdf_name(cfg, p["slug"])
     pdf_url = url + pname
     y, m, d = p["date"].split("-")
-    meta = [("citation_title", p["title"])]
+    real = p.get("citation_title") or p["title"]
+    meta = [("citation_title", real)]
     for a in p["authors"]:
         meta.append(("citation_author", a))
         if p["orcids"].get(a):
@@ -470,7 +577,7 @@ def paper_page(cfg, p, prev=None, nxt=None):
             person["sameAs"] = f"https://orcid.org/{p['orcids'][a]}"
         people.append(person)
     ld = {"@context": "https://schema.org", "@type": "ScholarlyArticle",
-          "headline": p["title"][:110], "name": p["title"],
+          "headline": real[:110], "name": real,
           "author": people[0] if len(people) == 1 else people,
           "datePublished": p["date"], "abstract": p["abstract_txt"],
           "keywords": ", ".join(p["keywords"])}
@@ -485,19 +592,26 @@ def paper_page(cfg, p, prev=None, nxt=None):
         ld["encoding"] = {"@type": "MediaObject", "contentUrl": pdf_url, "encodingFormat": "application/pdf"}
     head = "".join(f'<meta name="{k}" content="{esc(v)}">\n' for k, v in meta)
     head += f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+    og = [("og:type", "article"), ("og:url", url), ("og:title", p["title"]),
+          ("og:description", plain(p["abstract_txt"], 200)), ("og:site_name", cfg["name"])]
+    if cfg.get("banner"):
+        og.append(("og:image", f"{base}/{cfg['banner']['large']}"))
+    head += "".join(f'<meta property="{k}" content="{esc(v)}">\n' for k, v in og)
+    head += f'<meta name="twitter:card" content="{"summary_large_image" if cfg.get("banner") else "summary"}">\n'
 
     key = surname(p["authors"][0]) + y + p["slug"].split("-")[0]
-    bib = f"@misc{{{key},\n  author    = {{{' and '.join(p['authors'])}}},\n  title     = {{{p['title']}}},\n  year      = {{{y}}},\n"
+    bib = f"@misc{{{key},\n  author    = {{{' and '.join(p['authors'])}}},\n  title     = {{{real}}},\n  year      = {{{y}}},\n"
     if p["zenodo"]:
         bib += "  publisher = {Zenodo},\n"
     if p["doi"]:
         bib += f"  doi       = {{{p['doi']}}},\n  url       = {{https://doi.org/{p['doi']}}}\n}}"
     else:
         bib += f"  url       = {{{url}}}\n}}"
-    apa = f"{esc(apa_authors(p['authors']))} ({y}). <em>{esc(p['title'])}</em>."
+    apa = f"{esc(apa_authors(p['authors']))} ({y}). <em>{esc(real)}</em>."
     if p["zenodo"]:
         apa += " Zenodo."
-    apa += f" https://doi.org/{p['doi']}" if p["doi"] else f" {url}"
+    target = f"https://doi.org/{p['doi']}" if p["doi"] else url
+    apa += f' <a href="{target}">{target}</a>'
 
     if hosts_pdf(cfg, p):
         actions = f'<a class="btn" href="{pname}">Download PDF</a>'
@@ -517,20 +631,31 @@ def paper_page(cfg, p, prev=None, nxt=None):
     kw = f"<h2>Keywords</h2>\n<p class=\"kw\">{', '.join(esc(k) for k in p['keywords'])}</p>\n" if p["keywords"] else ""
     byline = ", ".join(esc(display_name(a)) for a in p["authors"])
     body = f"""<article>
-<p class="crumb"><a href="../../index.html">All papers</a></p>
 {banner_html(p['banner'])}<h1>{esc(p['title'])}</h1>
-<p class="byline">{byline} · {p['date']}{(' · ' + esc(p['version'])) if p['version'] else ''}</p>
-<p class="actions">{actions}</p>
+<p class="byline">{byline} · {p['date']}{(' · ' + esc(p['version'])) if p['version'] else ''}{versions_link(p)}</p>
+<p class="actions">{actions}{comment_link(cfg, p)}</p>
 <h2>Abstract</h2>
 {p['abstract_html']}
 {extras}
 <h2>Cite</h2>
 <p class="cite">{apa}</p>
+<button class="copy" type="button" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent);this.textContent='Copied'">Copy BibTeX</button>
 <pre class="bib">{esc(bib)}</pre>
 {note}{refs_html(p)}{lic}{kw}</article>
 {pager_html(prev, nxt)}"""
     return page(cfg, f"{p['title']} | {cfg['name']}", body, "../../", head,
-                plain(p["abstract_txt"], 300), url)
+                plain(p["abstract_txt"], 300), url, prev, nxt)
+
+
+def comment_link(cfg, p):
+    if not cfg.get("contact"):
+        return ""
+    q = urllib.parse.quote(p["title"])
+    return f'\n<a class="btn alt" href="../../contact/index.html?paper={q}">Comment on this paper</a>'
+
+
+def versions_link(p):
+    return f' · <a href="{p["versions_url"]}">all versions</a>' if p.get("versions_url") else ""
 
 
 def refs_html(p):
@@ -547,10 +672,12 @@ def home_page(cfg, papers):
         for p in papers:
             if p["group"] != g["id"]:
                 continue
-            links = (f'<a href="papers/{p["slug"]}/{pdf_name(cfg, p["slug"])}">PDF</a>' if hosts_pdf(cfg, p)
-                     else f'<a href="{p["landing"]}">PDF on Zenodo</a>')
-            if p["doi"]:
-                links += f' · <a href="https://doi.org/{p["doi"]}">DOI {p["doi"]}</a>'
+            if hosts_pdf(cfg, p):
+                links = f'<a href="papers/{p["slug"]}/{pdf_name(cfg, p["slug"])}">PDF</a>'
+                if p["doi"]:
+                    links += f' · <a href="https://doi.org/{p["doi"]}">DOI {p["doi"]}</a>'
+            else:                                 # the DOI is the Zenodo link: one link, DOI shown as text
+                links = f'<a href="{p["landing"]}">PDF on Zenodo</a>' + (f' · DOI {p["doi"]}' if p["doi"] else "")
             items += (f'<li><a class="t" href="papers/{p["slug"]}/index.html">{esc(p["title"])}</a>\n'
                       f'<span class="m">{p["date"][:4]} · {links}</span>\n'
                       f'<details class="abs"><summary>Abstract</summary>{p["abstract_html"]}</details></li>\n')
@@ -583,8 +710,38 @@ def home_page(cfg, papers):
 
 
 # ================================================================ build
-def build(root):
+CONTENT_KEYS = ("title", "citation_title", "abstract_html", "references_html", "authors", "doi", "date",
+                "version", "keywords", "license", "extras")
+
+
+def page_lastmods(root, papers, today):
+    """Sitemap <lastmod> per paper: the build date when the page's CONTENT changed since the last build,
+    else the date already recorded (first build: the publication date). State in data/pagestate.json."""
+    import hashlib
+    f = Path(root) / "data" / "pagestate.json"
+    state = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    out, new = {}, {}
+    for p in papers:
+        h = hashlib.sha256(json.dumps([p.get(k) for k in CONTENT_KEYS], sort_keys=True,
+                                      ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
+        old = state.get(p["slug"])
+        if old is None:
+            lm = p["date"]
+        elif old.get("hash") != h:
+            lm = today
+        else:
+            lm = old.get("lastmod", p["date"])
+        out[p["slug"]] = max(lm, p["date"])
+        new[p["slug"]] = {"hash": h, "lastmod": out[p["slug"]]}
+    if new != state:
+        f.write_text(json.dumps(new, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return out
+
+
+def build(root, today=None):
     """Regenerate docs/ from data/. Returns the number of paper pages written."""
+    import datetime
+    today = today or datetime.date.today().isoformat()
     root = Path(root)
     cfg = load_cfg(root)
     errs = validate_cfg(cfg)
@@ -621,11 +778,15 @@ def build(root):
         (d / "index.html").write_text(paper_page(cfg, p, prev, nxt), encoding="utf-8")
 
     (docs / "index.html").write_text(home_page(cfg, papers), encoding="utf-8")
+    if cfg.get("contact"):
+        (docs / "contact").mkdir()
+        (docs / "contact" / "index.html").write_text(contact_page(cfg, order), encoding="utf-8")
     (docs / "404.html").write_text(
         page(cfg, "Not found", '<h1>Page not found</h1><p><a href="/">All papers</a></p>', "/", "", "", base + "/"),
         encoding="utf-8")
-    urls = [(base + "/", max(p["date"] for p in papers))] + \
-           [(f"{base}/papers/{p['slug']}/", p["date"]) for p in papers]
+    lastmod = page_lastmods(root, papers, today)
+    urls = [(base + "/", max(lastmod.values()))] + \
+           [(f"{base}/papers/{p['slug']}/", lastmod[p["slug"]]) for p in papers]
     sm = "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
     (docs / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -699,8 +860,15 @@ def check(root):
                 head = f.read_bytes()
                 if not head.startswith(b"%PDF"):
                     probs.append(f"{p['slug']}: PDF file is not a PDF")
+                if not re.search(rb"/Type\s*/Page[^s]", head):
+                    probs.append(f"{p['slug']}: PDF has no pages")
                 if len(head) > MAX_PDF_BYTES:
                     probs.append(f"{p['slug']}: PDF exceeds 5MB ({len(head)} bytes)")
+        for w in p.get("tex_warnings", []):
+            if w.startswith("unresolved reference"):
+                probs.append(f"{p['slug']}: {w}")
+        if re.search(r"\\(begin|end|cite|cref|ref|emph|textit)\b|\$[^$<]+\$", p["abstract_html"]):
+            probs.append(f"{p['slug']}: abstract contains raw LaTeX (take it from the .tex with `sitectl tex`)")
         if "<h2>Abstract</h2>" not in t:
             probs.append(f"{p['slug']}: abstract not visible on page")
         if f'<link rel="canonical" href="{url}">' not in t:
@@ -720,6 +888,11 @@ def check(root):
                 probs.append(f"{p['slug']}: hidden but its page exists")
             if f"/papers/{p['slug']}/" in sitemap:
                 probs.append(f"{p['slug']}: hidden but in sitemap")
+    if cfg.get("contact"):
+        if not (docs / "contact" / "index.html").exists():
+            probs.append("contact page missing")
+        if cfg["contact"]["key"] == PLACEHOLDER_KEY:
+            probs.append("contact form has no real key yet (sitectl contact --service ... --key ...)")
     known = {p["slug"] for p in visible}
     if (docs / "papers").is_dir():
         for d in sorted((docs / "papers").iterdir()):
