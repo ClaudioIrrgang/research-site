@@ -636,13 +636,11 @@ def paper_page(cfg, p, prev=None, nxt=None):
             actions += f'\n<a class="btn alt" href="{p["landing"]}">Zenodo record</a>'
     else:
         actions = f'<a class="btn" href="{p["landing"]}"{track(cfg, "zenodo: " + p["slug"])}>PDF on Zenodo</a>'
-    if p["doi"]:
-        actions += f'\n<span class="doi">DOI <a href="https://doi.org/{p["doi"]}">{p["doi"]}</a></span>'
     extras = ""
     if p["extras"]:
         extras = (f'<p class="note">Supplementary files ({esc(", ".join(p["extras"]))}) '
                   f'are on <a href="{p["landing"]}">Zenodo</a>.</p>')
-    note = ('<p class="note">The DOI above covers all versions and always resolves to the latest.</p>\n'
+    note = ('<p class="note">The DOI in the citation covers all versions and always resolves to the latest.</p>\n'
             if p["zenodo"] else "")
     lic = f"<h2>License</h2>\n<p class=\"cite\">{lic_line(p)}</p>\n" if p["license"] else ""
     kw = f"<h2>Keywords</h2>\n<p class=\"kw\">{', '.join(esc(k) for k in p['keywords'])}</p>\n" if p["keywords"] else ""
