@@ -62,7 +62,7 @@ Two things. A real path through spacetime that loops back to its own starting po
 Never. A statement about the past can lose its truth value, and a statement about the future can gain one as things happen. Once a statement is true or false (determinate), it never flips. Within one domain of common origin, what was true or false at one present never contradicts what was true or false at another.
 
 **How does this differ from the block universe?**
-The block universe holds that past, present, and future are all equally real. Under the same laws, it settles every past statement by the one history that actually happened. CP gives the same answer wherever it gives one. The two part ways only where the possible histories disagree, so that the present alone cannot settle the question.
+The block universe holds that past, present, and future are all equally real. Under the same laws, it settles every past statement by the one history that actually happened. Whenever CP says a past statement is true or false, it agrees with the block universe. The two part ways only where the possible histories disagree and the present alone cannot settle the question. There, CP gives no answer at all.
 
 **Can an experiment tell the two apart?**
 Not with the version of CP that the paper builds. With no collapse, and with spacetime held fixed, both predict the same odds for every measurement we can make. They differ about what exists. A realization with collapse would make its own predictions, departing from quantum mechanics as its collapse rule dictates.
