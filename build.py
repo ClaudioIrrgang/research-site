@@ -1,0 +1,728 @@
+#!/usr/bin/env python3
+"""Static research-paper site engine (Google Scholar ready). The canonical copy lives with the
+site-management tooling; each site carries an identical copy as <site>/build.py so it builds standalone.
+
+    python3 build.py            build docs/ from data/
+    python3 build.py --refresh  fetch latest Zenodo versions (metadata + PDF), then build
+    python3 build.py --check    validate docs/ against the Scholar/SEO rules (exit 1 on problems)
+
+Site layout (all paths relative to this file):
+    data/site.json        configuration: identity, bio, groups, papers, banner, tools
+    data/zenodo/<slug>.json  cached Zenodo record (latest version) per Zenodo paper
+    data/pdf/<slug>.pdf   the PDF served for each paper (Zenodo download or local file)
+    data/img/             images (banner copies), copied to docs/img/
+    data/static/          files copied verbatim to the docs root (e.g. google*.html)
+    style.css             copied to docs/style.css
+    docs/                 OUTPUT ONLY. Regenerated on every build; never edit by hand.
+"""
+import html
+import json
+import re
+import shutil
+import sys
+import urllib.parse
+import urllib.request
+from html.parser import HTMLParser
+from pathlib import Path
+
+ZENODO_API = "https://zenodo.org/api"
+MAX_PDF_BYTES = 5 * 1024 * 1024          # Google Scholar: each file must not exceed 5MB
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+ZENODO_DOI_RE = re.compile(r"^10\.5281/zenodo\.(\d+)$")
+
+LICENSES = {
+    "cc-by-4.0": ("Creative Commons Attribution 4.0 International (CC BY 4.0)",
+                  "https://creativecommons.org/licenses/by/4.0/"),
+    "cc-by-sa-4.0": ("Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+                     "https://creativecommons.org/licenses/by-sa/4.0/"),
+    "cc-by-nc-4.0": ("Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
+                     "https://creativecommons.org/licenses/by-nc/4.0/"),
+    "cc0-1.0": ("Creative Commons Zero v1.0 Universal (CC0 1.0)",
+                "https://creativecommons.org/publicdomain/zero/1.0/"),
+}
+LICENSE_TERMS = {
+    "cc-by-4.0": "You may copy, redistribute, and adapt the papers for any purpose, including "
+                 "commercially, provided you give appropriate credit (cite the paper and its DOI), "
+                 "link to the license, and indicate if changes were made.",
+}
+
+
+# ================================================================ small helpers
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+class _Sanitizer(HTMLParser):
+    """Keep only a few inline/paragraph tags; drop every attribute and every other tag."""
+    OK = {"p", "em", "strong", "i", "b", "sub", "sup", "br"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.OK:
+            self.out.append(f"<{tag}>")
+
+    def handle_endtag(self, tag):
+        if tag in self.OK and tag != "br":
+            self.out.append(f"</{tag}>")
+
+    def handle_data(self, data):
+        self.out.append(html.escape(data.replace("\xa0", " "), quote=False))
+
+
+def clean(desc):
+    s = _Sanitizer()
+    s.feed(desc)
+    return re.sub(r"\s+</p>", "</p>", "".join(s.out)).strip()
+
+
+def plain(desc, n=None):
+    desc = re.sub(r"<annotation[^>]*>.*?</annotation>", "", desc, flags=re.S)
+    t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", desc))).strip()
+    t = re.sub(r" ([.,;:!?)])", r"\1", t)      # tags around math leave a space before punctuation
+    if n and len(t) > n:
+        t = t[:n].rsplit(" ", 1)[0] + "…"
+    return t
+
+
+def display_name(citation_name):
+    """'Irrgang, Claudio' -> 'Claudio Irrgang'; a name without a comma is returned unchanged."""
+    if "," not in citation_name:
+        return citation_name.strip()
+    last, first = citation_name.split(",", 1)
+    return f"{first.strip()} {last.strip()}"
+
+
+def apa_name(citation_name):
+    """'Irrgang, Claudio Maria' -> 'Irrgang, C. M.'"""
+    if "," not in citation_name:
+        return citation_name.strip()
+    last, first = citation_name.split(",", 1)
+    initials = " ".join(w[0] + "." for w in re.split(r"[\s-]+", first.strip()) if w)
+    return f"{last.strip()}, {initials}"
+
+
+def apa_authors(names):
+    a = [apa_name(n) for n in names]
+    if len(a) == 1:
+        return a[0]
+    return ", ".join(a[:-1]) + ", & " + a[-1]
+
+
+def surname(citation_name):
+    return re.sub(r"\W", "", citation_name.split(",")[0].lower())
+
+
+def hosts_pdf(cfg, p):
+    """Whether the site serves this paper's PDF itself. With "pdf_host": "zenodo" a Zenodo paper's PDF
+    is only on Zenodo (so Zenodo counts every view and download); local papers are always hosted."""
+    return not (p.get("zenodo") and cfg.get("pdf_host") == "zenodo")
+
+
+def pdf_name(cfg, slug):
+    return f"{surname(cfg['citation_name'])}-{slug}.pdf"
+
+
+def zenodo_recid(doi):
+    m = ZENODO_DOI_RE.match(doi or "")
+    if not m:
+        raise ValueError(f"not a Zenodo DOI: {doi!r}")
+    return m.group(1)
+
+
+def fetch_url(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "research-site-builder"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.read()
+
+
+# ================================================================ config
+def load_cfg(root):
+    return json.loads((Path(root) / "data" / "site.json").read_text(encoding="utf-8"))
+
+
+def save_cfg(root, cfg):
+    p = Path(root) / "data" / "site.json"
+    txt = json.dumps(cfg, indent=2, ensure_ascii=False) + "\n"
+    p.write_text(txt, encoding="utf-8")
+    if p.read_text(encoding="utf-8") != txt:          # NTFS/9P guard: verify the write
+        raise SystemExit(f"write verification failed: {p}")
+
+
+def validate_cfg(cfg):
+    """Return a list of configuration problems (empty = valid)."""
+    errs = []
+    for k in ("base_url", "name", "citation_name", "groups", "papers"):
+        if k not in cfg:
+            errs.append(f"missing key: {k}")
+    if errs:
+        return errs
+    if not cfg["base_url"].startswith("https://"):
+        errs.append("base_url must start with https://")
+    if cfg.get("pdf_host", "local") not in ("local", "zenodo"):
+        errs.append("pdf_host must be 'local' or 'zenodo'")
+    gids = [g["id"] for g in cfg["groups"]]
+    if len(gids) != len(set(gids)):
+        errs.append("duplicate group id")
+    slugs = [p.get("slug", "") for p in cfg["papers"]]
+    for s in sorted({s for s in slugs if slugs.count(s) > 1}):
+        errs.append(f"duplicate slug: {s}")
+    dois = [p["doi"] for p in cfg["papers"] if p.get("doi")]
+    for d in sorted({d for d in dois if dois.count(d) > 1}):
+        errs.append(f"duplicate doi: {d}")
+    for p in cfg["papers"]:
+        s = p.get("slug", "")
+        if not SLUG_RE.match(s):
+            errs.append(f"bad slug: {s!r}")
+        if p.get("group") not in gids:
+            errs.append(f"{s}: unknown group {p.get('group')!r}")
+        src = p.get("source")
+        if src == "zenodo":
+            try:
+                zenodo_recid(p.get("doi"))
+            except ValueError as e:
+                errs.append(f"{s}: {e}")
+        elif src == "local":
+            for k in ("title", "date", "abstract_html"):
+                if not p.get(k):
+                    errs.append(f"{s}: local paper needs {k}")
+            if p.get("date") and not DATE_RE.match(p["date"]):
+                errs.append(f"{s}: date must be YYYY-MM-DD")
+        else:
+            errs.append(f"{s}: source must be 'zenodo' or 'local'")
+    return errs
+
+
+# ================================================================ Zenodo
+def refresh(root, fetch=fetch_url, slugs=None):
+    """Fetch the latest version of each Zenodo paper. Returns [(slug, old_version, new_version)]."""
+    root = Path(root)
+    cfg = load_cfg(root)
+    (root / "data" / "zenodo").mkdir(parents=True, exist_ok=True)
+    (root / "data" / "pdf").mkdir(parents=True, exist_ok=True)
+    changes = []
+    for p in cfg["papers"]:
+        if p["source"] != "zenodo" or (slugs and p["slug"] not in slugs):
+            continue
+        cache = root / "data" / "zenodo" / f"{p['slug']}.json"
+        old = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else None
+        raw = fetch(f"{ZENODO_API}/records/{zenodo_recid(p['doi'])}/versions/latest")
+        rec = json.loads(raw)
+        if rec.get("conceptdoi") != p["doi"]:
+            raise SystemExit(f"{p['slug']}: Zenodo returned concept {rec.get('conceptdoi')}, expected {p['doi']}")
+        pdfs = [f for f in rec["files"] if f["key"].lower().endswith(".pdf")]
+        if not pdfs:
+            raise SystemExit(f"{p['slug']}: the Zenodo record has no PDF")
+        if cfg.get("pdf_host") != "zenodo":
+            pdf = fetch(pdfs[0]["links"]["self"])
+            if not pdf.startswith(b"%PDF"):
+                raise SystemExit(f"{p['slug']}: downloaded file is not a PDF")
+            (root / "data" / "pdf" / f"{p['slug']}.pdf").write_bytes(pdf)
+        cache.write_bytes(raw)
+        changes.append((p["slug"], old["metadata"].get("version", "") if old else None,
+                        rec["metadata"].get("version", "")))
+    return changes
+
+
+def unlisted(root, fetch=fetch_url):
+    """Zenodo records matching the site's zenodo_query whose concept DOI is not in site.json."""
+    cfg = load_cfg(root)
+    if not cfg.get("zenodo_query"):
+        return []
+    known = {p.get("doi") for p in cfg["papers"]}
+    url = f"{ZENODO_API}/records?" + urllib.parse.urlencode({"q": cfg["zenodo_query"], "size": 25})
+    hits = json.loads(fetch(url))["hits"]["hits"]
+    return [(h["conceptdoi"], h["metadata"]["title"]) for h in hits if h["conceptdoi"] not in known]
+
+
+# ================================================================ collect
+def collect(root, cfg=None, include_hidden=False):
+    """Merge site.json entries with cached Zenodo metadata into display records."""
+    root = Path(root)
+    cfg = cfg or load_cfg(root)
+    papers = []
+    for p in cfg["papers"]:
+        if p.get("hidden") and not include_hidden:
+            continue
+        if p["source"] == "zenodo":
+            cache = root / "data" / "zenodo" / f"{p['slug']}.json"
+            if not cache.exists():
+                raise SystemExit(f"{p['slug']}: no Zenodo cache (run with --refresh)")
+            rec = json.loads(cache.read_text(encoding="utf-8"))
+            md = rec["metadata"]
+            base = {
+                "title": md["title"], "date": md["publication_date"],
+                "version": md.get("version", ""), "doi": rec["conceptdoi"],
+                "description": md["description"], "keywords": md.get("keywords", []),
+                "license": md.get("license", {}).get("id", ""),
+                "authors": [c["name"] for c in md.get("creators", [])] or [cfg["citation_name"]],
+                "orcids": {**owner_orcid(cfg),
+                           **{c["name"]: c["orcid"] for c in md.get("creators", []) if c.get("orcid")}},
+                "landing": f"https://doi.org/{rec['conceptdoi']}",
+                "extras": [f["key"] for f in rec["files"] if not f["key"].lower().endswith(".pdf")],
+                "zenodo": True,
+            }
+        else:
+            base = {
+                "title": p["title"], "date": p["date"], "version": p.get("version", ""),
+                "doi": p.get("doi", ""), "description": p["abstract_html"],
+                "keywords": p.get("keywords", []), "license": p.get("license", ""),
+                "authors": p.get("authors") or [cfg["citation_name"]],
+                "orcids": owner_orcid(cfg),
+                "landing": f"https://doi.org/{p['doi']}" if p.get("doi") else (p.get("url") or ""),
+                "extras": [], "zenodo": False,
+            }
+        for k in ("title", "keywords", "license"):              # per-paper overrides
+            if p.get(k) and p["source"] == "zenodo":
+                base[k] = p[k]
+        if p.get("abstract_html") and p["source"] == "zenodo":
+            base["description"] = p["abstract_html"]
+        base.update(slug=p["slug"], group=p["group"], order=p.get("order"),
+                    hidden=bool(p.get("hidden")), banner=p.get("banner"))
+        tex = load_tex(root, p["slug"])
+        if tex.get("abstract_html") and not p.get("abstract_html"):
+            # generated by pandoc from the author's own .tex (MathML, links): kept as is
+            base["abstract_html"] = tex["abstract_html"]
+            base["abstract_txt"] = plain(tex["abstract_html"])
+        else:
+            base["abstract_html"] = clean(base["description"])
+            base["abstract_txt"] = plain(base["description"])
+        base["references_html"] = tex.get("references_html", "")
+        base["references"] = tex.get("references", [])
+        papers.append(base)
+    # explicit order first (ascending), then newest first, then slug for stability
+    papers.sort(key=lambda x: (x["order"] is None, x["order"] or 0, _neg_date(x["date"]), x["slug"]))
+    return papers
+
+
+def load_tex(root, slug):
+    """data/tex/<slug>.json written by the skill's texsrc.sync; {} when absent."""
+    f = Path(root) / "data" / "tex" / f"{slug}.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def citation_reference(r):
+    """One Highwire citation_reference value for a cited work."""
+    parts = [("citation_title", r.get("title"))]
+    parts += [("citation_author", a) for a in r.get("authors", [])]
+    parts += [("citation_publication_date", r.get("year")), ("citation_journal_title", r.get("journal")),
+              ("citation_doi", r.get("doi"))]
+    return "; ".join(f"{k}={str(v).replace(';', ',')}" for k, v in parts if v)
+
+
+def owner_orcid(cfg):
+    """The site owner's ORCID, keyed by their citation name (fallback when Zenodo omits it)."""
+    return {cfg["citation_name"]: cfg["orcid"]} if cfg.get("orcid") else {}
+
+
+def _neg_date(d):
+    return tuple(-int(x) for x in d.split("-"))
+
+
+# ================================================================ rendering
+def page(cfg, title, body, rel, head_extra="", desc="", canonical=""):
+    foot = [esc(cfg["name"])]
+    if cfg.get("orcid"):
+        foot.append(f'<a href="https://orcid.org/{cfg["orcid"]}">ORCID {cfg["orcid"]}</a>')
+    if cfg.get("zenodo_query"):
+        foot.append(f'<a href="https://zenodo.org/search?q={urllib.parse.quote(cfg["zenodo_query"])}">Zenodo</a>')
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{esc(canonical)}">
+{style_tag(cfg, rel)}
+{favicon_tags(cfg, rel)}{head_extra}</head>
+<body>
+<header class="site"><a href="{rel}index.html">{esc(cfg['name'])}</a><span>{esc(cfg.get('tagline', 'Research papers'))}</span></header>
+<main>
+{body}
+</main>
+<footer>
+<p>{' · '.join(foot)}</p>
+</footer>
+</body>
+</html>
+"""
+
+
+def style_tag(cfg, rel):
+    """Inline the stylesheet when the build supplied it (saves a render-blocking request)."""
+    if cfg.get("_css"):
+        return f"<style>{cfg['_css']}</style>"
+    return f'<link rel="stylesheet" href="{rel}style.css">'
+
+
+def favicon_tags(cfg, rel):
+    """Browser-tab and home-screen icons (files written by `sitectl favicon`)."""
+    if not cfg.get("favicon"):
+        return ""
+    return (f'<link rel="icon" href="{rel}favicon.ico" sizes="48x48">\n'
+            f'<link rel="icon" href="{rel}img/favicon.svg" type="image/svg+xml">\n'
+            f'<link rel="apple-touch-icon" href="{rel}img/apple-touch-icon.png">\n')
+
+
+def lic_line(p):
+    name, url = LICENSES.get(p["license"], (p["license"], ""))
+    return f'<a href="{url}" rel="license">{esc(name)}</a>' if url else esc(name)
+
+
+def license_html(cfg, papers):
+    by = {}
+    for p in papers:
+        if p["license"]:
+            by.setdefault(p["license"], []).append(p)
+    if not by:
+        return ""
+    terms = {**LICENSE_TERMS, **cfg.get("license_terms", {})}
+    parts = []
+    for lic, ps in by.items():
+        name, url = LICENSES.get(lic, (lic, ""))
+        if len(by) == 1 and len(ps) == len(papers):
+            who = "All papers on this site are"
+        else:
+            who = ", ".join(esc(p["title"]) for p in ps) + (" is" if len(ps) == 1 else " are")
+        link = f'<a href="{url}" rel="license">{esc(name)}</a>' if url else esc(name)
+        parts.append(f"<p>{who} licensed under the {link}. {esc(terms.get(lic, ''))}</p>")
+    parts.append('<p class="note">' + esc(cfg.get(
+        "license_note", "The license of each paper is also stated on its page and its Zenodo record. "
+                        "Supplementary files on Zenodo carry the license of their record.")) + "</p>")
+    return "<h2>License</h2>\n" + "\n".join(parts)
+
+
+def tools_html(cfg):
+    if not cfg.get("tools"):
+        return ""
+    rows = "".join(f"<dt>{esc(t['group'])}</dt><dd>{esc(', '.join(t['items']))}</dd>\n"
+                   for t in cfg["tools"])
+    return (f'<h2>Tools</h2>\n<p class="note">{esc(cfg.get("tools_intro", ""))}</p>\n'
+            f'<dl class="tools">\n{rows}</dl>')
+
+
+def banner_html(b, prefix=""):
+    """Banner figure: JPEG <img> with an optional WebP <source> (smaller; every current browser)."""
+    if not b:
+        return ""
+    w, h = b.get("width", 2172), b.get("height", 724)
+    sizes = 'sizes="(max-width: 44rem) 100vw, 44rem"'
+    img = (f'<img src="{prefix}{b["small"]}" '
+           f'srcset="{prefix}{b["small"]} 1200w, {prefix}{b["large"]} {w}w" '
+           f'{sizes} width="{w}" height="{h}" alt="{esc(b["alt"])}">')
+    if b.get("small_webp") and b.get("large_webp"):
+        src = (f'<source type="image/webp" srcset="{prefix}{b["small_webp"]} 1200w, '
+               f'{prefix}{b["large_webp"]} {w}w" {sizes}>')
+        img = f"<picture>{src}{img}</picture>"
+    return f'<figure class="banner">{img}</figure>\n'
+
+
+def minify_css(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    return re.sub(r"\s*([{};:,>])\s*", r"\1", css).replace(";}", "}").strip()
+
+
+def paper_page(cfg, p):
+    base = cfg["base_url"].rstrip("/")
+    url = f"{base}/papers/{p['slug']}/"
+    pname = pdf_name(cfg, p["slug"])
+    pdf_url = url + pname
+    y, m, d = p["date"].split("-")
+    meta = [("citation_title", p["title"])]
+    for a in p["authors"]:
+        meta.append(("citation_author", a))
+        if p["orcids"].get(a):
+            meta.append(("citation_author_orcid", f"https://orcid.org/{p['orcids'][a]}"))
+    meta += [("citation_publication_date", f"{y}/{m}/{d}"),
+             ("citation_online_date", f"{y}/{m}/{d}")]
+    if p["doi"]:
+        meta.append(("citation_doi", p["doi"]))
+    if hosts_pdf(cfg, p):
+        meta.append(("citation_pdf_url", pdf_url))
+    meta += [("citation_abstract_html_url", url),
+             ("citation_language", "en")] + [("citation_keywords", k) for k in p["keywords"]]
+    meta += [("citation_reference", citation_reference(r)) for r in p.get("references", []) if r.get("title")]
+    people = []
+    for a in p["authors"]:
+        person = {"@type": "Person", "name": display_name(a)}
+        if p["orcids"].get(a):
+            person["sameAs"] = f"https://orcid.org/{p['orcids'][a]}"
+        people.append(person)
+    ld = {"@context": "https://schema.org", "@type": "ScholarlyArticle",
+          "headline": p["title"][:110], "name": p["title"],
+          "author": people[0] if len(people) == 1 else people,
+          "datePublished": p["date"], "abstract": p["abstract_txt"],
+          "keywords": ", ".join(p["keywords"])}
+    if p["doi"]:
+        ld["identifier"] = f"https://doi.org/{p['doi']}"
+    if p["landing"]:
+        ld["sameAs"] = p["landing"]
+    ld["url"] = url
+    if p["license"]:
+        ld["license"] = LICENSES.get(p["license"], ("", ""))[1] or p["license"]
+    if hosts_pdf(cfg, p):
+        ld["encoding"] = {"@type": "MediaObject", "contentUrl": pdf_url, "encodingFormat": "application/pdf"}
+    head = "".join(f'<meta name="{k}" content="{esc(v)}">\n' for k, v in meta)
+    head += f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+
+    key = surname(p["authors"][0]) + y + p["slug"].split("-")[0]
+    bib = f"@misc{{{key},\n  author    = {{{' and '.join(p['authors'])}}},\n  title     = {{{p['title']}}},\n  year      = {{{y}}},\n"
+    if p["zenodo"]:
+        bib += "  publisher = {Zenodo},\n"
+    if p["doi"]:
+        bib += f"  doi       = {{{p['doi']}}},\n  url       = {{https://doi.org/{p['doi']}}}\n}}"
+    else:
+        bib += f"  url       = {{{url}}}\n}}"
+    apa = f"{esc(apa_authors(p['authors']))} ({y}). <em>{esc(p['title'])}</em>."
+    if p["zenodo"]:
+        apa += " Zenodo."
+    apa += f" https://doi.org/{p['doi']}" if p["doi"] else f" {url}"
+
+    if hosts_pdf(cfg, p):
+        actions = f'<a class="btn" href="{pname}">Download PDF</a>'
+        if p["zenodo"]:
+            actions += f'\n<a class="btn alt" href="{p["landing"]}">Zenodo record</a>'
+    else:
+        actions = f'<a class="btn" href="{p["landing"]}">PDF on Zenodo</a>'
+    if p["doi"]:
+        actions += f'\n<span class="doi">DOI <a href="https://doi.org/{p["doi"]}">{p["doi"]}</a></span>'
+    extras = ""
+    if p["extras"]:
+        extras = (f'<p class="note">Supplementary files ({esc(", ".join(p["extras"]))}) '
+                  f'are on <a href="{p["landing"]}">Zenodo</a>.</p>')
+    note = ('<p class="note">The DOI above covers all versions and always resolves to the latest.</p>\n'
+            if p["zenodo"] else "")
+    lic = f"<h2>License</h2>\n<p class=\"cite\">{lic_line(p)}</p>\n" if p["license"] else ""
+    kw = f"<h2>Keywords</h2>\n<p class=\"kw\">{', '.join(esc(k) for k in p['keywords'])}</p>\n" if p["keywords"] else ""
+    byline = ", ".join(esc(display_name(a)) for a in p["authors"])
+    body = f"""<article>
+<p class="crumb"><a href="../../index.html">All papers</a></p>
+{banner_html(p['banner'])}<h1>{esc(p['title'])}</h1>
+<p class="byline">{byline} · {p['date']}{(' · ' + esc(p['version'])) if p['version'] else ''}</p>
+<p class="actions">{actions}</p>
+<h2>Abstract</h2>
+{p['abstract_html']}
+{extras}
+<h2>Cite</h2>
+<p class="cite">{apa}</p>
+<pre class="bib">{esc(bib)}</pre>
+{note}{refs_html(p)}{lic}{kw}</article>"""
+    return page(cfg, f"{p['title']} | {cfg['name']}", body, "../../", head,
+                plain(p["abstract_txt"], 300), url)
+
+
+def refs_html(p):
+    if not p.get("references_html"):
+        return ""
+    return f'<h2>References</h2>\n<div class="refs">{p["references_html"]}</div>\n'
+
+
+def home_page(cfg, papers):
+    base = cfg["base_url"].rstrip("/")
+    groups = []
+    for g in cfg["groups"]:
+        items = ""
+        for p in papers:
+            if p["group"] != g["id"]:
+                continue
+            links = (f'<a href="papers/{p["slug"]}/{pdf_name(cfg, p["slug"])}">PDF</a>' if hosts_pdf(cfg, p)
+                     else f'<a href="{p["landing"]}">PDF on Zenodo</a>')
+            if p["doi"]:
+                links += f' · <a href="https://doi.org/{p["doi"]}">DOI {p["doi"]}</a>'
+            items += (f'<li><a class="t" href="papers/{p["slug"]}/index.html">{esc(p["title"])}</a>\n'
+                      f'<span class="m">{p["date"][:4]} · {links}</span>\n'
+                      f'<details class="abs"><summary>Abstract</summary>{p["abstract_html"]}</details></li>\n')
+        if items:
+            groups.append(f"<h2>{esc(g['title'])}</h2>\n<ul class=\"papers\">\n{items}</ul>")
+    items = [f'<a href="https://orcid.org/{cfg["orcid"]}">ORCID {cfg["orcid"]}</a>'] if cfg.get("orcid") else []
+    items += [f'<a href="{esc(x["url"])}">{esc(x["name"])}</a>' for x in cfg.get("profiles", [])]
+    links = f'<p class="links">{" · ".join(items)}</p>\n' if items else ""
+    body = f"""{banner_html(cfg.get('banner'))}<section class="intro">
+<h1>{esc(cfg['name'])}</h1>
+{''.join(f'<p>{esc(x)}</p>' for x in cfg.get('bio', []))}
+{links}</section>
+{''.join(groups)}
+{license_html(cfg, papers)}
+{tools_html(cfg)}"""
+    person = {"@context": "https://schema.org", "@type": "Person", "name": cfg["name"], "url": base + "/"}
+    same = ([f"https://orcid.org/{cfg['orcid']}"] if cfg.get("orcid") else []) + \
+        [x["url"] for x in cfg.get("profiles", [])]
+    if same:
+        person["sameAs"] = same
+    head = f'<script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>\n'
+    desc = cfg.get("meta_description", "")
+    og = [("og:type", "website"), ("og:url", base + "/"),
+          ("og:title", f"{cfg['name']} | {cfg.get('tagline', 'Research papers')}"), ("og:description", desc)]
+    if cfg.get("banner"):
+        og.append(("og:image", f"{base}/{cfg['banner']['large']}"))
+    head += "".join(f'<meta property="{k}" content="{esc(v)}">\n' for k, v in og)
+    head += '<meta name="twitter:card" content="summary_large_image">\n'
+    return page(cfg, f"{cfg['name']} | {cfg.get('tagline', 'Research papers')}", body, "", head, desc, base + "/")
+
+
+# ================================================================ build
+def build(root):
+    """Regenerate docs/ from data/. Returns the number of paper pages written."""
+    root = Path(root)
+    cfg = load_cfg(root)
+    errs = validate_cfg(cfg)
+    if errs:
+        raise SystemExit("site.json problems:\n  " + "\n  ".join(errs))
+    papers = collect(root, cfg)
+    cfg = {**cfg, "_css": minify_css((root / "style.css").read_text(encoding="utf-8"))}
+    if not papers:
+        raise SystemExit("no visible papers")
+    missing = [p["slug"] for p in papers
+               if hosts_pdf(cfg, p) and not (root / "data" / "pdf" / f"{p['slug']}.pdf").exists()]
+    if missing:
+        raise SystemExit(f"missing PDFs in data/pdf/: {missing}")
+    base = cfg["base_url"].rstrip("/")
+
+    docs = root / "docs"
+    if docs.exists():
+        shutil.rmtree(docs)
+    (docs / "papers").mkdir(parents=True)
+    shutil.copyfile(root / "style.css", docs / "style.css")
+    for sub, dest in (("img", docs / "img"), ("static", docs)):
+        src = root / "data" / sub
+        if src.is_dir():
+            shutil.copytree(src, dest, dirs_exist_ok=True)
+
+    for p in papers:
+        d = docs / "papers" / p["slug"]
+        d.mkdir()
+        if hosts_pdf(cfg, p):
+            shutil.copyfile(root / "data" / "pdf" / f"{p['slug']}.pdf", d / pdf_name(cfg, p["slug"]))
+        (d / "index.html").write_text(paper_page(cfg, p), encoding="utf-8")
+
+    (docs / "index.html").write_text(home_page(cfg, papers), encoding="utf-8")
+    (docs / "404.html").write_text(
+        page(cfg, "Not found", '<h1>Page not found</h1><p><a href="/">All papers</a></p>', "/", "", "", base + "/"),
+        encoding="utf-8")
+    urls = [(base + "/", max(p["date"] for p in papers))] + \
+           [(f"{base}/papers/{p['slug']}/", p["date"]) for p in papers]
+    sm = "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
+    (docs / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sm + "</urlset>\n",
+        encoding="utf-8")
+    (docs / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
+    (docs / "CNAME").write_text(urllib.parse.urlparse(base).netloc + "\n", encoding="utf-8")
+    (docs / ".nojekyll").write_text("", encoding="utf-8")
+    return len(papers)
+
+
+# ================================================================ check
+def _meta(html_text, name):
+    return re.findall(rf'<meta name="{re.escape(name)}" content="([^"]*)">', html_text)
+
+
+def check(root):
+    """Validate the built docs/ against Google Scholar and sitemap rules. Returns a list of problems."""
+    root = Path(root)
+    cfg = load_cfg(root)
+    probs = list(validate_cfg(cfg))
+    if probs:
+        return probs
+    docs = root / "docs"
+    base = cfg["base_url"].rstrip("/")
+    papers = collect(root, cfg, include_hidden=True)
+    visible = [p for p in papers if not p["hidden"]]
+    if not (docs / "index.html").exists():
+        return ["docs/index.html missing (run build)"]
+    home = (docs / "index.html").read_text(encoding="utf-8")
+    sitemap = (docs / "sitemap.xml").read_text(encoding="utf-8") if (docs / "sitemap.xml").exists() else ""
+    if not sitemap:
+        probs.append("sitemap.xml missing")
+    robots = (docs / "robots.txt").read_text(encoding="utf-8") if (docs / "robots.txt").exists() else ""
+    if f"Sitemap: {base}/sitemap.xml" not in robots:
+        probs.append("robots.txt lacks the Sitemap line")
+    if "Disallow: /" in robots:
+        probs.append("robots.txt disallows crawling")
+    cname = (docs / "CNAME").read_text(encoding="utf-8").strip() if (docs / "CNAME").exists() else ""
+    if cname != urllib.parse.urlparse(base).netloc:
+        probs.append(f"CNAME {cname!r} does not match base_url host")
+    titles = {}
+    for p in visible:
+        d = docs / "papers" / p["slug"]
+        page_file = d / "index.html"
+        url = f"{base}/papers/{p['slug']}/"
+        if not page_file.exists():
+            probs.append(f"{p['slug']}: page missing")
+            continue
+        t = page_file.read_text(encoding="utf-8")
+        for req in ("citation_title", "citation_author", "citation_publication_date"):
+            if not _meta(t, req):
+                probs.append(f"{p['slug']}: missing {req}")
+        for date in _meta(t, "citation_publication_date"):
+            if not re.match(r"^\d{4}/\d{2}/\d{2}$", date):
+                probs.append(f"{p['slug']}: bad citation_publication_date {date!r}")
+        pdf_urls = _meta(t, "citation_pdf_url")
+        if not hosts_pdf(cfg, p):
+            if pdf_urls or any(f.suffix == ".pdf" for f in d.iterdir()):
+                probs.append(f"{p['slug']}: PDF is hosted on Zenodo but the page carries a local PDF")
+        elif len(pdf_urls) != 1:
+            probs.append(f"{p['slug']}: needs exactly one citation_pdf_url")
+        else:
+            pu = pdf_urls[0]
+            if not pu.startswith(url) or "/" in pu[len(url):]:
+                probs.append(f"{p['slug']}: citation_pdf_url not absolute in the abstract's directory")
+            f = d / pu[len(url):]
+            if not f.exists():
+                probs.append(f"{p['slug']}: PDF file missing")
+            else:
+                head = f.read_bytes()
+                if not head.startswith(b"%PDF"):
+                    probs.append(f"{p['slug']}: PDF file is not a PDF")
+                if len(head) > MAX_PDF_BYTES:
+                    probs.append(f"{p['slug']}: PDF exceeds 5MB ({len(head)} bytes)")
+        if "<h2>Abstract</h2>" not in t:
+            probs.append(f"{p['slug']}: abstract not visible on page")
+        if f'<link rel="canonical" href="{url}">' not in t:
+            probs.append(f"{p['slug']}: canonical link wrong")
+        m = re.search(r"<title>([^<]*)</title>", t)
+        if m:
+            if m.group(1) in titles:
+                probs.append(f"{p['slug']}: duplicate <title> with {titles[m.group(1)]}")
+            titles[m.group(1)] = p["slug"]
+        if f'href="papers/{p["slug"]}/index.html"' not in home:
+            probs.append(f"{p['slug']}: not linked from the home page")
+        if f"<loc>{url}</loc>" not in sitemap:
+            probs.append(f"{p['slug']}: not in sitemap")
+    for p in papers:
+        if p["hidden"]:
+            if (docs / "papers" / p["slug"]).exists():
+                probs.append(f"{p['slug']}: hidden but its page exists")
+            if f"/papers/{p['slug']}/" in sitemap:
+                probs.append(f"{p['slug']}: hidden but in sitemap")
+    known = {p["slug"] for p in visible}
+    if (docs / "papers").is_dir():
+        for d in sorted((docs / "papers").iterdir()):
+            if d.name not in known:
+                probs.append(f"stale directory docs/papers/{d.name}")
+    return probs
+
+
+def main(argv, fetch=None):
+    root = Path(__file__).resolve().parent
+    if "--refresh" in argv:
+        for slug, old, new in refresh(root, fetch=fetch or fetch_url):
+            print(f"refreshed {slug}: {old} -> {new}" if old != new else f"refreshed {slug}: {new} (unchanged)")
+    if "--check" in argv and "--refresh" not in argv and len(argv) == 1:
+        probs = check(root)
+    else:
+        print(f"built {build(root)} paper pages")
+        probs = check(root)
+    for pr in probs:
+        print("PROBLEM", pr)
+    print("check:", "clean" if not probs else f"{len(probs)} problem(s)")
+    return 1 if probs else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

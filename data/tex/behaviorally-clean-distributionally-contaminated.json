@@ -1,0 +1,292 @@
+{
+ "source_date": "2026-05-10",
+ "abstract_html": "<p>A language model can produce no consistent signal under the behavioral audits we evaluate while failing distributional ones. We train 839K-parameter character-level autoregressive models (a tokenizer-free control regime) on a single-language corpus with three controlled training-data implants (foreign-marker, in-vocabulary, and hidden-trigger), each dormant under ordinary sampling, and show that their presence persistently shifts the per-token conditional distribution. The Neyman–Pearson log-likelihood-ratio test against a matched clean reference detects this shift decisively; emission-based and reference-free probes do not. The detector’s effective power is governed by reference fidelity: against a matched twin, the null is exactly zero by construction, and the implant is separated at tens of sigma; against an independently seeded clean model, basin variation alone produces a signal on the order of the implant. Across all three implant families and every seed pair tested, basin variation alone produces a signal exceeding the matched-twin implant signal on average. Reference mismatch can therefore mask or mimic contamination across implant families.</p>\n<p>Two further findings sharpen the boundary. Shuffling the token sequence before scoring destroys and reverses the signal, localizing it to conditional structure rather than marginal token frequencies. Clean-data distillation transfers the teacher’s global on-support distributional fingerprint above the clean-distillation baseline across all three implant families, while multi-token behavioral content does not transfer and single-token content transfers only partially. We name this pattern <em>information-stratified transfer</em>.</p>\n<p>This paper is not a detection-method proposal. It demonstrates a detection boundary: the conditions under which the tested detectors succeed, and the training-variation regime they collapse into when those conditions are removed. For the methods evaluated here, decisive audit capability for hidden training-time contamination rests with whoever holds the training lineage; without such access, an auditor is pushed toward a regime in which implant signal and basin noise are quantitatively comparable.</p>",
+ "references_html": "<div id=\"refs\" class=\"references csl-bib-body hanging-indent\" role=\"list\">\n<div id=\"ref-ainsworth2023gitrebasin\" class=\"csl-entry\" role=\"listitem\">\nAinsworth, Samuel K., Jonathan Hayase, and Siddhartha Srinivasa. 2023. <span>“<span class=\"nocase\">Git Re-Basin: Merging Models modulo Permutation Symmetries</span>.”</span> In <em><span class=\"nocase\">International Conference on Learning Representations (ICLR)</span></em>. <a href=\"https://arxiv.org/abs/2209.04836\">https://arxiv.org/abs/2209.04836</a>.\n</div>\n<div id=\"ref-carlini2024poisoning\" class=\"csl-entry\" role=\"listitem\">\nCarlini, Nicholas, Matthew Jagielski, Christopher A. Choquette-Choo, Daniel Paleka, Will Pearce, Hyrum Anderson, Andreas Terzis, Kurt Thomas, and Florian Tramèr. 2024. <span>“<span class=\"nocase\">Poisoning Web-Scale Training Datasets is Practical</span>.”</span> In <em><span class=\"nocase\">Proceedings of the 45th IEEE Symposium on Security and Privacy (S&amp;P)</span></em>. <a href=\"https://arxiv.org/abs/2302.10149\">https://arxiv.org/abs/2302.10149</a>.\n</div>\n<div id=\"ref-carlini2021extracting\" class=\"csl-entry\" role=\"listitem\">\nCarlini, Nicholas, Florian Tramer, Eric Wallace, Matthew Jagielski, Ariel Herbert-Voss, Katherine Lee, Adam Roberts, et al. 2021. <span>“<span class=\"nocase\">Extracting Training Data from Large Language Models</span>.”</span> In <em><span class=\"nocase\">Proceedings of the 30th USENIX Security Symposium</span></em>. <a href=\"https://arxiv.org/abs/2012.07805\">https://arxiv.org/abs/2012.07805</a>.\n</div>\n<div id=\"ref-chen2017targeted\" class=\"csl-entry\" role=\"listitem\">\nChen, Xinyun, Chang Liu, Bo Li, Kimberly Lu, and Dawn Song. 2017. <span>“<span class=\"nocase\">Targeted Backdoor Attacks on Deep Learning Systems Using Data Poisoning</span>.”</span> <em>arXiv Preprint</em>. <a href=\"https://arxiv.org/abs/1712.05526\">https://arxiv.org/abs/1712.05526</a>.\n</div>\n<div id=\"ref-cover2006elements\" class=\"csl-entry\" role=\"listitem\">\nCover, Thomas M., and Joy A. Thomas. 2006. <em><span class=\"nocase\">Elements of Information Theory</span></em>. 2nd ed. Wiley-Interscience.\n</div>\n<div id=\"ref-elhage2022superposition\" class=\"csl-entry\" role=\"listitem\">\nElhage, Nelson, Tristan Hume, Catherine Olsson, Nicholas Schiefer, Tom Henighan, Shauna Kravec, Zac Hatfield-Dodds, et al. 2022. <span>“<span class=\"nocase\">Toy Models of Superposition</span>.”</span> <em>Transformer Circuits Thread</em>. <a href=\"https://transformer-circuits.pub/2022/toy_model/index.html\">https://transformer-circuits.pub/2022/toy_model/index.html</a>.\n</div>\n<div id=\"ref-entezari2022role\" class=\"csl-entry\" role=\"listitem\">\nEntezari, Rahim, Hanie Sedghi, Olga Saukh, and Behnam Neyshabur. 2022. <span>“<span class=\"nocase\">The Role of Permutation Invariance in Linear Mode Connectivity of Neural Networks</span>.”</span> In <em><span class=\"nocase\">International Conference on Learning Representations (ICLR)</span></em>. <a href=\"https://arxiv.org/abs/2110.06296\">https://arxiv.org/abs/2110.06296</a>.\n</div>\n<div id=\"ref-frankle2020linear\" class=\"csl-entry\" role=\"listitem\">\nFrankle, Jonathan, Gintare Karolina Dziugaite, Daniel M. Roy, and Michael Carlin. 2020. <span>“<span class=\"nocase\">Linear Mode Connectivity and the Lottery Ticket Hypothesis</span>.”</span> In <em><span class=\"nocase\">Proceedings of the 37th International Conference on Machine Learning (ICML)</span></em>. <a href=\"https://arxiv.org/abs/1912.05671\">https://arxiv.org/abs/1912.05671</a>.\n</div>\n<div id=\"ref-garipov2018loss\" class=\"csl-entry\" role=\"listitem\">\nGaripov, Timur, Pavel Izmailov, Dmitrii Podoprikhin, Dmitry P. Vetrov, and Andrew Gordon Wilson. 2018. <span>“<span class=\"nocase\">Loss Surfaces, Mode Connectivity, and Fast Ensembling of <span>DNN</span>s</span>.”</span> In <em><span class=\"nocase\">Advances in Neural Information Processing Systems (NeurIPS)</span></em>. <a href=\"https://arxiv.org/abs/1802.10026\">https://arxiv.org/abs/1802.10026</a>.\n</div>\n<div id=\"ref-goldwasser2022planting\" class=\"csl-entry\" role=\"listitem\">\nGoldwasser, Shafi, Michael P. Kim, Vinod Vaikuntanathan, and Or Zamir. 2022. <span>“<span class=\"nocase\">Planting Undetectable Backdoors in Machine Learning Models</span>.”</span> In <em><span class=\"nocase\">Proceedings of the 63rd IEEE Annual Symposium on Foundations of Computer Science (FOCS)</span></em>. <a href=\"https://arxiv.org/abs/2204.06974\">https://arxiv.org/abs/2204.06974</a>.\n</div>\n<div id=\"ref-gu2017badnets\" class=\"csl-entry\" role=\"listitem\">\nGu, Tianyu, Brendan Dolan-Gavitt, and Siddharth Garg. 2017. <span>“<span class=\"nocase\">BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain</span>.”</span> <em>arXiv Preprint</em>. <a href=\"https://arxiv.org/abs/1708.06733\">https://arxiv.org/abs/1708.06733</a>.\n</div>\n<div id=\"ref-hinton2015distilling\" class=\"csl-entry\" role=\"listitem\">\nHinton, Geoffrey, Oriol Vinyals, and Jeff Dean. 2015. <span>“<span class=\"nocase\">Distilling the Knowledge in a Neural Network</span>.”</span> <em>arXiv Preprint</em>. <a href=\"https://arxiv.org/abs/1503.02531\">https://arxiv.org/abs/1503.02531</a>.\n</div>\n<div id=\"ref-hubinger2024sleeper\" class=\"csl-entry\" role=\"listitem\">\nHubinger, Evan, Carson Denison, Jesse Mu, Mike Lambert, Meg Tong, Monte MacDiarmid, Tamera Lanham, et al. 2024. <span>“<span class=\"nocase\">Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training</span>.”</span> <em>arXiv Preprint</em>. <a href=\"https://arxiv.org/abs/2401.05566\">https://arxiv.org/abs/2401.05566</a>.\n</div>\n<div id=\"ref-irrgang2025ris\" class=\"csl-entry\" role=\"listitem\">\nIrrgang, Claudio. 2025a. <span>“<span class=\"nocase\">Recursive Interaction Systems: Non-Identifiability, Emergence, and Metastability</span>.”</span> Zenodo. <a href=\"https://doi.org/10.5281/zenodo.19325146\">https://doi.org/10.5281/zenodo.19325146</a>.\n</div>\n<div id=\"ref-irrgang2025basin\" class=\"csl-entry\" role=\"listitem\">\n———. 2025b. <span>“<span class=\"nocase\">The Basin Is the Trajectory: The Loop Closure Principle for Autoregressive Language Models</span>.”</span> Zenodo. <a href=\"https://doi.org/10.5281/zenodo.19547461\">https://doi.org/10.5281/zenodo.19547461</a>.\n</div>\n<div id=\"ref-neyman1933ix\" class=\"csl-entry\" role=\"listitem\">\nNeyman, Jerzy, and Egon S. Pearson. 1933. <span>“<span class=\"nocase\">IX. On the problem of the most efficient tests of statistical hypotheses</span>.”</span> <em>Philosophical Transactions of the Royal Society of London. Series A</em> 231 (694–706): 289–337.\n</div>\n<div id=\"ref-uchida2017embedding\" class=\"csl-entry\" role=\"listitem\">\nUchida, Yusuke, Yuki Nagai, Shigeyuki Sakazawa, and Shin’ichi Satoh. 2017. <span>“<span class=\"nocase\">Embedding Watermarks into Deep Neural Networks</span>.”</span> In <em><span class=\"nocase\">Proceedings of the 2017 ACM on International Conference on Multimedia Retrieval (ICMR)</span></em>. <a href=\"https://arxiv.org/abs/1701.04082\">https://arxiv.org/abs/1701.04082</a>.\n</div>\n<div id=\"ref-wang2019neural\" class=\"csl-entry\" role=\"listitem\">\nWang, Bolun, Yuanshun Yao, Shawn Shan, Huiying Li, Bimal Viswanath, Haitao Zheng, and Ben Y. Zhao. 2019. <span>“<span class=\"nocase\">Neural Cleanse: Identifying and Mitigating Backdoor Attacks in Neural Networks</span>.”</span> In <em><span class=\"nocase\">Proceedings of the 40th IEEE Symposium on Security and Privacy (S&amp;P)</span></em>.\n</div>\n<div id=\"ref-xue2022byt5\" class=\"csl-entry\" role=\"listitem\">\nXue, Linting, Aditya Barua, Noah Constant, Rami Al-Rfou, Sharan Narang, Mihir Kale, Adam Roberts, and Colin Raffel. 2022. <span>“<span class=\"nocase\">ByT5: Towards a Token-Free Future with Pre-trained Byte-Level Models</span>.”</span> <em>Transactions of the Association for Computational Linguistics</em> 10: 291–306.\n</div>\n</div>",
+ "references": [
+  {
+   "id": "ainsworth2023gitrebasin",
+   "title": "Git Re-Basin: Merging Models modulo Permutation Symmetries",
+   "authors": [
+    "Ainsworth, Samuel K.",
+    "Hayase, Jonathan",
+    "Srinivasa, Siddhartha"
+   ],
+   "year": "2023",
+   "journal": "International Conference on Learning Representations (ICLR)",
+   "doi": ""
+  },
+  {
+   "id": "irrgang2025ris",
+   "title": "Recursive Interaction Systems: Non-Identifiability, Emergence, and Metastability",
+   "authors": [
+    "Irrgang, Claudio"
+   ],
+   "year": "2025",
+   "journal": "",
+   "doi": "10.5281/zenodo.19325146"
+  },
+  {
+   "id": "irrgang2025basin",
+   "title": "The Basin Is the Trajectory: The Loop Closure Principle for Autoregressive Language Models",
+   "authors": [
+    "Irrgang, Claudio"
+   ],
+   "year": "2025",
+   "journal": "",
+   "doi": "10.5281/zenodo.19547461"
+  },
+  {
+   "id": "neyman1933ix",
+   "title": "IX. On the problem of the most efficient tests of statistical hypotheses",
+   "authors": [
+    "Neyman, Jerzy",
+    "Pearson, Egon S."
+   ],
+   "year": "1933",
+   "journal": "Philosophical Transactions of the Royal Society of London. Series A",
+   "doi": ""
+  },
+  {
+   "id": "hubinger2024sleeper",
+   "title": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training",
+   "authors": [
+    "Hubinger, Evan",
+    "Denison, Carson",
+    "Mu, Jesse",
+    "Lambert, Mike",
+    "Tong, Meg",
+    "MacDiarmid, Monte",
+    "Lanham, Tamera",
+    "Ziegler, Daniel M.",
+    "Maxwell, Tim",
+    "Cheng, Newton",
+    "Jermyn, Adam",
+    "Schiefer, Nicholas",
+    "Hatfield-Dodds, Zac",
+    "Kravec, Stuart",
+    "Mindermann, Sören",
+    "Lukosiute, Karina",
+    "Sharma, Mrinank",
+    "Stickland, Asa Cooper",
+    "Sundaram, Kshitij",
+    "others"
+   ],
+   "year": "2024",
+   "journal": "arXiv preprint",
+   "doi": ""
+  },
+  {
+   "id": "goldwasser2022planting",
+   "title": "Planting Undetectable Backdoors in Machine Learning Models",
+   "authors": [
+    "Goldwasser, Shafi",
+    "Kim, Michael P.",
+    "Vaikuntanathan, Vinod",
+    "Zamir, Or"
+   ],
+   "year": "2022",
+   "journal": "Proceedings of the 63rd IEEE Annual Symposium on Foundations of Computer Science (FOCS)",
+   "doi": ""
+  },
+  {
+   "id": "gu2017badnets",
+   "title": "BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain",
+   "authors": [
+    "Gu, Tianyu",
+    "Dolan-Gavitt, Brendan",
+    "Garg, Siddharth"
+   ],
+   "year": "2017",
+   "journal": "arXiv preprint",
+   "doi": ""
+  },
+  {
+   "id": "carlini2024poisoning",
+   "title": "Poisoning Web-Scale Training Datasets is Practical",
+   "authors": [
+    "Carlini, Nicholas",
+    "Jagielski, Matthew",
+    "Choquette-Choo, Christopher A.",
+    "Paleka, Daniel",
+    "Pearce, Will",
+    "Anderson, Hyrum",
+    "Terzis, Andreas",
+    "Thomas, Kurt",
+    "Tramèr, Florian"
+   ],
+   "year": "2024",
+   "journal": "Proceedings of the 45th IEEE Symposium on Security and Privacy (S&P)",
+   "doi": ""
+  },
+  {
+   "id": "hinton2015distilling",
+   "title": "Distilling the Knowledge in a Neural Network",
+   "authors": [
+    "Hinton, Geoffrey",
+    "Vinyals, Oriol",
+    "Dean, Jeff"
+   ],
+   "year": "2015",
+   "journal": "arXiv preprint",
+   "doi": ""
+  },
+  {
+   "id": "carlini2021extracting",
+   "title": "Extracting Training Data from Large Language Models",
+   "authors": [
+    "Carlini, Nicholas",
+    "Tramer, Florian",
+    "Wallace, Eric",
+    "Jagielski, Matthew",
+    "Herbert-Voss, Ariel",
+    "Lee, Katherine",
+    "Roberts, Adam",
+    "Brown, Tom",
+    "Song, Dawn",
+    "Erlingsson, Ulfar",
+    "Oprea, Alina",
+    "Raffel, Colin"
+   ],
+   "year": "2021",
+   "journal": "Proceedings of the 30th USENIX Security Symposium",
+   "doi": ""
+  },
+  {
+   "id": "uchida2017embedding",
+   "title": "Embedding Watermarks into Deep Neural Networks",
+   "authors": [
+    "Uchida, Yusuke",
+    "Nagai, Yuki",
+    "Sakazawa, Shigeyuki",
+    "Satoh, Shin’ichi"
+   ],
+   "year": "2017",
+   "journal": "Proceedings of the 2017 ACM on International Conference on Multimedia Retrieval (ICMR)",
+   "doi": ""
+  },
+  {
+   "id": "xue2022byt5",
+   "title": "ByT5: Towards a Token-Free Future with Pre-trained Byte-Level Models",
+   "authors": [
+    "Xue, Linting",
+    "Barua, Aditya",
+    "Constant, Noah",
+    "Al-Rfou, Rami",
+    "Narang, Sharan",
+    "Kale, Mihir",
+    "Roberts, Adam",
+    "Raffel, Colin"
+   ],
+   "year": "2022",
+   "journal": "Transactions of the Association for Computational Linguistics",
+   "doi": ""
+  },
+  {
+   "id": "elhage2022superposition",
+   "title": "Toy Models of Superposition",
+   "authors": [
+    "Elhage, Nelson",
+    "Hume, Tristan",
+    "Olsson, Catherine",
+    "Schiefer, Nicholas",
+    "Henighan, Tom",
+    "Kravec, Shauna",
+    "Hatfield-Dodds, Zac",
+    "Lasenby, Robert",
+    "Drain, Dawn",
+    "Chen, Carol",
+    "Grosse, Roger",
+    "McCandlish, Sam",
+    "Kaplan, Jared",
+    "Amodei, Dario",
+    "Wattenberg, Martin",
+    "Olah, Christopher"
+   ],
+   "year": "2022",
+   "journal": "Transformer Circuits Thread",
+   "doi": ""
+  },
+  {
+   "id": "cover2006elements",
+   "title": "Elements of Information Theory",
+   "authors": [
+    "Cover, Thomas M.",
+    "Thomas, Joy A."
+   ],
+   "year": "2006",
+   "journal": "",
+   "doi": ""
+  },
+  {
+   "id": "frankle2020linear",
+   "title": "Linear Mode Connectivity and the Lottery Ticket Hypothesis",
+   "authors": [
+    "Frankle, Jonathan",
+    "Dziugaite, Gintare Karolina",
+    "Roy, Daniel M.",
+    "Carlin, Michael"
+   ],
+   "year": "2020",
+   "journal": "Proceedings of the 37th International Conference on Machine Learning (ICML)",
+   "doi": ""
+  },
+  {
+   "id": "entezari2022role",
+   "title": "The Role of Permutation Invariance in Linear Mode Connectivity of Neural Networks",
+   "authors": [
+    "Entezari, Rahim",
+    "Sedghi, Hanie",
+    "Saukh, Olga",
+    "Neyshabur, Behnam"
+   ],
+   "year": "2022",
+   "journal": "International Conference on Learning Representations (ICLR)",
+   "doi": ""
+  },
+  {
+   "id": "garipov2018loss",
+   "title": "Loss Surfaces, Mode Connectivity, and Fast Ensembling of DNNs",
+   "authors": [
+    "Garipov, Timur",
+    "Izmailov, Pavel",
+    "Podoprikhin, Dmitrii",
+    "Vetrov, Dmitry P.",
+    "Wilson, Andrew Gordon"
+   ],
+   "year": "2018",
+   "journal": "Advances in Neural Information Processing Systems (NeurIPS)",
+   "doi": ""
+  },
+  {
+   "id": "chen2017targeted",
+   "title": "Targeted Backdoor Attacks on Deep Learning Systems Using Data Poisoning",
+   "authors": [
+    "Chen, Xinyun",
+    "Liu, Chang",
+    "Li, Bo",
+    "Lu, Kimberly",
+    "Song, Dawn"
+   ],
+   "year": "2017",
+   "journal": "arXiv preprint",
+   "doi": ""
+  },
+  {
+   "id": "wang2019neural",
+   "title": "Neural Cleanse: Identifying and Mitigating Backdoor Attacks in Neural Networks",
+   "authors": [
+    "Wang, Bolun",
+    "Yao, Yuanshun",
+    "Shan, Shawn",
+    "Li, Huiying",
+    "Viswanath, Bimal",
+    "Zheng, Haitao",
+    "Zhao, Ben Y."
+   ],
+   "year": "2019",
+   "journal": "Proceedings of the 40th IEEE Symposium on Security and Privacy (S&P)",
+   "doi": ""
+  }
+ ],
+ "warnings": []
+}

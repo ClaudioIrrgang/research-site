@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irreversible Compression Commitment: A Typed Axiomatic Framework for Evolution, Extraction, and Commitment | Claudio Irrgang</title>
+<meta name="description" content="This paper introduces Irreversible Compression Commitment (ICC), a typed axiomatic framework for sequential irreversible commitment processes. Each commitment step is decomposed into a three-stage pipeline with explicit domain and codomain types: deterministic flow on density matrices,…">
+<link rel="canonical" href="https://research.cvicad.com/papers/irreversible-compression-commitment/">
+<style>:root{--bg:#fdfdfb;--fg:#1d1d1b;--muted:#5f5f5a;--rule:#e3e2dc;--link:#1f4e8c;--btn:#1f4e8c;--btn-fg:#fff;--code:#f3f2ed}@media (prefers-color-scheme:dark){:root{--bg:#16171a;--fg:#e6e4de;--muted:#a09d95;--rule:#2e3036;--link:#8db4ec;--btn:#8db4ec;--btn-fg:#111;--code:#202227}}*{box-sizing:border-box}html{font-size:18px}body{margin:0;background:var(--bg);color:var(--fg);font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;line-height:1.6}main,header.site,footer{max-width:44rem;margin:0 auto;padding:0 1.25rem}header.site{display:flex;justify-content:space-between;align-items:baseline;padding-top:1.25rem;padding-bottom:.75rem;border-bottom:1px solid var(--rule);font-family:system-ui,sans-serif;font-size:.85rem}header.site a{color:var(--fg);text-decoration:none;font-weight:600}header.site span{color:var(--muted)}a{color:var(--link);text-underline-offset:2px}h1{font-size:1.75rem;line-height:1.25;margin:2rem 0 .5rem}h2{font-family:system-ui,sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2.5rem 0 .75rem;border-bottom:1px solid var(--rule);padding-bottom:.3rem}figure.banner{margin:1.25rem 0 0}figure.banner img{display:block;width:100%;height:auto;border-radius:4px}.intro p{margin:.5rem 0}.links,.byline,.crumb,.note,.m,.kw,.doi{font-family:system-ui,sans-serif;font-size:.8rem;color:var(--muted)}.crumb{margin-top:1.5rem}ul.papers{list-style:none;padding:0;margin:0}ul.papers li{margin:0 0 1.25rem}ul.papers .t{display:block;font-size:1.05rem;text-decoration:none;color:var(--fg)}ul.papers .t:hover{color:var(--link);text-decoration:underline}ul.papers .m{display:block}details.abs summary{list-style:none;cursor:pointer;font-family:system-ui,sans-serif;font-size:.8rem;color:var(--link);margin-top:.2rem;width:max-content}details.abs summary::-webkit-details-marker{display:none}details.abs summary::before{content:"[+] ";font-family:ui-monospace,monospace}details.abs[open] summary::before{content:"[\2212] "}details.abs p{font-size:.9rem;margin:.5rem 0}details.abs[open]{border-left:2px solid var(--rule);padding-left:.9rem;margin-top:.3rem}.actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1.25rem 0}.btn{font-family:system-ui,sans-serif;font-size:.85rem;padding:.45rem .9rem;border-radius:4px;background:var(--btn);color:var(--btn-fg);text-decoration:none;border:1px solid var(--btn)}.btn.alt{background:transparent;color:var(--link)}.cite{font-size:.95rem}pre.bib{background:var(--code);padding:.9rem 1rem;border-radius:4px;overflow-x:auto;font-size:.75rem;line-height:1.45}dl.tools{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1.25rem;margin:0;font-family:system-ui,sans-serif;font-size:.85rem}dl.tools dt{color:var(--muted)}dl.tools dd{margin:0}@media (max-width:600px){dl.tools{grid-template-columns:1fr}dl.tools dd{margin-bottom:.5rem}}.refs{font-size:.85rem}.refs .csl-entry{margin:0 0 .55rem;padding-left:1.5rem;text-indent:-1.5rem;overflow-wrap:anywhere}math{font-size:1.05em}footer{margin-top:4rem;padding-top:1rem;padding-bottom:2rem;border-top:1px solid var(--rule)}footer p{font-family:system-ui,sans-serif;font-size:.75rem;color:var(--muted)}@media (max-width:600px){html{font-size:16px}h1{font-size:1.45rem}}</style>
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta name="citation_title" content="Irreversible Compression Commitment: A Typed Axiomatic Framework for Evolution, Extraction, and Commitment">
+<meta name="citation_author" content="Irrgang, Claudio">
+<meta name="citation_author_orcid" content="https://orcid.org/0009-0002-1567-2283">
+<meta name="citation_publication_date" content="2026/05/03">
+<meta name="citation_online_date" content="2026/05/03">
+<meta name="citation_doi" content="10.5281/zenodo.19004431">
+<meta name="citation_abstract_html_url" content="https://research.cvicad.com/papers/irreversible-compression-commitment/">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="Irreversibility">
+<meta name="citation_keywords" content="Axiomatic Framework">
+<meta name="citation_keywords" content="Typed Pipeline">
+<meta name="citation_keywords" content="Dependency Localization">
+<meta name="citation_keywords" content="Quantum Decoherence">
+<meta name="citation_keywords" content="Measurement Problem">
+<meta name="citation_keywords" content="Consistent Histories">
+<meta name="citation_keywords" content="Quantum Measurement">
+<meta name="citation_keywords" content="Pigeonhole Principle">
+<meta name="citation_keywords" content="Density Matrix">
+<meta name="citation_keywords" content="Open Quantum Systems">
+<meta name="citation_keywords" content="Markov Categories">
+<meta name="citation_keywords" content="Lindblad Equation">
+<meta name="citation_keywords" content="Categorical Quantum Mechanics">
+<meta name="citation_reference" content="citation_title=Decoherence, the Measurement Problem, and Interpretations of Quantum Mechanics; citation_author=Schlosshauer, Maximilian; citation_publication_date=2004; citation_journal_title=Reviews of Modern Physics; citation_doi=10.1103/RevModPhys.76.1267">
+<meta name="citation_reference" content="citation_title=Decoherence, Einselection, and the Quantum Origins of the Classical; citation_author=Zurek, Wojciech H.; citation_publication_date=2003; citation_journal_title=Reviews of Modern Physics; citation_doi=10.1103/RevModPhys.75.715">
+<meta name="citation_reference" content="citation_title=On the Generators of Quantum Dynamical Semigroups; citation_author=Lindblad, Göran; citation_publication_date=1976; citation_journal_title=Communications in Mathematical Physics; citation_doi=10.1007/BF01608499">
+<meta name="citation_reference" content="citation_title=Completely Positive Dynamical Semigroups of N-Level Systems; citation_author=Gorini, Vittorio; citation_author=Kossakowski, Andrzej; citation_author=Sudarshan, E. C. G.; citation_publication_date=1976; citation_journal_title=Journal of Mathematical Physics; citation_doi=10.1063/1.522979">
+<meta name="citation_reference" content="citation_title=Axioms for Retrodiction: Achieving Time-Reversal Symmetry with a Prior; citation_author=Parzygnat, Arthur J.; citation_author=Buscemi, Francesco; citation_publication_date=2023; citation_journal_title=Quantum; citation_doi=10.22331/q-2023-05-23-1013">
+<meta name="citation_reference" content="citation_title=Quantum Channels as a Categorical Completion; citation_author=Huot, Mathieu; citation_author=Staton, Sam; citation_publication_date=2019; citation_journal_title=Electronic Notes in Theoretical Computer Science; citation_doi=10.1016/j.entcs.2019.04.003">
+<meta name="citation_reference" content="citation_title=Axiomatic Information Thermodynamics; citation_author=Hulse, Austin; citation_author=Schumacher, Benjamin; citation_author=Westmoreland, Michael D.; citation_publication_date=2018; citation_journal_title=Entropy; citation_doi=10.3390/e20040237">
+<meta name="citation_reference" content="citation_title=An operational approach to quantum probability; citation_author=Davies, E. Brian; citation_author=Lewis, John T.; citation_publication_date=1970; citation_journal_title=Communications in Mathematical Physics; citation_doi=10.1007/BF01647093">
+<meta name="citation_reference" content="citation_title=A synthetic approach to Markov kernels, conditional independence and theorems on sufficient statistics; citation_author=Fritz, Tobias; citation_publication_date=2020; citation_journal_title=Advances in Mathematics">
+<meta name="citation_reference" content="citation_title=New directions in categorical logic, for classical, probabilistic and quantum logic; citation_author=Jacobs, Bart; citation_publication_date=2015; citation_journal_title=Logical Methods in Computer Science; citation_doi=10.2168/LMCS-11(3:24)2015">
+<meta name="citation_reference" content="citation_title=Irreversibility and heat generation in the computing process; citation_author=Landauer, Rolf; citation_publication_date=1961; citation_journal_title=IBM Journal of Research and Development">
+<meta name="citation_reference" content="citation_title=The Thermodynamics of Computation—a Review; citation_author=Bennett, Charles H.; citation_publication_date=1982; citation_journal_title=International Journal of Theoretical Physics; citation_doi=10.1007/BF02084158">
+<meta name="citation_reference" content="citation_title=Consistent histories and the interpretation of quantum mechanics; citation_author=Griffiths, Robert B.; citation_publication_date=1984; citation_journal_title=Journal of Statistical Physics; citation_doi=10.1007/BF01015734">
+<meta name="citation_reference" content="citation_title=Logical reformulation of quantum mechanics. I. Foundations; citation_author=Omnès, Roland; citation_publication_date=1988; citation_journal_title=Journal of Statistical Physics; citation_doi=10.1007/BF01014230">
+<meta name="citation_reference" content="citation_title=Quantum mechanics in the light of quantum cosmology; citation_author=Gell-Mann, Murray; citation_author=Hartle, James B.; citation_publication_date=1990; citation_journal_title=Complexity, Entropy, and the Physics of Information">
+<meta name="citation_reference" content="citation_title=Choice of consistent family, and quantum incompatibility; citation_author=Griffiths, Robert B.; citation_publication_date=1998; citation_journal_title=Physical Review A; citation_doi=10.1103/PhysRevA.57.1604">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Irreversible Compression Commitment: A Typed Axiomatic Framework for Evolution, Extraction, and Commitment", "name": "Irreversible Compression Commitment: A Typed Axiomatic Framework for Evolution, Extraction, and Commitment", "author": {"@type": "Person", "name": "Claudio Irrgang", "sameAs": "https://orcid.org/0009-0002-1567-2283"}, "datePublished": "2026-05-03", "abstract": "This paper introduces Irreversible Compression Commitment (ICC), a typed axiomatic framework for sequential irreversible commitment processes. Each commitment step is decomposed into a three-stage pipeline with explicit domain and codomain types: deterministic flow on density matrices, deterministic many-to-one extraction of outcome probabilities, and non-deterministic sampling to a single committed outcome. Three axioms constrain the pipeline (finiteness, boundary compression, and commitment decomposition), with compression stated at the finite boundary level of distinguishable inputs and outputs rather than on the continuous density-matrix interior. Under these axioms, the main theorem is structural. It establishes strict boundary compression, non-recoverability of prior inputs from committed outcomes, and non-deterministic irreversibility; a corollary captures the discreteness, irreversibility, and sequentiality of the chain index. The primary nontrivial content of the framework, however, is not this single-step structural theorem but the chain accumulation theorem and the typed collision-geometry proposition: the exponential growth of compatible histories under iterated compression and the typed constraint on where collisions occur. These results go beyond the pigeonhole-derived non-recoverability by quantifying and structuring the ambiguity induced by the pipeline. The contribution of the framework is not the discovery of a new dynamical law, but rather the formal isolation of a compact typed package sufficient for these consequences and the explicit tracking of which axioms support which results. Three targeted weakenings produce three distinct loss patterns, demonstrating that the structural ingredients are independent. The framework does not resolve the physical mechanism of single-outcome selection, and it does not establish that any physical system instantiates ICC. Rather, it provides an abstract target for comparing candidate realizations, weakened variants, and neighboring formal frameworks.", "keywords": "Irreversibility, Axiomatic Framework, Typed Pipeline, Dependency Localization, Quantum Decoherence, Measurement Problem, Consistent Histories, Quantum Measurement, Pigeonhole Principle, Density Matrix, Open Quantum Systems, Markov Categories, Lindblad Equation, Categorical Quantum Mechanics", "identifier": "https://doi.org/10.5281/zenodo.19004431", "sameAs": "https://doi.org/10.5281/zenodo.19004431", "url": "https://research.cvicad.com/papers/irreversible-compression-commitment/", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+</head>
+<body>
+<header class="site"><a href="../../index.html">Claudio Irrgang</a><span>Research papers</span></header>
+<main>
+<article>
+<p class="crumb"><a href="../../index.html">All papers</a></p>
+<h1>Irreversible Compression Commitment: A Typed Axiomatic Framework for Evolution, Extraction, and Commitment</h1>
+<p class="byline">Claudio Irrgang · 2026-05-03 · v2</p>
+<p class="actions"><a class="btn" href="https://doi.org/10.5281/zenodo.19004431">PDF on Zenodo</a>
+<span class="doi">DOI <a href="https://doi.org/10.5281/zenodo.19004431">10.5281/zenodo.19004431</a></span></p>
+<h2>Abstract</h2>
+<p>This paper introduces Irreversible Compression Commitment (ICC), a typed axiomatic framework for sequential irreversible commitment processes. Each commitment step is decomposed into a three-stage pipeline with explicit domain and codomain types: deterministic flow on density matrices, deterministic many-to-one extraction of outcome probabilities, and non-deterministic sampling to a single committed outcome. Three axioms constrain the pipeline (finiteness, boundary compression, and commitment decomposition), with compression stated at the finite boundary level of distinguishable inputs and outputs rather than on the continuous density-matrix interior.</p>
+<p>Under these axioms, the main theorem is structural. It establishes strict boundary compression, non-recoverability of prior inputs from committed outcomes, and non-deterministic irreversibility; a corollary captures the discreteness, irreversibility, and sequentiality of the chain index. The primary nontrivial content of the framework, however, is not this single-step structural theorem but the chain accumulation theorem and the typed collision-geometry proposition: the exponential growth of compatible histories under iterated compression and the typed constraint on where collisions occur. These results go beyond the pigeonhole-derived non-recoverability by quantifying and structuring the ambiguity induced by the pipeline. The contribution of the framework is not the discovery of a new dynamical law, but rather the formal isolation of a compact typed package sufficient for these consequences and the explicit tracking of which axioms support which results. Three targeted weakenings produce three distinct loss patterns, demonstrating that the structural ingredients are independent.</p>
+<p>The framework does not resolve the physical mechanism of single-outcome selection, and it does not establish that any physical system instantiates ICC. Rather, it provides an abstract target for comparing candidate realizations, weakened variants, and neighboring formal frameworks.</p>
+<p class="note">Supplementary files (icc_logic_check.py) are on <a href="https://doi.org/10.5281/zenodo.19004431">Zenodo</a>.</p>
+<h2>Cite</h2>
+<p class="cite">Irrgang, C. (2026). <em>Irreversible Compression Commitment: A Typed Axiomatic Framework for Evolution, Extraction, and Commitment</em>. Zenodo. https://doi.org/10.5281/zenodo.19004431</p>
+<pre class="bib">@misc{irrgang2026irreversible,
+  author    = {Irrgang, Claudio},
+  title     = {Irreversible Compression Commitment: A Typed Axiomatic Framework for Evolution, Extraction, and Commitment},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.19004431},
+  url       = {https://doi.org/10.5281/zenodo.19004431}
+}</pre>
+<p class="note">The DOI above covers all versions and always resolves to the latest.</p>
+<h2>References</h2>
+<div class="refs"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-bennett1982" class="csl-entry" role="listitem">
+Bennett, Charles H. 1982. <span>“<span class="nocase">The Thermodynamics of Computation—a Review</span>.”</span> <em>International Journal of Theoretical Physics</em> 21 (12): 905–40. <a href="https://doi.org/10.1007/BF02084158">https://doi.org/10.1007/BF02084158</a>.
+</div>
+<div id="ref-davies1970" class="csl-entry" role="listitem">
+Davies, E. Brian, and John T. Lewis. 1970. <span>“<span class="nocase">An operational approach to quantum probability</span>.”</span> <em>Communications in Mathematical Physics</em> 17 (3): 239–60. <a href="https://doi.org/10.1007/BF01647093">https://doi.org/10.1007/BF01647093</a>.
+</div>
+<div id="ref-fritz2020" class="csl-entry" role="listitem">
+Fritz, Tobias. 2020. <span>“<span class="nocase">A synthetic approach to <span>M</span>arkov kernels, conditional independence and theorems on sufficient statistics</span>.”</span> <em>Advances in Mathematics</em> 370: 107239. <a href="https://arxiv.org/abs/1908.07021">https://arxiv.org/abs/1908.07021</a>.
+</div>
+<div id="ref-gellmann1990" class="csl-entry" role="listitem">
+Gell-Mann, Murray, and James B. Hartle. 1990. <span>“<span class="nocase">Quantum mechanics in the light of quantum cosmology</span>.”</span> In <em><span class="nocase">Complexity, Entropy, and the Physics of Information</span></em>, edited by Wojciech H. Zurek, VIII:425–58. Santa Fe Institute Studies in the Sciences of Complexity. Addison-Wesley.
+</div>
+<div id="ref-gks1976" class="csl-entry" role="listitem">
+Gorini, Vittorio, Andrzej Kossakowski, and E. C. G. Sudarshan. 1976. <span>“<span class="nocase">Completely Positive Dynamical Semigroups of <span class="math inline"><em>N</em></span>-Level Systems</span>.”</span> <em>Journal of Mathematical Physics</em> 17 (5): 821–25. <a href="https://doi.org/10.1063/1.522979">https://doi.org/10.1063/1.522979</a>.
+</div>
+<div id="ref-griffiths1984" class="csl-entry" role="listitem">
+Griffiths, Robert B. 1984. <span>“<span class="nocase">Consistent histories and the interpretation of quantum mechanics</span>.”</span> <em>Journal of Statistical Physics</em> 36 (1–2): 219–72. <a href="https://doi.org/10.1007/BF01015734">https://doi.org/10.1007/BF01015734</a>.
+</div>
+<div id="ref-griffiths1998" class="csl-entry" role="listitem">
+———. 1998. <span>“<span class="nocase">Choice of consistent family, and quantum incompatibility</span>.”</span> <em>Physical Review A</em> 57 (3): 1604–18. <a href="https://doi.org/10.1103/PhysRevA.57.1604">https://doi.org/10.1103/PhysRevA.57.1604</a>.
+</div>
+<div id="ref-hulse2018" class="csl-entry" role="listitem">
+Hulse, Austin, Benjamin Schumacher, and Michael D. Westmoreland. 2018. <span>“<span>Axiomatic Information Thermodynamics</span>.”</span> <em>Entropy</em> 20 (4): 237. <a href="https://doi.org/10.3390/e20040237">https://doi.org/10.3390/e20040237</a>.
+</div>
+<div id="ref-huot2019" class="csl-entry" role="listitem">
+Huot, Mathieu, and Sam Staton. 2019. <span>“<span class="nocase">Quantum Channels as a Categorical Completion</span>.”</span> <em>Electronic Notes in Theoretical Computer Science</em> 341: 31–54. <a href="https://doi.org/10.1016/j.entcs.2019.04.003">https://doi.org/10.1016/j.entcs.2019.04.003</a>.
+</div>
+<div id="ref-jacobs2015" class="csl-entry" role="listitem">
+Jacobs, Bart. 2015. <span>“<span class="nocase">New directions in categorical logic, for classical, probabilistic and quantum logic</span>.”</span> <em>Logical Methods in Computer Science</em> 11 (3): 1–76. <a href="https://doi.org/10.2168/LMCS-11(3:24)2015">https://doi.org/10.2168/LMCS-11(3:24)2015</a>.
+</div>
+<div id="ref-landauer1961" class="csl-entry" role="listitem">
+Landauer, Rolf. 1961. <span>“<span class="nocase">Irreversibility and heat generation in the computing process</span>.”</span> <em>IBM Journal of Research and Development</em> 5 (3): 183–91.
+</div>
+<div id="ref-lindblad1976" class="csl-entry" role="listitem">
+Lindblad, Göran. 1976. <span>“<span class="nocase">On the Generators of Quantum Dynamical Semigroups</span>.”</span> <em>Communications in Mathematical Physics</em> 48 (2): 119–30. <a href="https://doi.org/10.1007/BF01608499">https://doi.org/10.1007/BF01608499</a>.
+</div>
+<div id="ref-omnes1988" class="csl-entry" role="listitem">
+Omnès, Roland. 1988. <span>“<span class="nocase">Logical reformulation of quantum mechanics. <span>I</span>. <span>F</span>oundations</span>.”</span> <em>Journal of Statistical Physics</em> 53 (3–4): 893–932. <a href="https://doi.org/10.1007/BF01014230">https://doi.org/10.1007/BF01014230</a>.
+</div>
+<div id="ref-parzygnat2023" class="csl-entry" role="listitem">
+Parzygnat, Arthur J., and Francesco Buscemi. 2023. <span>“<span class="nocase">Axioms for Retrodiction: Achieving Time-Reversal Symmetry with a Prior</span>.”</span> <em>Quantum</em> 7: 1013. <a href="https://doi.org/10.22331/q-2023-05-23-1013">https://doi.org/10.22331/q-2023-05-23-1013</a>.
+</div>
+<div id="ref-schlosshauer2005" class="csl-entry" role="listitem">
+Schlosshauer, Maximilian. 2004. <span>“<span class="nocase">Decoherence, the Measurement Problem, and Interpretations of Quantum Mechanics</span>.”</span> <em>Reviews of Modern Physics</em> 76 (4): 1267–1305. <a href="https://doi.org/10.1103/RevModPhys.76.1267">https://doi.org/10.1103/RevModPhys.76.1267</a>.
+</div>
+<div id="ref-zurek2003" class="csl-entry" role="listitem">
+Zurek, Wojciech H. 2003. <span>“<span class="nocase">Decoherence, Einselection, and the Quantum Origins of the Classical</span>.”</span> <em>Reviews of Modern Physics</em> 75 (3): 715–75. <a href="https://doi.org/10.1103/RevModPhys.75.715">https://doi.org/10.1103/RevModPhys.75.715</a>.
+</div>
+</div></div>
+<h2>License</h2>
+<p class="cite"><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a></p>
+<h2>Keywords</h2>
+<p class="kw">Irreversibility, Axiomatic Framework, Typed Pipeline, Dependency Localization, Quantum Decoherence, Measurement Problem, Consistent Histories, Quantum Measurement, Pigeonhole Principle, Density Matrix, Open Quantum Systems, Markov Categories, Lindblad Equation, Categorical Quantum Mechanics</p>
+</article>
+</main>
+<footer>
+<p>Claudio Irrgang · <a href="https://orcid.org/0009-0002-1567-2283">ORCID 0009-0002-1567-2283</a> · <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Irrgang%2C%20Claudio%22">Zenodo</a></p>
+</footer>
+</body>
+</html>

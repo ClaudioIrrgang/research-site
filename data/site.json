@@ -1,0 +1,160 @@
+{
+  "base_url": "https://research.cvicad.com",
+  "name": "Claudio Irrgang",
+  "citation_name": "Irrgang, Claudio",
+  "orcid": "0009-0002-1567-2283",
+  "meta_description": "Research papers by Claudio Irrgang on the foundations of quantum mechanics, the philosophy of time, and recursive dynamics in machine learning.",
+  "bio": [
+    "Independent researcher. My work covers the foundations of quantum mechanics and the philosophy of time, and the dynamics of recursive systems in machine learning."
+  ],
+  "banner": {
+    "small": "img/banner-1200.jpg",
+    "large": "img/banner-full.jpg",
+    "small_webp": "img/banner-1200.webp",
+    "large_webp": "img/banner-full.webp",
+    "width": 2172,
+    "height": 724,
+    "alt": "Committed Presentism: time, physics, and custodial truth. Banner showing past spacetime slices sealed into a ledger, a bright present slice, and quantum wave amplitudes beyond it."
+  },
+  "tools_intro": "Work is done on Ubuntu under WSL2. Tools in regular use include:",
+  "tools": [
+    {
+      "group": "Formal proof",
+      "items": [
+        "Lean 4",
+        "Mathlib"
+      ]
+    },
+    {
+      "group": "Symbolic computation",
+      "items": [
+        "Mathematica",
+        "SymPy"
+      ]
+    },
+    {
+      "group": "Numerical computation",
+      "items": [
+        "Python",
+        "NumPy",
+        "JAX",
+        "Diffrax"
+      ]
+    },
+    {
+      "group": "Machine learning",
+      "items": [
+        "PyTorch",
+        "nanoGPT"
+      ]
+    },
+    {
+      "group": "Solvers and model checking",
+      "items": [
+        "Z3",
+        "CVXPY",
+        "Storm",
+        "NetworkX"
+      ]
+    },
+    {
+      "group": "Typesetting",
+      "items": [
+        "LaTeX"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "physics",
+      "title": "Foundations of physics"
+    },
+    {
+      "id": "ml",
+      "title": "Machine learning and complex systems"
+    }
+  ],
+  "papers": [
+    {
+      "slug": "committed-presentism",
+      "group": "physics",
+      "source": "zenodo",
+      "doi": "10.5281/zenodo.20696244",
+      "tex": {
+        "main": "../CommittedPresentism/whitepaper.tex"
+      }
+    },
+    {
+      "slug": "branch-indexical-theorem",
+      "group": "physics",
+      "source": "zenodo",
+      "doi": "10.5281/zenodo.20420854",
+      "tex": {
+        "main": "../PresentTense/wp_version5/whitepaper.tex"
+      }
+    },
+    {
+      "slug": "irreversible-compression-commitment",
+      "group": "physics",
+      "source": "zenodo",
+      "doi": "10.5281/zenodo.19004431",
+      "tex": {
+        "sources": [
+          "../ICC/sections_v3/*.tex"
+        ],
+        "abstract": "../ICC/sections_v3/abstract.tex",
+        "bib": "../ICC/sections_v3/references.bib"
+      }
+    },
+    {
+      "slug": "born-recovery-no-go",
+      "group": "physics",
+      "source": "zenodo",
+      "doi": "10.5281/zenodo.19076149",
+      "tex": {
+        "main": "../SampleProblem/whitepaper_v2/whitepaper.tex",
+        "abstract": "zenodo"
+      }
+    },
+    {
+      "slug": "behaviorally-clean-distributionally-contaminated",
+      "group": "ml",
+      "source": "zenodo",
+      "doi": "10.5281/zenodo.19633878",
+      "tex": {
+        "main": "../HiddenLatentStateGerman/paper_v2/main.tex"
+      }
+    },
+    {
+      "slug": "basin-is-the-trajectory",
+      "group": "ml",
+      "source": "zenodo",
+      "doi": "10.5281/zenodo.19547460",
+      "tex": {
+        "main": "../RIS_LLM/paper_rev4/main.tex"
+      }
+    },
+    {
+      "slug": "recursive-interaction-systems",
+      "group": "ml",
+      "source": "zenodo",
+      "doi": "10.5281/zenodo.19197931",
+      "tex": {
+        "main": "../Emergent/RIS_V3/whitepaper.tex"
+      }
+    }
+  ],
+  "zenodo_query": "metadata.creators.person_or_org.name:\"Irrgang, Claudio\"",
+  "profiles": [
+    {
+      "name": "Google Scholar",
+      "url": "https://scholar.google.com/citations?user=hYdp3d4AAAAJ"
+    },
+    {
+      "name": "DataCite",
+      "url": "https://commons.datacite.org/orcid.org/0009-0002-1567-2283"
+    }
+  ],
+  "favicon": true,
+  "pdf_host": "zenodo"
+}

@@ -1,0 +1,180 @@
+{
+ "source_date": "2026-03-19",
+ "abstract_html": "",
+ "references_html": "<div id=\"refs\" class=\"references csl-bib-body hanging-indent\" role=\"list\">\n<div id=\"ref-Bassi2013\" class=\"csl-entry\" role=\"listitem\">\nBassi, Angelo, Kinjalk Lochan, Seema Satin, Tejinder P. Singh, and Hendrik Ulbricht. 2013. <span>“<span class=\"nocase\">Models of wave-function collapse, underlying theories, and experimental tests</span>.”</span> <em>Reviews of Modern Physics</em> 85: 471–527.\n</div>\n<div id=\"ref-Bell1964\" class=\"csl-entry\" role=\"listitem\">\nBell, John S. 1964. <span>“<span class=\"nocase\">On the <span>Einstein</span>–<span>Podolsky</span>–<span>Rosen</span> paradox</span>.”</span> <em>Physics Physique Fizika</em> 1: 195–200.\n</div>\n<div id=\"ref-Bohm1952\" class=\"csl-entry\" role=\"listitem\">\nBohm, David. 1952. <span>“<span class=\"nocase\">A suggested interpretation of the quantum theory in terms of <span>‘hidden’</span> variables</span>.”</span> <em>Physical Review</em> 85: 166–93.\n</div>\n<div id=\"ref-ChOuWo2016\" class=\"csl-entry\" role=\"listitem\">\nChonev, Ventsislav, Joël Ouaknine, and James Worrell. 2016. <span>“<span class=\"nocase\">On the <span>Skolem</span> Problem for Continuous Linear Dynamical Systems</span>.”</span> In <em><span class=\"nocase\">43rd International Colloquium on Automata, Languages, and Programming (ICALP 2016)</span></em>, 55:100:1–13. Leibniz International Proceedings in Informatics (LIPIcs).\n</div>\n<div id=\"ref-DuerrTeufel2009\" class=\"csl-entry\" role=\"listitem\">\nDürr, Detlef, and Stefan Teufel. 2009. <em><span class=\"nocase\">Bohmian Mechanics: The Physics and Mathematics of Quantum Theory</span></em>. Springer.\n</div>\n<div id=\"ref-GRW1986\" class=\"csl-entry\" role=\"listitem\">\nGhirardi, G. C., A. Rimini, and T. Weber. 1986. <span>“<span class=\"nocase\">Unified dynamics for microscopic and macroscopic systems</span>.”</span> <em>Physical Review D</em> 34: 470–91.\n</div>\n<div id=\"ref-Helstrom1976\" class=\"csl-entry\" role=\"listitem\">\nHelstrom, Carl W. 1976. <em><span class=\"nocase\">Quantum Detection and Estimation Theory</span></em>. Academic Press.\n</div>\n<div id=\"ref-JoosZeh1985\" class=\"csl-entry\" role=\"listitem\">\nJoos, Erich, and H. Dieter Zeh. 1985. <span>“<span class=\"nocase\">The emergence of classical properties through interaction with the environment</span>.”</span> <em>Zeitschrift Für Physik B</em> 59: 223–43.\n</div>\n<div id=\"ref-KochenSpecker1967\" class=\"csl-entry\" role=\"listitem\">\nKochen, Simon, and Ernst P. Specker. 1967. <span>“<span class=\"nocase\">The problem of hidden variables in quantum mechanics</span>.”</span> <em>Journal of Mathematics and Mechanics</em> 17: 59–87.\n</div>\n<div id=\"ref-vonNeumann1932\" class=\"csl-entry\" role=\"listitem\">\nNeumann, John von. 1932. <em><span class=\"nocase\">Mathematische Grundlagen der Quantenmechanik</span></em>. Springer.\n</div>\n<div id=\"ref-Schlosshauer2007\" class=\"csl-entry\" role=\"listitem\">\nSchlosshauer, Maximilian. 2007. <em><span class=\"nocase\">Decoherence and the Quantum-to-Classical Transition</span></em>. Springer.\n</div>\n<div id=\"ref-WisemanMilburn2010\" class=\"csl-entry\" role=\"listitem\">\nWiseman, Howard M., and Gerard J. Milburn. 2010. <em><span class=\"nocase\">Quantum Measurement and Control</span></em>. Cambridge University Press.\n</div>\n<div id=\"ref-Zeh1970\" class=\"csl-entry\" role=\"listitem\">\nZeh, H. Dieter. 1970. <span>“<span class=\"nocase\">On the interpretation of measurement in quantum theory</span>.”</span> In <em><span class=\"nocase\">Foundations of Physics</span></em>, 1:69–76.\n</div>\n<div id=\"ref-Zurek1981\" class=\"csl-entry\" role=\"listitem\">\nZurek, Wojciech H. 1981. <span>“<span class=\"nocase\">Pointer basis of quantum apparatus: <span>Into</span> what mixture does the wave packet collapse?</span>”</span> <em>Physical Review D</em> 24: 1516–25.\n</div>\n<div id=\"ref-Zurek1982\" class=\"csl-entry\" role=\"listitem\">\n———. 1982. <span>“<span class=\"nocase\">Environment-induced superselection rules</span>.”</span> <em>Physical Review D</em> 26: 1862–80.\n</div>\n<div id=\"ref-Zurek2003\" class=\"csl-entry\" role=\"listitem\">\n———. 2003. <span>“<span class=\"nocase\">Decoherence, einselection, and the quantum origins of the classical</span>.”</span> <em>Reviews of Modern Physics</em> 75: 715–75.\n</div>\n</div>",
+ "references": [
+  {
+   "id": "Schlosshauer2007",
+   "title": "Decoherence and the Quantum-to-Classical Transition",
+   "authors": [
+    "Schlosshauer, Maximilian"
+   ],
+   "year": "2007",
+   "journal": "",
+   "doi": ""
+  },
+  {
+   "id": "Zurek2003",
+   "title": "Decoherence, einselection, and the quantum origins of the classical",
+   "authors": [
+    "Zurek, Wojciech H."
+   ],
+   "year": "2003",
+   "journal": "Reviews of Modern Physics",
+   "doi": ""
+  },
+  {
+   "id": "JoosZeh1985",
+   "title": "The emergence of classical properties through interaction with the environment",
+   "authors": [
+    "Joos, Erich",
+    "Zeh, H. Dieter"
+   ],
+   "year": "1985",
+   "journal": "Zeitschrift für Physik B",
+   "doi": ""
+  },
+  {
+   "id": "WisemanMilburn2010",
+   "title": "Quantum Measurement and Control",
+   "authors": [
+    "Wiseman, Howard M.",
+    "Milburn, Gerard J."
+   ],
+   "year": "2010",
+   "journal": "",
+   "doi": ""
+  },
+  {
+   "id": "Bell1964",
+   "title": "On the Einstein–Podolsky–Rosen paradox",
+   "authors": [
+    "Bell, John S."
+   ],
+   "year": "1964",
+   "journal": "Physics Physique Fizika",
+   "doi": ""
+  },
+  {
+   "id": "Bohm1952",
+   "title": "A suggested interpretation of the quantum theory in terms of “hidden” variables",
+   "authors": [
+    "Bohm, David"
+   ],
+   "year": "1952",
+   "journal": "Physical Review",
+   "doi": ""
+  },
+  {
+   "id": "GRW1986",
+   "title": "Unified dynamics for microscopic and macroscopic systems",
+   "authors": [
+    "Ghirardi, G. C.",
+    "Rimini, A.",
+    "Weber, T."
+   ],
+   "year": "1986",
+   "journal": "Physical Review D",
+   "doi": ""
+  },
+  {
+   "id": "vonNeumann1932",
+   "title": "Mathematische Grundlagen der Quantenmechanik",
+   "authors": [
+    "Neumann, John"
+   ],
+   "year": "1932",
+   "journal": "",
+   "doi": ""
+  },
+  {
+   "id": "Zurek1981",
+   "title": "Pointer basis of quantum apparatus: Into what mixture does the wave packet collapse?",
+   "authors": [
+    "Zurek, Wojciech H."
+   ],
+   "year": "1981",
+   "journal": "Physical Review D",
+   "doi": ""
+  },
+  {
+   "id": "Zurek1982",
+   "title": "Environment-induced superselection rules",
+   "authors": [
+    "Zurek, Wojciech H."
+   ],
+   "year": "1982",
+   "journal": "Physical Review D",
+   "doi": ""
+  },
+  {
+   "id": "Zeh1970",
+   "title": "On the interpretation of measurement in quantum theory",
+   "authors": [
+    "Zeh, H. Dieter"
+   ],
+   "year": "1970",
+   "journal": "Foundations of Physics",
+   "doi": ""
+  },
+  {
+   "id": "KochenSpecker1967",
+   "title": "The problem of hidden variables in quantum mechanics",
+   "authors": [
+    "Kochen, Simon",
+    "Specker, Ernst P."
+   ],
+   "year": "1967",
+   "journal": "Journal of Mathematics and Mechanics",
+   "doi": ""
+  },
+  {
+   "id": "DuerrTeufel2009",
+   "title": "Bohmian Mechanics: The Physics and Mathematics of Quantum Theory",
+   "authors": [
+    "Dürr, Detlef",
+    "Teufel, Stefan"
+   ],
+   "year": "2009",
+   "journal": "",
+   "doi": ""
+  },
+  {
+   "id": "Helstrom1976",
+   "title": "Quantum Detection and Estimation Theory",
+   "authors": [
+    "Helstrom, Carl W."
+   ],
+   "year": "1976",
+   "journal": "",
+   "doi": ""
+  },
+  {
+   "id": "Bassi2013",
+   "title": "Models of wave-function collapse, underlying theories, and experimental tests",
+   "authors": [
+    "Bassi, Angelo",
+    "Lochan, Kinjalk",
+    "Satin, Seema",
+    "Singh, Tejinder P.",
+    "Ulbricht, Hendrik"
+   ],
+   "year": "2013",
+   "journal": "Reviews of Modern Physics",
+   "doi": ""
+  },
+  {
+   "id": "ChOuWo2016",
+   "title": "On the Skolem Problem for Continuous Linear Dynamical Systems",
+   "authors": [
+    "Chonev, Ventsislav",
+    "Ouaknine, Joël",
+    "Worrell, James"
+   ],
+   "year": "2016",
+   "journal": "43rd International Colloquium on Automata, Languages, and Programming (ICALP 2016)",
+   "doi": ""
+  }
+ ],
+ "warnings": []
+}

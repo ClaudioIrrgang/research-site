@@ -1,0 +1,351 @@
+{
+ "source_date": "2026-07-30",
+ "abstract_html": "<p>A single-history selection law is branch indexical when it marks one branch by an inaccessible label while leaving the unitary dynamics unchanged. The Branch Indexical Theorem identifies a quiescent class of such laws and shows every member is operationally silent on the post-decoherence pointer algebra, a conditional no-go for observable selection within that class. Silence is membership in an equivalence class induced by restriction to that algebra, so the strength of the claim is fixed by the choice of algebra.</p>\n<p>The boundary carries the contribution. One-way diagnostics on measurable functionals detect a population shift, generated inter-block coherence, an affinity defect, and the failure of local realizability, each implying a named restriction fails; no converse holds, and a null reading certifies nothing. Mechanistic amplitude blindness admits no output-level diagnostic. And leaving the class does not purchase observability: a state-dependent law can exit quiescence and remain silent, so restriction violation is necessary for empirical content and does not secure it.</p>\n<p>Three results carry the classification beyond exact idealizations, bounding the deviation under finite calibration error and finite decoherence, and closing the multishot channel through history-wise conditional fidelity.</p>\n<p>The result does not derive the Born rule, solve the measurement problem, choose an ontology, or introduce a new empirical prediction; Born universality is derived from calibration on a spanning family with affinity rather than assumed. The framework separates branch selection, branch actuality, and the truthmaker of actuality, and names which commitments a putatively empirical single-history proposal has already made.</p>",
+ "references_html": "<div id=\"refs\" class=\"references csl-bib-body hanging-indent\" role=\"list\">\n<div id=\"ref-adler2003\" class=\"csl-entry\" role=\"listitem\">\nAdler, S. L. 2003. <span>“<span class=\"nocase\">Why decoherence has not solved the measurement problem: a response to <span>P. W. Anderson</span></span>.”</span> <em>Studies in History and Philosophy of Modern Physics</em> 34: 135–42. <a href=\"https://doi.org/10.1016/S1355-2198(02)00086-2\">https://doi.org/10.1016/S1355-2198(02)00086-2</a>.\n</div>\n<div id=\"ref-adler2007\" class=\"csl-entry\" role=\"listitem\">\n———. 2007. <span>“<span class=\"nocase\">Lower and upper bounds on <span>CSL</span> parameters from latent image formation and <span>IGM</span> heating</span>.”</span> <em>Journal of Physics A: Mathematical and Theoretical</em> 40: 755–63. <a href=\"https://doi.org/10.1088/1751-8113/40/4/011\">https://doi.org/10.1088/1751-8113/40/4/011</a>.\n</div>\n<div id=\"ref-bassi2000\" class=\"csl-entry\" role=\"listitem\">\nBassi, A., and G. C. Ghirardi. 2000. <span>“<span class=\"nocase\">A general argument against the universal validity of the superposition principle</span>.”</span> <em>Physics Letters A</em> 275: 373–81. <a href=\"https://doi.org/10.1016/S0375-9601(00)00612-5\">https://doi.org/10.1016/S0375-9601(00)00612-5</a>.\n</div>\n<div id=\"ref-bassi2013\" class=\"csl-entry\" role=\"listitem\">\nBassi, A., K. Lochan, S. Satin, T. P. Singh, and H. Ulbricht. 2013. <span>“<span class=\"nocase\">Models of wave-function collapse, underlying theories, and experimental tests</span>.”</span> <em>Reviews of Modern Physics</em> 85: 471–527. <a href=\"https://doi.org/10.1103/RevModPhys.85.471\">https://doi.org/10.1103/RevModPhys.85.471</a>.\n</div>\n<div id=\"ref-bigelow1996\" class=\"csl-entry\" role=\"listitem\">\nBigelow, J. 1996. <span>“<span class=\"nocase\">Presentism and properties</span>.”</span> <em>Philosophical Perspectives</em> 10: 35–52.\n</div>\n<div id=\"ref-breuer2002\" class=\"csl-entry\" role=\"listitem\">\nBreuer, H.-P., and F. Petruccione. 2002. <em><span class=\"nocase\">The Theory of Open Quantum Systems</span></em>. Oxford University Press.\n</div>\n<div id=\"ref-bub1996\" class=\"csl-entry\" role=\"listitem\">\nBub, J., and R. Clifton. 1996. <span>“<span class=\"nocase\">A uniqueness theorem for interpretations of quantum mechanics</span>.”</span> <em>Studies in History and Philosophy of Modern Physics</em> 27: 181–219. <a href=\"https://doi.org/10.1016/1355-2198(95)00019-4\">https://doi.org/10.1016/1355-2198(95)00019-4</a>.\n</div>\n<div id=\"ref-carlesso2016\" class=\"csl-entry\" role=\"listitem\">\nCarlesso, M., A. Bassi, P. Falferi, and A. Vinante. 2016. <span>“<span class=\"nocase\">Experimental bounds on collapse models from gravitational wave detectors</span>.”</span> <em>Physical Review D</em> 94: 124036. <a href=\"https://doi.org/10.1103/PhysRevD.94.124036\">https://doi.org/10.1103/PhysRevD.94.124036</a>.\n</div>\n<div id=\"ref-carlesso2025\" class=\"csl-entry\" role=\"listitem\">\nCarlesso, M., A. Vinante, and A. Bassi. 2025. <span>“<span class=\"nocase\">Improved bounds on collapse models from rotational noise of <span>LISA</span> <span>Pathfinder</span></span>.”</span> <em>arXiv Preprint</em>.\n</div>\n<div id=\"ref-colbeck2011\" class=\"csl-entry\" role=\"listitem\">\nColbeck, R., and R. Renner. 2011. <span>“<span class=\"nocase\">No extension of quantum theory can have improved predictive power</span>.”</span> <em>Nature Communications</em> 2: 411. <a href=\"https://doi.org/10.1038/ncomms1416\">https://doi.org/10.1038/ncomms1416</a>.\n</div>\n<div id=\"ref-collett2003\" class=\"csl-entry\" role=\"listitem\">\nCollett, M. J., and P. Pearle. 2003. <span>“<span class=\"nocase\">Problems with the <span>Newton-Schrödinger</span> equations</span>.”</span> <em>Foundations of Physics</em> 33: 1495–1541. <a href=\"https://doi.org/10.1023/A:1026048530567\">https://doi.org/10.1023/A:1026048530567</a>.\n</div>\n<div id=\"ref-despagnat1976\" class=\"csl-entry\" role=\"listitem\">\nd’Espagnat, B. 1976. <em><span class=\"nocase\">Conceptual Foundations of Quantum Mechanics</span></em>. 2nd ed. Reading, MA: W. A. Benjamin.\n</div>\n<div id=\"ref-donadi2021\" class=\"csl-entry\" role=\"listitem\">\nDonadi, S., K. Piscicchia, C. Curceanu, L. Diósi, M. Laubenstein, and A. Bassi. 2021. <span>“<span class=\"nocase\">Underground test of gravity-related wave function collapse</span>.”</span> <em>Nature Physics</em> 17: 74–78. <a href=\"https://doi.org/10.1038/s41567-020-1008-4\">https://doi.org/10.1038/s41567-020-1008-4</a>.\n</div>\n<div id=\"ref-durr1992\" class=\"csl-entry\" role=\"listitem\">\nDürr, D., S. Goldstein, and N. Zanghì. 1992. <span>“<span class=\"nocase\">Quantum equilibrium and the origin of absolute uncertainty</span>.”</span> In <em><span class=\"nocase\">Journal of Statistical Physics</span></em>, 67:843–907. New York: Springer. <a href=\"https://doi.org/10.1007/BF01049004\">https://doi.org/10.1007/BF01049004</a>.\n</div>\n<div id=\"ref-everett1957\" class=\"csl-entry\" role=\"listitem\">\nEverett, H. 1957. <span>“<span class=\"nocase\"><span>‘<span>Relative</span> state’</span> formulation of quantum mechanics</span>.”</span> <em>Reviews of Modern Physics</em> 29 (3): 454–62. <a href=\"https://doi.org/10.1103/RevModPhys.29.454\">https://doi.org/10.1103/RevModPhys.29.454</a>.\n</div>\n<div id=\"ref-fixsen1996\" class=\"csl-entry\" role=\"listitem\">\nFixsen, D. J., E. S. Cheng, J. M. Gales, J. C. Mather, R. A. Shafer, and E. L. Wright. 1996. <span>“<span class=\"nocase\">The cosmic microwave background spectrum from the full <span>COBE FIRAS</span> data set</span>.”</span> <em>The Astrophysical Journal</em> 473: 576–87. <a href=\"https://doi.org/10.1086/178173\">https://doi.org/10.1086/178173</a>.\n</div>\n<div id=\"ref-gisin1989\" class=\"csl-entry\" role=\"listitem\">\nGisin, N. 1989. <span>“<span class=\"nocase\">Stochastic quantum dynamics and relativity</span>.”</span> <em>Helvetica Physica Acta</em> 62: 363–71.\n</div>\n<div id=\"ref-helstrom1976\" class=\"csl-entry\" role=\"listitem\">\nHelstrom, C. W. 1976. <em><span class=\"nocase\">Quantum Detection and Estimation Theory</span></em>. New York: Academic Press.\n</div>\n<div id=\"ref-joos1985\" class=\"csl-entry\" role=\"listitem\">\nJoos, E., and H. D. Zeh. 1985. <span>“<span class=\"nocase\">The emergence of classical properties through interaction with the environment</span>.”</span> <em>Zeitschrift f<span>ü</span>r Physik B</em> 59: 223–43. <a href=\"https://doi.org/10.1007/BF01725541\">https://doi.org/10.1007/BF01725541</a>.\n</div>\n<div id=\"ref-joos2003\" class=\"csl-entry\" role=\"listitem\">\nJoos, E., H. D. Zeh, C. Kiefer, D. J. W. Giulini, J. Kupsch, and I.-O. Stamatescu. 2003. <em><span class=\"nocase\">Decoherence and the Appearance of a Classical World in Quantum Theory</span></em>. 2nd ed. Berlin: Springer. <a href=\"https://doi.org/10.1007/978-3-662-05328-7\">https://doi.org/10.1007/978-3-662-05328-7</a>.\n</div>\n<div id=\"ref-kent1990\" class=\"csl-entry\" role=\"listitem\">\nKent, A. 1990. <span>“<span class=\"nocase\">Against many-worlds interpretations</span>.”</span> <em>International Journal of Modern Physics A</em> 5: 1745–62. <a href=\"https://doi.org/10.1142/S0217751X90000805\">https://doi.org/10.1142/S0217751X90000805</a>.\n</div>\n<div id=\"ref-kent2010\" class=\"csl-entry\" role=\"listitem\">\n———. 2010. <span>“<span class=\"nocase\">One world versus many: the inadequacy of <span>E</span>verettian accounts of evolution, probability, and scientific confirmation</span>.”</span> In <em><span class=\"nocase\">Many Worlds? Everett, Quantum Theory, and Reality</span></em>, edited by S. Saunders, J. Barrett, A. Kent, and D. Wallace. Oxford University Press. <a href=\"https://doi.org/10.1093/acprof:oso/9780199560561.003.0012\">https://doi.org/10.1093/acprof:oso/9780199560561.003.0012</a>.\n</div>\n<div id=\"ref-kent2014\" class=\"csl-entry\" role=\"listitem\">\n———. 2014. <span>“<span class=\"nocase\">Solution to the <span>L</span>orentzian quantum reality problem</span>.”</span> <em>Physical Review A</em> 90: 012107. <a href=\"https://doi.org/10.1103/PhysRevA.90.012107\">https://doi.org/10.1103/PhysRevA.90.012107</a>.\n</div>\n<div id=\"ref-kent2015\" class=\"csl-entry\" role=\"listitem\">\n———. 2015. <span>“<span class=\"nocase\"><span>L</span>orentzian quantum reality: postulates and toy models</span>.”</span> <em>Philosophical Transactions of the Royal Society A</em> 373: 20140241. <a href=\"https://doi.org/10.1098/rsta.2014.0241\">https://doi.org/10.1098/rsta.2014.0241</a>.\n</div>\n<div id=\"ref-markosian2004\" class=\"csl-entry\" role=\"listitem\">\nMarkosian, N. 2004. <span>“<span class=\"nocase\">A defense of presentism</span>.”</span> <em>Oxford Studies in Metaphysics</em> 1: 47–82.\n</div>\n<div id=\"ref-nielsen_chuang\" class=\"csl-entry\" role=\"listitem\">\nNielsen, M. A., and I. L. Chuang. 2000. <em><span class=\"nocase\">Quantum Computation and Quantum Information</span></em>. Cambridge: Cambridge University Press. <a href=\"https://doi.org/10.1017/CBO9780511976667\">https://doi.org/10.1017/CBO9780511976667</a>.\n</div>\n<div id=\"ref-polchinski1991\" class=\"csl-entry\" role=\"listitem\">\nPolchinski, J. 1991. <span>“<span class=\"nocase\"><span class=\"nocase\">Weinberg’s</span> nonlinear quantum mechanics and the <span>EPR</span> paradox</span>.”</span> <em>Physical Review Letters</em> 66: 397–400. <a href=\"https://doi.org/10.1103/PhysRevLett.66.397\">https://doi.org/10.1103/PhysRevLett.66.397</a>.\n</div>\n<div id=\"ref-schlosshauer2005\" class=\"csl-entry\" role=\"listitem\">\nSchlosshauer, M. 2005. <span>“<span class=\"nocase\">Decoherence, the measurement problem, and interpretations of quantum mechanics</span>.”</span> <em>Reviews of Modern Physics</em> 76: 1267–1305. <a href=\"https://doi.org/10.1103/RevModPhys.76.1267\">https://doi.org/10.1103/RevModPhys.76.1267</a>.\n</div>\n<div id=\"ref-weinberg1989\" class=\"csl-entry\" role=\"listitem\">\nWeinberg, S. 1989. <span>“<span class=\"nocase\">Testing quantum mechanics</span>.”</span> <em>Annals of Physics</em> 194: 336–86. <a href=\"https://doi.org/10.1016/0003-4916(89)90276-5\">https://doi.org/10.1016/0003-4916(89)90276-5</a>.\n</div>\n<div id=\"ref-xenonnt2026\" class=\"csl-entry\" role=\"listitem\">\nXENON Collaboration. 2026. <span>“<span class=\"nocase\">Challenging Spontaneous Quantum Collapse with the <span>XENONnT</span> Dark Matter Detector</span>.”</span> <em>Physical Review Letters</em>. <a href=\"https://doi.org/10.1103/2jm3-4976\">https://doi.org/10.1103/2jm3-4976</a>.\n</div>\n<div id=\"ref-zurek2003\" class=\"csl-entry\" role=\"listitem\">\nZurek, W. H. 2003. <span>“<span class=\"nocase\">Decoherence, einselection, and the quantum origins of the classical</span>.”</span> <em>Reviews of Modern Physics</em> 75: 715–75. <a href=\"https://doi.org/10.1103/RevModPhys.75.715\">https://doi.org/10.1103/RevModPhys.75.715</a>.\n</div>\n</div>",
+ "references": [
+  {
+   "id": "donadi2021",
+   "title": "Underground test of gravity-related wave function collapse",
+   "authors": [
+    "Donadi, S.",
+    "Piscicchia, K.",
+    "Curceanu, C.",
+    "Diósi, L.",
+    "Laubenstein, M.",
+    "Bassi, A."
+   ],
+   "year": "2021",
+   "journal": "Nature Physics",
+   "doi": "10.1038/s41567-020-1008-4"
+  },
+  {
+   "id": "weinberg1989",
+   "title": "Testing quantum mechanics",
+   "authors": [
+    "Weinberg, S."
+   ],
+   "year": "1989",
+   "journal": "Annals of Physics",
+   "doi": "10.1016/0003-4916(89)90276-5"
+  },
+  {
+   "id": "gisin1989",
+   "title": "Stochastic quantum dynamics and relativity",
+   "authors": [
+    "Gisin, N."
+   ],
+   "year": "1989",
+   "journal": "Helvetica Physica Acta",
+   "doi": ""
+  },
+  {
+   "id": "polchinski1991",
+   "title": "Weinberg’s nonlinear quantum mechanics and the EPR paradox",
+   "authors": [
+    "Polchinski, J."
+   ],
+   "year": "1991",
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/PhysRevLett.66.397"
+  },
+  {
+   "id": "kent1990",
+   "title": "Against many-worlds interpretations",
+   "authors": [
+    "Kent, A."
+   ],
+   "year": "1990",
+   "journal": "International Journal of Modern Physics A",
+   "doi": "10.1142/S0217751X90000805"
+  },
+  {
+   "id": "kent2010",
+   "title": "One world versus many: the inadequacy of Everettian accounts of evolution, probability, and scientific confirmation",
+   "authors": [
+    "Kent, A."
+   ],
+   "year": "2010",
+   "journal": "Many Worlds? Everett, Quantum Theory, and Reality",
+   "doi": "10.1093/acprof:oso/9780199560561.003.0012"
+  },
+  {
+   "id": "kent2014",
+   "title": "Solution to the Lorentzian quantum reality problem",
+   "authors": [
+    "Kent, A."
+   ],
+   "year": "2014",
+   "journal": "Physical Review A",
+   "doi": "10.1103/PhysRevA.90.012107"
+  },
+  {
+   "id": "kent2015",
+   "title": "Lorentzian quantum reality: postulates and toy models",
+   "authors": [
+    "Kent, A."
+   ],
+   "year": "2015",
+   "journal": "Philosophical Transactions of the Royal Society A",
+   "doi": "10.1098/rsta.2014.0241"
+  },
+  {
+   "id": "zurek2003",
+   "title": "Decoherence, einselection, and the quantum origins of the classical",
+   "authors": [
+    "Zurek, W. H."
+   ],
+   "year": "2003",
+   "journal": "Reviews of Modern Physics",
+   "doi": "10.1103/RevModPhys.75.715"
+  },
+  {
+   "id": "bigelow1996",
+   "title": "Presentism and properties",
+   "authors": [
+    "Bigelow, J."
+   ],
+   "year": "1996",
+   "journal": "Philosophical Perspectives",
+   "doi": ""
+  },
+  {
+   "id": "markosian2004",
+   "title": "A defense of presentism",
+   "authors": [
+    "Markosian, N."
+   ],
+   "year": "2004",
+   "journal": "Oxford Studies in Metaphysics",
+   "doi": ""
+  },
+  {
+   "id": "carlesso2016",
+   "title": "Experimental bounds on collapse models from gravitational wave detectors",
+   "authors": [
+    "Carlesso, M.",
+    "Bassi, A.",
+    "Falferi, P.",
+    "Vinante, A."
+   ],
+   "year": "2016",
+   "journal": "Physical Review D",
+   "doi": "10.1103/PhysRevD.94.124036"
+  },
+  {
+   "id": "adler2007",
+   "title": "Lower and upper bounds on CSL parameters from latent image formation and IGM heating",
+   "authors": [
+    "Adler, S. L."
+   ],
+   "year": "2007",
+   "journal": "Journal of Physics A: Mathematical and Theoretical",
+   "doi": "10.1088/1751-8113/40/4/011"
+  },
+  {
+   "id": "fixsen1996",
+   "title": "The cosmic microwave background spectrum from the full COBE FIRAS data set",
+   "authors": [
+    "Fixsen, D. J.",
+    "Cheng, E. S.",
+    "Gales, J. M.",
+    "Mather, J. C.",
+    "Shafer, R. A.",
+    "Wright, E. L."
+   ],
+   "year": "1996",
+   "journal": "The Astrophysical Journal",
+   "doi": "10.1086/178173"
+  },
+  {
+   "id": "joos2003",
+   "title": "Decoherence and the Appearance of a Classical World in Quantum Theory",
+   "authors": [
+    "Joos, E.",
+    "Zeh, H. D.",
+    "Kiefer, C.",
+    "Giulini, D. J. W.",
+    "Kupsch, J.",
+    "Stamatescu, I.-O."
+   ],
+   "year": "2003",
+   "journal": "",
+   "doi": "10.1007/978-3-662-05328-7"
+  },
+  {
+   "id": "nielsen_chuang",
+   "title": "Quantum Computation and Quantum Information",
+   "authors": [
+    "Nielsen, M. A.",
+    "Chuang, I. L."
+   ],
+   "year": "2000",
+   "journal": "",
+   "doi": "10.1017/CBO9780511976667"
+  },
+  {
+   "id": "helstrom1976",
+   "title": "Quantum Detection and Estimation Theory",
+   "authors": [
+    "Helstrom, C. W."
+   ],
+   "year": "1976",
+   "journal": "",
+   "doi": ""
+  },
+  {
+   "id": "breuer2002",
+   "title": "The Theory of Open Quantum Systems",
+   "authors": [
+    "Breuer, H.-P.",
+    "Petruccione, F."
+   ],
+   "year": "2002",
+   "journal": "",
+   "doi": ""
+  },
+  {
+   "id": "collett2003",
+   "title": "Problems with the Newton-Schrödinger equations",
+   "authors": [
+    "Collett, M. J.",
+    "Pearle, P."
+   ],
+   "year": "2003",
+   "journal": "Foundations of Physics",
+   "doi": "10.1023/A:1026048530567"
+  },
+  {
+   "id": "everett1957",
+   "title": "“Relative state” formulation of quantum mechanics",
+   "authors": [
+    "Everett, H."
+   ],
+   "year": "1957",
+   "journal": "Reviews of Modern Physics",
+   "doi": "10.1103/RevModPhys.29.454"
+  },
+  {
+   "id": "xenonnt2026",
+   "title": "Challenging Spontaneous Quantum Collapse with the XENONnT Dark Matter Detector",
+   "authors": [
+    "XENON Collaboration"
+   ],
+   "year": "2026",
+   "journal": "Physical Review Letters",
+   "doi": "10.1103/2jm3-4976"
+  },
+  {
+   "id": "carlesso2025",
+   "title": "Improved bounds on collapse models from rotational noise of LISA Pathfinder",
+   "authors": [
+    "Carlesso, M.",
+    "Vinante, A.",
+    "Bassi, A."
+   ],
+   "year": "2025",
+   "journal": "arXiv preprint",
+   "doi": ""
+  },
+  {
+   "id": "despagnat1976",
+   "title": "Conceptual Foundations of Quantum Mechanics",
+   "authors": [
+    "Espagnat, B."
+   ],
+   "year": "1976",
+   "journal": "",
+   "doi": ""
+  },
+  {
+   "id": "adler2003",
+   "title": "Why decoherence has not solved the measurement problem: a response to P. W. Anderson",
+   "authors": [
+    "Adler, S. L."
+   ],
+   "year": "2003",
+   "journal": "Studies in History and Philosophy of Modern Physics",
+   "doi": "10.1016/S1355-2198(02)00086-2"
+  },
+  {
+   "id": "schlosshauer2005",
+   "title": "Decoherence, the measurement problem, and interpretations of quantum mechanics",
+   "authors": [
+    "Schlosshauer, M."
+   ],
+   "year": "2005",
+   "journal": "Reviews of Modern Physics",
+   "doi": "10.1103/RevModPhys.76.1267"
+  },
+  {
+   "id": "durr1992",
+   "title": "Quantum equilibrium and the origin of absolute uncertainty",
+   "authors": [
+    "Dürr, D.",
+    "Goldstein, S.",
+    "Zanghì, N."
+   ],
+   "year": "1992",
+   "journal": "Journal of Statistical Physics",
+   "doi": "10.1007/BF01049004"
+  },
+  {
+   "id": "colbeck2011",
+   "title": "No extension of quantum theory can have improved predictive power",
+   "authors": [
+    "Colbeck, R.",
+    "Renner, R."
+   ],
+   "year": "2011",
+   "journal": "Nature Communications",
+   "doi": "10.1038/ncomms1416"
+  },
+  {
+   "id": "bub1996",
+   "title": "A uniqueness theorem for interpretations of quantum mechanics",
+   "authors": [
+    "Bub, J.",
+    "Clifton, R."
+   ],
+   "year": "1996",
+   "journal": "Studies in History and Philosophy of Modern Physics",
+   "doi": "10.1016/1355-2198(95)00019-4"
+  },
+  {
+   "id": "bassi2013",
+   "title": "Models of wave-function collapse, underlying theories, and experimental tests",
+   "authors": [
+    "Bassi, A.",
+    "Lochan, K.",
+    "Satin, S.",
+    "Singh, T. P.",
+    "Ulbricht, H."
+   ],
+   "year": "2013",
+   "journal": "Reviews of Modern Physics",
+   "doi": "10.1103/RevModPhys.85.471"
+  },
+  {
+   "id": "bassi2000",
+   "title": "A general argument against the universal validity of the superposition principle",
+   "authors": [
+    "Bassi, A.",
+    "Ghirardi, G. C."
+   ],
+   "year": "2000",
+   "journal": "Physics Letters A",
+   "doi": "10.1016/S0375-9601(00)00612-5"
+  },
+  {
+   "id": "joos1985",
+   "title": "The emergence of classical properties through interaction with the environment",
+   "authors": [
+    "Joos, E.",
+    "Zeh, H. D."
+   ],
+   "year": "1985",
+   "journal": "Zeitschrift für Physik B",
+   "doi": "10.1007/BF01725541"
+  }
+ ],
+ "warnings": []
+}

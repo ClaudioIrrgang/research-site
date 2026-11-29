@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A No-Go Theorem for Deterministic Born Recovery from Branch-Conditioned Records | Claudio Irrgang</title>
+<meta name="description" content="This preprint proves a scoped no-go theorem for deterministic recovery of Born-rule probabilities from branch-conditioned records under a pointer-commuting post-premeasurement regime. Under explicit structural assumptions, any deterministic measurable selector acting only on admissible records…">
+<link rel="canonical" href="https://research.cvicad.com/papers/born-recovery-no-go/">
+<style>:root{--bg:#fdfdfb;--fg:#1d1d1b;--muted:#5f5f5a;--rule:#e3e2dc;--link:#1f4e8c;--btn:#1f4e8c;--btn-fg:#fff;--code:#f3f2ed}@media (prefers-color-scheme:dark){:root{--bg:#16171a;--fg:#e6e4de;--muted:#a09d95;--rule:#2e3036;--link:#8db4ec;--btn:#8db4ec;--btn-fg:#111;--code:#202227}}*{box-sizing:border-box}html{font-size:18px}body{margin:0;background:var(--bg);color:var(--fg);font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;line-height:1.6}main,header.site,footer{max-width:44rem;margin:0 auto;padding:0 1.25rem}header.site{display:flex;justify-content:space-between;align-items:baseline;padding-top:1.25rem;padding-bottom:.75rem;border-bottom:1px solid var(--rule);font-family:system-ui,sans-serif;font-size:.85rem}header.site a{color:var(--fg);text-decoration:none;font-weight:600}header.site span{color:var(--muted)}a{color:var(--link);text-underline-offset:2px}h1{font-size:1.75rem;line-height:1.25;margin:2rem 0 .5rem}h2{font-family:system-ui,sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2.5rem 0 .75rem;border-bottom:1px solid var(--rule);padding-bottom:.3rem}figure.banner{margin:1.25rem 0 0}figure.banner img{display:block;width:100%;height:auto;border-radius:4px}.intro p{margin:.5rem 0}.links,.byline,.crumb,.note,.m,.kw,.doi{font-family:system-ui,sans-serif;font-size:.8rem;color:var(--muted)}.crumb{margin-top:1.5rem}ul.papers{list-style:none;padding:0;margin:0}ul.papers li{margin:0 0 1.25rem}ul.papers .t{display:block;font-size:1.05rem;text-decoration:none;color:var(--fg)}ul.papers .t:hover{color:var(--link);text-decoration:underline}ul.papers .m{display:block}details.abs summary{list-style:none;cursor:pointer;font-family:system-ui,sans-serif;font-size:.8rem;color:var(--link);margin-top:.2rem;width:max-content}details.abs summary::-webkit-details-marker{display:none}details.abs summary::before{content:"[+] ";font-family:ui-monospace,monospace}details.abs[open] summary::before{content:"[\2212] "}details.abs p{font-size:.9rem;margin:.5rem 0}details.abs[open]{border-left:2px solid var(--rule);padding-left:.9rem;margin-top:.3rem}.actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1.25rem 0}.btn{font-family:system-ui,sans-serif;font-size:.85rem;padding:.45rem .9rem;border-radius:4px;background:var(--btn);color:var(--btn-fg);text-decoration:none;border:1px solid var(--btn)}.btn.alt{background:transparent;color:var(--link)}.cite{font-size:.95rem}pre.bib{background:var(--code);padding:.9rem 1rem;border-radius:4px;overflow-x:auto;font-size:.75rem;line-height:1.45}dl.tools{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1.25rem;margin:0;font-family:system-ui,sans-serif;font-size:.85rem}dl.tools dt{color:var(--muted)}dl.tools dd{margin:0}@media (max-width:600px){dl.tools{grid-template-columns:1fr}dl.tools dd{margin-bottom:.5rem}}.refs{font-size:.85rem}.refs .csl-entry{margin:0 0 .55rem;padding-left:1.5rem;text-indent:-1.5rem;overflow-wrap:anywhere}math{font-size:1.05em}footer{margin-top:4rem;padding-top:1rem;padding-bottom:2rem;border-top:1px solid var(--rule)}footer p{font-family:system-ui,sans-serif;font-size:.75rem;color:var(--muted)}@media (max-width:600px){html{font-size:16px}h1{font-size:1.45rem}}</style>
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta name="citation_title" content="A No-Go Theorem for Deterministic Born Recovery from Branch-Conditioned Records">
+<meta name="citation_author" content="Irrgang, Claudio">
+<meta name="citation_author_orcid" content="https://orcid.org/0009-0002-1567-2283">
+<meta name="citation_publication_date" content="2026/03/19">
+<meta name="citation_online_date" content="2026/03/19">
+<meta name="citation_doi" content="10.5281/zenodo.19076149">
+<meta name="citation_abstract_html_url" content="https://research.cvicad.com/papers/born-recovery-no-go/">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="Born Rule">
+<meta name="citation_keywords" content="Decoherence">
+<meta name="citation_keywords" content="Measurement Problem">
+<meta name="citation_keywords" content="Quantum Foundations">
+<meta name="citation_keywords" content="No-go Theorem">
+<meta name="citation_reference" content="citation_title=Decoherence and the Quantum-to-Classical Transition; citation_author=Schlosshauer, Maximilian; citation_publication_date=2007">
+<meta name="citation_reference" content="citation_title=Decoherence, einselection, and the quantum origins of the classical; citation_author=Zurek, Wojciech H.; citation_publication_date=2003; citation_journal_title=Reviews of Modern Physics">
+<meta name="citation_reference" content="citation_title=The emergence of classical properties through interaction with the environment; citation_author=Joos, Erich; citation_author=Zeh, H. Dieter; citation_publication_date=1985; citation_journal_title=Zeitschrift für Physik B">
+<meta name="citation_reference" content="citation_title=Quantum Measurement and Control; citation_author=Wiseman, Howard M.; citation_author=Milburn, Gerard J.; citation_publication_date=2010">
+<meta name="citation_reference" content="citation_title=On the Einstein–Podolsky–Rosen paradox; citation_author=Bell, John S.; citation_publication_date=1964; citation_journal_title=Physics Physique Fizika">
+<meta name="citation_reference" content="citation_title=A suggested interpretation of the quantum theory in terms of “hidden” variables; citation_author=Bohm, David; citation_publication_date=1952; citation_journal_title=Physical Review">
+<meta name="citation_reference" content="citation_title=Unified dynamics for microscopic and macroscopic systems; citation_author=Ghirardi, G. C.; citation_author=Rimini, A.; citation_author=Weber, T.; citation_publication_date=1986; citation_journal_title=Physical Review D">
+<meta name="citation_reference" content="citation_title=Mathematische Grundlagen der Quantenmechanik; citation_author=Neumann, John; citation_publication_date=1932">
+<meta name="citation_reference" content="citation_title=Pointer basis of quantum apparatus: Into what mixture does the wave packet collapse?; citation_author=Zurek, Wojciech H.; citation_publication_date=1981; citation_journal_title=Physical Review D">
+<meta name="citation_reference" content="citation_title=Environment-induced superselection rules; citation_author=Zurek, Wojciech H.; citation_publication_date=1982; citation_journal_title=Physical Review D">
+<meta name="citation_reference" content="citation_title=On the interpretation of measurement in quantum theory; citation_author=Zeh, H. Dieter; citation_publication_date=1970; citation_journal_title=Foundations of Physics">
+<meta name="citation_reference" content="citation_title=The problem of hidden variables in quantum mechanics; citation_author=Kochen, Simon; citation_author=Specker, Ernst P.; citation_publication_date=1967; citation_journal_title=Journal of Mathematics and Mechanics">
+<meta name="citation_reference" content="citation_title=Bohmian Mechanics: The Physics and Mathematics of Quantum Theory; citation_author=Dürr, Detlef; citation_author=Teufel, Stefan; citation_publication_date=2009">
+<meta name="citation_reference" content="citation_title=Quantum Detection and Estimation Theory; citation_author=Helstrom, Carl W.; citation_publication_date=1976">
+<meta name="citation_reference" content="citation_title=Models of wave-function collapse, underlying theories, and experimental tests; citation_author=Bassi, Angelo; citation_author=Lochan, Kinjalk; citation_author=Satin, Seema; citation_author=Singh, Tejinder P.; citation_author=Ulbricht, Hendrik; citation_publication_date=2013; citation_journal_title=Reviews of Modern Physics">
+<meta name="citation_reference" content="citation_title=On the Skolem Problem for Continuous Linear Dynamical Systems; citation_author=Chonev, Ventsislav; citation_author=Ouaknine, Joël; citation_author=Worrell, James; citation_publication_date=2016; citation_journal_title=43rd International Colloquium on Automata, Languages, and Programming (ICALP 2016)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "A No-Go Theorem for Deterministic Born Recovery from Branch-Conditioned Records", "name": "A No-Go Theorem for Deterministic Born Recovery from Branch-Conditioned Records", "author": {"@type": "Person", "name": "Claudio Irrgang", "sameAs": "https://orcid.org/0009-0002-1567-2283"}, "datePublished": "2026-03-19", "abstract": "This preprint proves a scoped no-go theorem for deterministic recovery of Born-rule probabilities from branch-conditioned records under a pointer-commuting post-premeasurement regime. Under explicit structural assumptions, any deterministic measurable selector acting only on admissible records induces a fixed column-stochastic transform of the Born weights. Exact Born recovery on an open set is therefore possible only when the conditional record laws identify the branch almost surely. The result does not claim a general impossibility theorem for quantum measurement; rather, it isolates a specific obstruction for deterministic record-based schemes and clarifies where additional amplitude-sensitive structure would be required.", "keywords": "Born Rule, Decoherence, Measurement Problem, Quantum Foundations, No-go Theorem", "identifier": "https://doi.org/10.5281/zenodo.19076149", "sameAs": "https://doi.org/10.5281/zenodo.19076149", "url": "https://research.cvicad.com/papers/born-recovery-no-go/", "license": "https://creativecommons.org/licenses/by/4.0/"}</script>
+</head>
+<body>
+<header class="site"><a href="../../index.html">Claudio Irrgang</a><span>Research papers</span></header>
+<main>
+<article>
+<p class="crumb"><a href="../../index.html">All papers</a></p>
+<h1>A No-Go Theorem for Deterministic Born Recovery from Branch-Conditioned Records</h1>
+<p class="byline">Claudio Irrgang · 2026-03-19 · v2</p>
+<p class="actions"><a class="btn" href="https://doi.org/10.5281/zenodo.19076149">PDF on Zenodo</a>
+<span class="doi">DOI <a href="https://doi.org/10.5281/zenodo.19076149">10.5281/zenodo.19076149</a></span></p>
+<h2>Abstract</h2>
+<p>This preprint proves a scoped no-go theorem for deterministic recovery of Born-rule probabilities from branch-conditioned records under a pointer-commuting post-premeasurement regime. Under explicit structural assumptions, any deterministic measurable selector acting only on admissible records induces a fixed column-stochastic transform of the Born weights. Exact Born recovery on an open set is therefore possible only when the conditional record laws identify the branch almost surely. The result does not claim a general impossibility theorem for quantum measurement; rather, it isolates a specific obstruction for deterministic record-based schemes and clarifies where additional amplitude-sensitive structure would be required.</p>
+<p class="note">Supplementary files (whitepaper_sympy.py) are on <a href="https://doi.org/10.5281/zenodo.19076149">Zenodo</a>.</p>
+<h2>Cite</h2>
+<p class="cite">Irrgang, C. (2026). <em>A No-Go Theorem for Deterministic Born Recovery from Branch-Conditioned Records</em>. Zenodo. https://doi.org/10.5281/zenodo.19076149</p>
+<pre class="bib">@misc{irrgang2026born,
+  author    = {Irrgang, Claudio},
+  title     = {A No-Go Theorem for Deterministic Born Recovery from Branch-Conditioned Records},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.19076149},
+  url       = {https://doi.org/10.5281/zenodo.19076149}
+}</pre>
+<p class="note">The DOI above covers all versions and always resolves to the latest.</p>
+<h2>References</h2>
+<div class="refs"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Bassi2013" class="csl-entry" role="listitem">
+Bassi, Angelo, Kinjalk Lochan, Seema Satin, Tejinder P. Singh, and Hendrik Ulbricht. 2013. <span>“<span class="nocase">Models of wave-function collapse, underlying theories, and experimental tests</span>.”</span> <em>Reviews of Modern Physics</em> 85: 471–527.
+</div>
+<div id="ref-Bell1964" class="csl-entry" role="listitem">
+Bell, John S. 1964. <span>“<span class="nocase">On the <span>Einstein</span>–<span>Podolsky</span>–<span>Rosen</span> paradox</span>.”</span> <em>Physics Physique Fizika</em> 1: 195–200.
+</div>
+<div id="ref-Bohm1952" class="csl-entry" role="listitem">
+Bohm, David. 1952. <span>“<span class="nocase">A suggested interpretation of the quantum theory in terms of <span>‘hidden’</span> variables</span>.”</span> <em>Physical Review</em> 85: 166–93.
+</div>
+<div id="ref-ChOuWo2016" class="csl-entry" role="listitem">
+Chonev, Ventsislav, Joël Ouaknine, and James Worrell. 2016. <span>“<span class="nocase">On the <span>Skolem</span> Problem for Continuous Linear Dynamical Systems</span>.”</span> In <em><span class="nocase">43rd International Colloquium on Automata, Languages, and Programming (ICALP 2016)</span></em>, 55:100:1–13. Leibniz International Proceedings in Informatics (LIPIcs).
+</div>
+<div id="ref-DuerrTeufel2009" class="csl-entry" role="listitem">
+Dürr, Detlef, and Stefan Teufel. 2009. <em><span class="nocase">Bohmian Mechanics: The Physics and Mathematics of Quantum Theory</span></em>. Springer.
+</div>
+<div id="ref-GRW1986" class="csl-entry" role="listitem">
+Ghirardi, G. C., A. Rimini, and T. Weber. 1986. <span>“<span class="nocase">Unified dynamics for microscopic and macroscopic systems</span>.”</span> <em>Physical Review D</em> 34: 470–91.
+</div>
+<div id="ref-Helstrom1976" class="csl-entry" role="listitem">
+Helstrom, Carl W. 1976. <em><span class="nocase">Quantum Detection and Estimation Theory</span></em>. Academic Press.
+</div>
+<div id="ref-JoosZeh1985" class="csl-entry" role="listitem">
+Joos, Erich, and H. Dieter Zeh. 1985. <span>“<span class="nocase">The emergence of classical properties through interaction with the environment</span>.”</span> <em>Zeitschrift Für Physik B</em> 59: 223–43.
+</div>
+<div id="ref-KochenSpecker1967" class="csl-entry" role="listitem">
+Kochen, Simon, and Ernst P. Specker. 1967. <span>“<span class="nocase">The problem of hidden variables in quantum mechanics</span>.”</span> <em>Journal of Mathematics and Mechanics</em> 17: 59–87.
+</div>
+<div id="ref-vonNeumann1932" class="csl-entry" role="listitem">
+Neumann, John von. 1932. <em><span class="nocase">Mathematische Grundlagen der Quantenmechanik</span></em>. Springer.
+</div>
+<div id="ref-Schlosshauer2007" class="csl-entry" role="listitem">
+Schlosshauer, Maximilian. 2007. <em><span class="nocase">Decoherence and the Quantum-to-Classical Transition</span></em>. Springer.
+</div>
+<div id="ref-WisemanMilburn2010" class="csl-entry" role="listitem">
+Wiseman, Howard M., and Gerard J. Milburn. 2010. <em><span class="nocase">Quantum Measurement and Control</span></em>. Cambridge University Press.
+</div>
+<div id="ref-Zeh1970" class="csl-entry" role="listitem">
+Zeh, H. Dieter. 1970. <span>“<span class="nocase">On the interpretation of measurement in quantum theory</span>.”</span> In <em><span class="nocase">Foundations of Physics</span></em>, 1:69–76.
+</div>
+<div id="ref-Zurek1981" class="csl-entry" role="listitem">
+Zurek, Wojciech H. 1981. <span>“<span class="nocase">Pointer basis of quantum apparatus: <span>Into</span> what mixture does the wave packet collapse?</span>”</span> <em>Physical Review D</em> 24: 1516–25.
+</div>
+<div id="ref-Zurek1982" class="csl-entry" role="listitem">
+———. 1982. <span>“<span class="nocase">Environment-induced superselection rules</span>.”</span> <em>Physical Review D</em> 26: 1862–80.
+</div>
+<div id="ref-Zurek2003" class="csl-entry" role="listitem">
+———. 2003. <span>“<span class="nocase">Decoherence, einselection, and the quantum origins of the classical</span>.”</span> <em>Reviews of Modern Physics</em> 75: 715–75.
+</div>
+</div></div>
+<h2>License</h2>
+<p class="cite"><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a></p>
+<h2>Keywords</h2>
+<p class="kw">Born Rule, Decoherence, Measurement Problem, Quantum Foundations, No-go Theorem</p>
+</article>
+</main>
+<footer>
+<p>Claudio Irrgang · <a href="https://orcid.org/0009-0002-1567-2283">ORCID 0009-0002-1567-2283</a> · <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Irrgang%2C%20Claudio%22">Zenodo</a></p>
+</footer>
+</body>
+</html>

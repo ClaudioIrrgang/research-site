@@ -1,0 +1,176 @@
+{
+ "source_date": "2026-05-03",
+ "abstract_html": "<p>This paper introduces Irreversible Compression Commitment (ICC), a typed axiomatic framework for sequential irreversible commitment processes. Each commitment step is decomposed into a three-stage pipeline with explicit domain and codomain types: deterministic flow on density matrices, deterministic many-to-one extraction of outcome probabilities, and non-deterministic sampling to a single committed outcome. Three axioms constrain the pipeline (finiteness, boundary compression, and commitment decomposition), with compression stated at the finite boundary level of distinguishable inputs and outputs rather than on the continuous density-matrix interior.</p>\n<p>Under these axioms, the main theorem is structural. It establishes strict boundary compression, non-recoverability of prior inputs from committed outcomes, and non-deterministic irreversibility; a corollary captures the discreteness, irreversibility, and sequentiality of the chain index. The primary nontrivial content of the framework, however, is not this single-step structural theorem but the chain accumulation theorem and the typed collision-geometry proposition: the exponential growth of compatible histories under iterated compression and the typed constraint on where collisions occur. These results go beyond the pigeonhole-derived non-recoverability by quantifying and structuring the ambiguity induced by the pipeline. The contribution of the framework is not the discovery of a new dynamical law, but rather the formal isolation of a compact typed package sufficient for these consequences and the explicit tracking of which axioms support which results. Three targeted weakenings produce three distinct loss patterns, demonstrating that the structural ingredients are independent.</p>\n<p>The framework does not resolve the physical mechanism of single-outcome selection, and it does not establish that any physical system instantiates ICC. Rather, it provides an abstract target for comparing candidate realizations, weakened variants, and neighboring formal frameworks.</p>",
+ "references_html": "<div id=\"refs\" class=\"references csl-bib-body hanging-indent\" role=\"list\">\n<div id=\"ref-bennett1982\" class=\"csl-entry\" role=\"listitem\">\nBennett, Charles H. 1982. <span>“<span class=\"nocase\">The Thermodynamics of Computation—a Review</span>.”</span> <em>International Journal of Theoretical Physics</em> 21 (12): 905–40. <a href=\"https://doi.org/10.1007/BF02084158\">https://doi.org/10.1007/BF02084158</a>.\n</div>\n<div id=\"ref-davies1970\" class=\"csl-entry\" role=\"listitem\">\nDavies, E. Brian, and John T. Lewis. 1970. <span>“<span class=\"nocase\">An operational approach to quantum probability</span>.”</span> <em>Communications in Mathematical Physics</em> 17 (3): 239–60. <a href=\"https://doi.org/10.1007/BF01647093\">https://doi.org/10.1007/BF01647093</a>.\n</div>\n<div id=\"ref-fritz2020\" class=\"csl-entry\" role=\"listitem\">\nFritz, Tobias. 2020. <span>“<span class=\"nocase\">A synthetic approach to <span>M</span>arkov kernels, conditional independence and theorems on sufficient statistics</span>.”</span> <em>Advances in Mathematics</em> 370: 107239. <a href=\"https://arxiv.org/abs/1908.07021\">https://arxiv.org/abs/1908.07021</a>.\n</div>\n<div id=\"ref-gellmann1990\" class=\"csl-entry\" role=\"listitem\">\nGell-Mann, Murray, and James B. Hartle. 1990. <span>“<span class=\"nocase\">Quantum mechanics in the light of quantum cosmology</span>.”</span> In <em><span class=\"nocase\">Complexity, Entropy, and the Physics of Information</span></em>, edited by Wojciech H. Zurek, VIII:425–58. Santa Fe Institute Studies in the Sciences of Complexity. Addison-Wesley.\n</div>\n<div id=\"ref-gks1976\" class=\"csl-entry\" role=\"listitem\">\nGorini, Vittorio, Andrzej Kossakowski, and E. C. G. Sudarshan. 1976. <span>“<span class=\"nocase\">Completely Positive Dynamical Semigroups of <span class=\"math inline\"><em>N</em></span>-Level Systems</span>.”</span> <em>Journal of Mathematical Physics</em> 17 (5): 821–25. <a href=\"https://doi.org/10.1063/1.522979\">https://doi.org/10.1063/1.522979</a>.\n</div>\n<div id=\"ref-griffiths1984\" class=\"csl-entry\" role=\"listitem\">\nGriffiths, Robert B. 1984. <span>“<span class=\"nocase\">Consistent histories and the interpretation of quantum mechanics</span>.”</span> <em>Journal of Statistical Physics</em> 36 (1–2): 219–72. <a href=\"https://doi.org/10.1007/BF01015734\">https://doi.org/10.1007/BF01015734</a>.\n</div>\n<div id=\"ref-griffiths1998\" class=\"csl-entry\" role=\"listitem\">\n———. 1998. <span>“<span class=\"nocase\">Choice of consistent family, and quantum incompatibility</span>.”</span> <em>Physical Review A</em> 57 (3): 1604–18. <a href=\"https://doi.org/10.1103/PhysRevA.57.1604\">https://doi.org/10.1103/PhysRevA.57.1604</a>.\n</div>\n<div id=\"ref-hulse2018\" class=\"csl-entry\" role=\"listitem\">\nHulse, Austin, Benjamin Schumacher, and Michael D. Westmoreland. 2018. <span>“<span>Axiomatic Information Thermodynamics</span>.”</span> <em>Entropy</em> 20 (4): 237. <a href=\"https://doi.org/10.3390/e20040237\">https://doi.org/10.3390/e20040237</a>.\n</div>\n<div id=\"ref-huot2019\" class=\"csl-entry\" role=\"listitem\">\nHuot, Mathieu, and Sam Staton. 2019. <span>“<span class=\"nocase\">Quantum Channels as a Categorical Completion</span>.”</span> <em>Electronic Notes in Theoretical Computer Science</em> 341: 31–54. <a href=\"https://doi.org/10.1016/j.entcs.2019.04.003\">https://doi.org/10.1016/j.entcs.2019.04.003</a>.\n</div>\n<div id=\"ref-jacobs2015\" class=\"csl-entry\" role=\"listitem\">\nJacobs, Bart. 2015. <span>“<span class=\"nocase\">New directions in categorical logic, for classical, probabilistic and quantum logic</span>.”</span> <em>Logical Methods in Computer Science</em> 11 (3): 1–76. <a href=\"https://doi.org/10.2168/LMCS-11(3:24)2015\">https://doi.org/10.2168/LMCS-11(3:24)2015</a>.\n</div>\n<div id=\"ref-landauer1961\" class=\"csl-entry\" role=\"listitem\">\nLandauer, Rolf. 1961. <span>“<span class=\"nocase\">Irreversibility and heat generation in the computing process</span>.”</span> <em>IBM Journal of Research and Development</em> 5 (3): 183–91.\n</div>\n<div id=\"ref-lindblad1976\" class=\"csl-entry\" role=\"listitem\">\nLindblad, Göran. 1976. <span>“<span class=\"nocase\">On the Generators of Quantum Dynamical Semigroups</span>.”</span> <em>Communications in Mathematical Physics</em> 48 (2): 119–30. <a href=\"https://doi.org/10.1007/BF01608499\">https://doi.org/10.1007/BF01608499</a>.\n</div>\n<div id=\"ref-omnes1988\" class=\"csl-entry\" role=\"listitem\">\nOmnès, Roland. 1988. <span>“<span class=\"nocase\">Logical reformulation of quantum mechanics. <span>I</span>. <span>F</span>oundations</span>.”</span> <em>Journal of Statistical Physics</em> 53 (3–4): 893–932. <a href=\"https://doi.org/10.1007/BF01014230\">https://doi.org/10.1007/BF01014230</a>.\n</div>\n<div id=\"ref-parzygnat2023\" class=\"csl-entry\" role=\"listitem\">\nParzygnat, Arthur J., and Francesco Buscemi. 2023. <span>“<span class=\"nocase\">Axioms for Retrodiction: Achieving Time-Reversal Symmetry with a Prior</span>.”</span> <em>Quantum</em> 7: 1013. <a href=\"https://doi.org/10.22331/q-2023-05-23-1013\">https://doi.org/10.22331/q-2023-05-23-1013</a>.\n</div>\n<div id=\"ref-schlosshauer2005\" class=\"csl-entry\" role=\"listitem\">\nSchlosshauer, Maximilian. 2004. <span>“<span class=\"nocase\">Decoherence, the Measurement Problem, and Interpretations of Quantum Mechanics</span>.”</span> <em>Reviews of Modern Physics</em> 76 (4): 1267–1305. <a href=\"https://doi.org/10.1103/RevModPhys.76.1267\">https://doi.org/10.1103/RevModPhys.76.1267</a>.\n</div>\n<div id=\"ref-zurek2003\" class=\"csl-entry\" role=\"listitem\">\nZurek, Wojciech H. 2003. <span>“<span class=\"nocase\">Decoherence, Einselection, and the Quantum Origins of the Classical</span>.”</span> <em>Reviews of Modern Physics</em> 75 (3): 715–75. <a href=\"https://doi.org/10.1103/RevModPhys.75.715\">https://doi.org/10.1103/RevModPhys.75.715</a>.\n</div>\n</div>",
+ "references": [
+  {
+   "id": "schlosshauer2005",
+   "title": "Decoherence, the Measurement Problem, and Interpretations of Quantum Mechanics",
+   "authors": [
+    "Schlosshauer, Maximilian"
+   ],
+   "year": "2004",
+   "journal": "Reviews of Modern Physics",
+   "doi": "10.1103/RevModPhys.76.1267"
+  },
+  {
+   "id": "zurek2003",
+   "title": "Decoherence, Einselection, and the Quantum Origins of the Classical",
+   "authors": [
+    "Zurek, Wojciech H."
+   ],
+   "year": "2003",
+   "journal": "Reviews of Modern Physics",
+   "doi": "10.1103/RevModPhys.75.715"
+  },
+  {
+   "id": "lindblad1976",
+   "title": "On the Generators of Quantum Dynamical Semigroups",
+   "authors": [
+    "Lindblad, Göran"
+   ],
+   "year": "1976",
+   "journal": "Communications in Mathematical Physics",
+   "doi": "10.1007/BF01608499"
+  },
+  {
+   "id": "gks1976",
+   "title": "Completely Positive Dynamical Semigroups of N-Level Systems",
+   "authors": [
+    "Gorini, Vittorio",
+    "Kossakowski, Andrzej",
+    "Sudarshan, E. C. G."
+   ],
+   "year": "1976",
+   "journal": "Journal of Mathematical Physics",
+   "doi": "10.1063/1.522979"
+  },
+  {
+   "id": "parzygnat2023",
+   "title": "Axioms for Retrodiction: Achieving Time-Reversal Symmetry with a Prior",
+   "authors": [
+    "Parzygnat, Arthur J.",
+    "Buscemi, Francesco"
+   ],
+   "year": "2023",
+   "journal": "Quantum",
+   "doi": "10.22331/q-2023-05-23-1013"
+  },
+  {
+   "id": "huot2019",
+   "title": "Quantum Channels as a Categorical Completion",
+   "authors": [
+    "Huot, Mathieu",
+    "Staton, Sam"
+   ],
+   "year": "2019",
+   "journal": "Electronic Notes in Theoretical Computer Science",
+   "doi": "10.1016/j.entcs.2019.04.003"
+  },
+  {
+   "id": "hulse2018",
+   "title": "Axiomatic Information Thermodynamics",
+   "authors": [
+    "Hulse, Austin",
+    "Schumacher, Benjamin",
+    "Westmoreland, Michael D."
+   ],
+   "year": "2018",
+   "journal": "Entropy",
+   "doi": "10.3390/e20040237"
+  },
+  {
+   "id": "davies1970",
+   "title": "An operational approach to quantum probability",
+   "authors": [
+    "Davies, E. Brian",
+    "Lewis, John T."
+   ],
+   "year": "1970",
+   "journal": "Communications in Mathematical Physics",
+   "doi": "10.1007/BF01647093"
+  },
+  {
+   "id": "fritz2020",
+   "title": "A synthetic approach to Markov kernels, conditional independence and theorems on sufficient statistics",
+   "authors": [
+    "Fritz, Tobias"
+   ],
+   "year": "2020",
+   "journal": "Advances in Mathematics",
+   "doi": ""
+  },
+  {
+   "id": "jacobs2015",
+   "title": "New directions in categorical logic, for classical, probabilistic and quantum logic",
+   "authors": [
+    "Jacobs, Bart"
+   ],
+   "year": "2015",
+   "journal": "Logical Methods in Computer Science",
+   "doi": "10.2168/LMCS-11(3:24)2015"
+  },
+  {
+   "id": "landauer1961",
+   "title": "Irreversibility and heat generation in the computing process",
+   "authors": [
+    "Landauer, Rolf"
+   ],
+   "year": "1961",
+   "journal": "IBM Journal of Research and Development",
+   "doi": ""
+  },
+  {
+   "id": "bennett1982",
+   "title": "The Thermodynamics of Computation—a Review",
+   "authors": [
+    "Bennett, Charles H."
+   ],
+   "year": "1982",
+   "journal": "International Journal of Theoretical Physics",
+   "doi": "10.1007/BF02084158"
+  },
+  {
+   "id": "griffiths1984",
+   "title": "Consistent histories and the interpretation of quantum mechanics",
+   "authors": [
+    "Griffiths, Robert B."
+   ],
+   "year": "1984",
+   "journal": "Journal of Statistical Physics",
+   "doi": "10.1007/BF01015734"
+  },
+  {
+   "id": "omnes1988",
+   "title": "Logical reformulation of quantum mechanics. I. Foundations",
+   "authors": [
+    "Omnès, Roland"
+   ],
+   "year": "1988",
+   "journal": "Journal of Statistical Physics",
+   "doi": "10.1007/BF01014230"
+  },
+  {
+   "id": "gellmann1990",
+   "title": "Quantum mechanics in the light of quantum cosmology",
+   "authors": [
+    "Gell-Mann, Murray",
+    "Hartle, James B."
+   ],
+   "year": "1990",
+   "journal": "Complexity, Entropy, and the Physics of Information",
+   "doi": ""
+  },
+  {
+   "id": "griffiths1998",
+   "title": "Choice of consistent family, and quantum incompatibility",
+   "authors": [
+    "Griffiths, Robert B."
+   ],
+   "year": "1998",
+   "journal": "Physical Review A",
+   "doi": "10.1103/PhysRevA.57.1604"
+  }
+ ],
+ "warnings": []
+}
