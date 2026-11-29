@@ -427,7 +427,23 @@ def minify_css(css):
     return re.sub(r"\s*([{};:,>])\s*", r"\1", css).replace(";}", "}").strip()
 
 
-def paper_page(cfg, p):
+def reading_order(cfg, papers):
+    """Papers in home-page order: sections as configured, then each section's own order."""
+    return [p for g in cfg["groups"] for p in papers if p["group"] == g["id"]]
+
+
+def pager_html(prev, nxt):
+    """Previous / Next links between paper pages (reading order of the home page)."""
+    if not prev and not nxt:
+        return ""
+    cell = lambda p, cls, label: (f'<a class="{cls}" rel="{cls}" href="../{p["slug"]}/index.html">'
+                                  f'<span class="dir">{label}</span><span class="pt">{esc(p["title"])}</span></a>'
+                                  if p else f'<span class="{cls}"></span>')
+    return (f'<nav class="pager" aria-label="Papers">{cell(prev, "prev", "← Previous")}'
+            f'{cell(nxt, "next", "Next →")}</nav>\n')
+
+
+def paper_page(cfg, p, prev=None, nxt=None):
     base = cfg["base_url"].rstrip("/")
     url = f"{base}/papers/{p['slug']}/"
     pname = pdf_name(cfg, p["slug"])
@@ -511,7 +527,8 @@ def paper_page(cfg, p):
 <h2>Cite</h2>
 <p class="cite">{apa}</p>
 <pre class="bib">{esc(bib)}</pre>
-{note}{refs_html(p)}{lic}{kw}</article>"""
+{note}{refs_html(p)}{lic}{kw}</article>
+{pager_html(prev, nxt)}"""
     return page(cfg, f"{p['title']} | {cfg['name']}", body, "../../", head,
                 plain(p["abstract_txt"], 300), url)
 
@@ -593,12 +610,15 @@ def build(root):
         if src.is_dir():
             shutil.copytree(src, dest, dirs_exist_ok=True)
 
-    for p in papers:
+    order = reading_order(cfg, papers)
+    for i, p in enumerate(order):
         d = docs / "papers" / p["slug"]
         d.mkdir()
         if hosts_pdf(cfg, p):
             shutil.copyfile(root / "data" / "pdf" / f"{p['slug']}.pdf", d / pdf_name(cfg, p["slug"]))
-        (d / "index.html").write_text(paper_page(cfg, p), encoding="utf-8")
+        prev = order[i - 1] if i > 0 else None
+        nxt = order[i + 1] if i + 1 < len(order) else None
+        (d / "index.html").write_text(paper_page(cfg, p, prev, nxt), encoding="utf-8")
 
     (docs / "index.html").write_text(home_page(cfg, papers), encoding="utf-8")
     (docs / "404.html").write_text(

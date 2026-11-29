@@ -54,6 +54,14 @@ dl.tools dd { margin: 0; }
 .refs { font-size: .85rem; }
 .refs .csl-entry { margin: 0 0 .55rem; padding-left: 1.5rem; text-indent: -1.5rem; overflow-wrap: anywhere; }
 math { font-size: 1.05em; }
+nav.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 3rem 0 0;
+            padding-top: 1rem; border-top: 1px solid var(--rule); font-family: system-ui, sans-serif; }
+nav.pager a { text-decoration: none; display: block; padding: .6rem .8rem; border: 1px solid var(--rule); border-radius: 4px; }
+nav.pager a:hover { border-color: var(--link); }
+nav.pager .next { text-align: right; }
+nav.pager .dir { display: block; font-size: .75rem; color: var(--muted); }
+nav.pager .pt { display: block; font-size: .85rem; color: var(--link); line-height: 1.35; }
+@media (max-width: 600px) { nav.pager { grid-template-columns: 1fr; } nav.pager .next { text-align: left; } }
 footer { margin-top: 4rem; padding-top: 1rem; padding-bottom: 2rem; border-top: 1px solid var(--rule); }
 footer p { font-family: system-ui, sans-serif; font-size: .75rem; color: var(--muted); }
 @media (max-width: 600px) { html { font-size: 16px; } h1 { font-size: 1.45rem; } }
