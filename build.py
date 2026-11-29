@@ -197,6 +197,8 @@ def validate_cfg(cfg):
     c = cfg.get("contact")
     if c is not None and (not isinstance(c, dict) or c.get("service") not in CONTACT_SERVICES or not c.get("key")):
         errs.append("contact needs a service (web3forms or formspree) and a key")
+    elif c and c.get("captcha") and (c["captcha"] != "hcaptcha" or c["service"] != "web3forms"):
+        errs.append("captcha 'hcaptcha' is available with web3forms only")
     an = cfg.get("analytics")
     if an is not None and (not isinstance(an, dict) or not re.fullmatch(r"[a-z0-9-]{2,40}", an.get("code", ""))):
         errs.append("analytics needs a GoatCounter code (lowercase letters, digits, hyphens)")
@@ -459,6 +461,21 @@ def prevnext(prev, nxt):
     return f'<span class="pn">{side}</span>' if side else ""
 
 
+def captcha_html(c):
+    """Web3Forms' free hCaptcha (zero-config); theme follows the visitor's light/dark setting."""
+    if c.get("captcha") != "hcaptcha":
+        return ""
+    return ('<div class="h-captcha" data-captcha="true" id="hcap"></div>\n'
+            '<script>if(matchMedia("(prefers-color-scheme: dark)").matches)'
+            'document.getElementById("hcap").setAttribute("data-theme","dark");</script>\n')
+
+
+def captcha_script(c):
+    if c.get("captcha") != "hcaptcha":
+        return ""
+    return '\n<script src="https://web3forms.com/client/script.js" async defer></script>'
+
+
 def contact_page(cfg, papers):
     """A form that a mail-forwarding service delivers to the author: no address appears on the site."""
     c = cfg["contact"]
@@ -477,8 +494,8 @@ def contact_page(cfg, papers):
 <label>Your email<input name="email" type="email" required autocomplete="email"></label>
 <label>Subject<select name="subject" id="subject">{options}</select></label>
 <label>Message<textarea name="message" rows="8" required></textarea></label>
-<button class="btn" type="submit">Send</button>
-</form>
+{captcha_html(c)}<button class="btn" type="submit">Send</button>
+</form>{captcha_script(c)}
 <script>var s=new URLSearchParams(location.search).get("paper");if(s){{var o=document.getElementById("subject").options;for(var i=0;i<o.length;i++)if(o[i].text==="Comment on: "+s)o[i].selected=true;}}</script>
 </article>"""
     base = cfg["base_url"].rstrip("/")

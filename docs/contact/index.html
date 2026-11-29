@@ -26,8 +26,11 @@
 <label>Your email<input name="email" type="email" required autocomplete="email"></label>
 <label>Subject<select name="subject" id="subject"><option value="">General enquiry</option><option>Comment on: Committed Presentism: Quantum Mechanics, Becoming, and Historical Truth</option><option>Comment on: Branch Indexical Theorem: A No-Go for Observable Single-History Selection</option><option>Comment on: Irreversible Compression Commitment: A Typed Axiomatic Framework for Evolution, Extraction, and Commitment</option><option>Comment on: A No-Go Theorem for Deterministic Born Recovery from Branch-Conditioned Records</option><option>Comment on: Behaviorally Clean, Distributionally Contaminated: A Detection Boundary for Language Models</option><option>Comment on: The Basin Is the Trajectory: The Loop Closure Principle in nanoGPT</option><option>Comment on: Recursive Interaction Systems: Non-Identifiability, Emergence, and Metastability</option></select></label>
 <label>Message<textarea name="message" rows="8" required></textarea></label>
+<div class="h-captcha" data-captcha="true" id="hcap"></div>
+<script>if(matchMedia("(prefers-color-scheme: dark)").matches)document.getElementById("hcap").setAttribute("data-theme","dark");</script>
 <button class="btn" type="submit">Send</button>
 </form>
+<script src="https://web3forms.com/client/script.js" async defer></script>
 <script>var s=new URLSearchParams(location.search).get("paper");if(s){var o=document.getElementById("subject").options;for(var i=0;i<o.length;i++)if(o[i].text==="Comment on: "+s)o[i].selected=true;}</script>
 </article>
 </main>

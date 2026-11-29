@@ -161,7 +161,8 @@
   "pdf_host": "zenodo",
   "contact": {
     "service": "web3forms",
-    "key": "3236d5bb-9134-45cb-92cc-3189f5526783"
+    "key": "3236d5bb-9134-45cb-92cc-3189f5526783",
+    "captcha": "hcaptcha"
   },
   "analytics": {
     "service": "goatcounter",
