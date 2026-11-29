@@ -165,5 +165,13 @@
   "analytics": {
     "service": "goatcounter",
     "code": "cvicad"
-  }
+  },
+  "pages": [
+    {
+      "slug": "committed-presentism",
+      "title": "What Is Committed Presentism?",
+      "paper": "committed-presentism",
+      "description": "Committed Presentism is a theory of time which states that only the present exists: the past no longer exists and the future does not. Each domain of common origin has exactly one real present, which unfolds. A plain-language introduction with questions and answers."
+    }
+  ]
 }

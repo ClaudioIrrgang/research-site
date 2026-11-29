@@ -40,6 +40,9 @@ ul.papers li { margin: 0 0 1.25rem; }
 ul.papers .t { display: block; font-size: 1.05rem; text-decoration: none; color: var(--fg); }
 ul.papers .t:hover { color: var(--link); text-decoration: underline; }
 ul.papers .m { display: block; }
+ul.papers a.explain { font-family: system-ui, sans-serif; font-size: .8rem; display: inline-block; margin-top: .2rem; }
+article.explainer h2 { text-transform: none; letter-spacing: 0; font-size: 1.1rem; color: var(--fg); font-family: inherit; }
+article.explainer p strong { display: block; margin-top: 1.1rem; }
 details.abs summary { list-style: none; cursor: pointer; font-family: system-ui, sans-serif;
                       font-size: .8rem; color: var(--link); margin-top: .2rem; width: max-content; }
 details.abs summary::-webkit-details-marker { display: none; }

@@ -202,6 +202,17 @@ def validate_cfg(cfg):
     an = cfg.get("analytics")
     if an is not None and (not isinstance(an, dict) or not re.fullmatch(r"[a-z0-9-]{2,40}", an.get("code", ""))):
         errs.append("analytics needs a GoatCounter code (lowercase letters, digits, hyphens)")
+    pslugs = [g.get("slug", "") for g in cfg.get("pages", [])]
+    for g in cfg.get("pages", []):
+        s = g.get("slug", "")
+        if not SLUG_RE.match(s) or s in RESERVED_SLUGS:
+            errs.append(f"page: bad slug {s!r}")
+        if pslugs.count(s) > 1:
+            errs.append(f"page: duplicate slug {s!r}")
+        if not g.get("title"):
+            errs.append(f"page {s}: needs a title")
+        if g.get("paper") and g["paper"] not in [p.get("slug") for p in cfg.get("papers", [])]:
+            errs.append(f"page {s}: unknown paper {g['paper']!r}")
     if cfg.get("pdf_host", "local") not in ("local", "zenodo"):
         errs.append("pdf_host must be 'local' or 'zenodo'")
     gids = [g["id"] for g in cfg["groups"]]
@@ -665,7 +676,7 @@ def paper_page(cfg, p, prev=None, nxt=None):
     body = f"""<article>
 {banner_html(p['banner'])}<h1>{esc(p['title'])}</h1>
 <p class="byline">{byline} · {p['date']}{(' · ' + esc(p['version'])) if p['version'] else ''}{versions_link(p)}</p>
-<p class="actions">{actions}{comment_link(cfg, p)}</p>
+<p class="actions">{actions}{comment_link(cfg, p)}{explainer_button(cfg, p)}</p>
 <h2>Abstract</h2>
 {p['abstract_html']}
 {extras}
@@ -677,6 +688,51 @@ def paper_page(cfg, p, prev=None, nxt=None):
 {pager_html(prev, nxt)}"""
     return page(cfg, f"{p['title']} | {cfg['name']}", body, "../../", head,
                 plain(p["abstract_txt"], 300), url, prev, nxt)
+
+
+RESERVED_SLUGS = {"papers", "contact", "img", "index", "404"}
+
+
+def explainers(cfg, paper_slug):
+    return [g for g in cfg.get("pages", []) if g.get("paper") == paper_slug]
+
+
+def explainer_button(cfg, p):
+    return "".join(f'\n<a class="btn alt" href="../../{g["slug"]}/index.html">{esc(g["title"])}</a>'
+                   for g in explainers(cfg, p["slug"]))
+
+
+def explainer_page(cfg, g, html_body, paper):
+    """A plain-language page (Markdown source in data/pages/<slug>.md, converted by the skill)."""
+    base = cfg["base_url"].rstrip("/")
+    url = f"{base}/{g['slug']}/"
+    byline = f'<p class="byline">{esc(cfg["name"])} · plain-language introduction</p>'
+    body_html = re.sub(r"(</h1>)", r"\1\n" + byline.replace("\\", "\\\\"), html_body, count=1) \
+        if "</h1>" in html_body else f"<h1>{esc(g['title'])}</h1>\n{byline}\n{html_body}"
+    actions = ""
+    if paper:
+        if paper.get("landing"):
+            actions += f'<a class="btn" href="{paper["landing"]}"{track(cfg, "zenodo: " + paper["slug"])}>PDF on Zenodo</a>\n'
+        actions += f'<a class="btn alt" href="../papers/{paper["slug"]}/index.html">Paper page</a>'
+        if cfg.get("contact"):
+            q = urllib.parse.quote(paper["title"])
+            actions += f'\n<a class="btn alt" href="../contact/index.html?paper={q}">Comment on this paper</a>'
+    body = f'<article class="explainer">\n{body_html}\n<p class="actions">{actions}</p>\n</article>'
+    desc = g.get("description") or plain(html_body, 200)
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"][:110], "name": g["title"],
+          "author": {"@type": "Person", "name": cfg["name"], **({"sameAs": f"https://orcid.org/{cfg['orcid']}"}
+                                                                 if cfg.get("orcid") else {})},
+          "url": url, "description": desc}
+    if paper:
+        ld["about"] = {"@type": "ScholarlyArticle", "name": paper.get("citation_title") or paper["title"],
+                       "url": f"{base}/papers/{paper['slug']}/"}
+    head = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+    og = [("og:type", "article"), ("og:url", url), ("og:title", g["title"]), ("og:description", desc),
+          ("og:site_name", cfg["name"])]
+    if cfg.get("banner"):
+        og.append(("og:image", f"{base}/{cfg['banner']['large']}"))
+    head += "".join(f'<meta property="{k}" content="{esc(v)}">\n' for k, v in og)
+    return page(cfg, f"{g['title']} | {cfg['name']}", body, "../", head, desc, url)
 
 
 def comment_link(cfg, p):
@@ -713,7 +769,9 @@ def home_page(cfg, papers):
                          + (f' · DOI {p["doi"]}' if p["doi"] else ""))
             items += (f'<li><a class="t" href="papers/{p["slug"]}/index.html">{esc(p["title"])}</a>\n'
                       f'<span class="m">{p["date"][:4]} · {links}</span>\n'
-                      f'<details class="abs"><summary>Abstract</summary>{p["abstract_html"]}</details></li>\n')
+                      f'<details class="abs"><summary>Abstract</summary>{p["abstract_html"]}</details>'
+                      + "".join(f'<a class="explain" href="{g["slug"]}/index.html">{esc(g["title"])}</a>'
+                                for g in explainers(cfg, p["slug"])) + '</li>\n')
         if items:
             groups.append(f"<h2>{esc(g['title'])}</h2>\n<ul class=\"papers\">\n{items}</ul>")
     items = [f'<a href="https://orcid.org/{cfg["orcid"]}">ORCID {cfg["orcid"]}</a>'] if cfg.get("orcid") else []
@@ -747,27 +805,32 @@ CONTENT_KEYS = ("title", "citation_title", "abstract_html", "references_html", "
                 "version", "keywords", "license", "extras")
 
 
-def page_lastmods(root, papers, today):
+def page_lastmods(root, papers, today, state_key=None):
     """Sitemap <lastmod> per paper: the build date when the page's CONTENT changed since the last build,
     else the date already recorded (first build: the publication date). State in data/pagestate.json."""
     import hashlib
     f = Path(root) / "data" / "pagestate.json"
-    state = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    full = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    state = full.get("_" + state_key, {}) if state_key else {k: v for k, v in full.items() if not k.startswith("_")}
     out, new = {}, {}
     for p in papers:
         h = hashlib.sha256(json.dumps([p.get(k) for k in CONTENT_KEYS], sort_keys=True,
                                       ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
         old = state.get(p["slug"])
         if old is None:
-            lm = p["date"]
+            lm = p["date"] or today                   # a page without a date starts at its first build
         elif old.get("hash") != h:
             lm = today
         else:
             lm = old.get("lastmod", p["date"])
-        out[p["slug"]] = max(lm, p["date"])
+        out[p["slug"]] = max(lm, p["date"] or "")
         new[p["slug"]] = {"hash": h, "lastmod": out[p["slug"]]}
     if new != state:
-        f.write_text(json.dumps(new, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        if state_key:
+            full["_" + state_key] = new
+        else:
+            full = {**{k: v for k, v in full.items() if k.startswith("_")}, **new}
+        f.write_text(json.dumps(full, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return out
 
 
@@ -811,6 +874,17 @@ def build(root, today=None):
         (d / "index.html").write_text(paper_page(cfg, p, prev, nxt), encoding="utf-8")
 
     (docs / "index.html").write_text(home_page(cfg, papers), encoding="utf-8")
+    by_slug = {p["slug"]: p for p in papers}
+    page_dates = {}
+    for g in cfg.get("pages", []):
+        src = root / "data" / "pages" / f"{g['slug']}.html"
+        if not src.exists():
+            raise SystemExit(f"page {g['slug']}: data/pages/{g['slug']}.html missing (run the skill's build)")
+        html_body = src.read_text(encoding="utf-8")
+        (docs / g["slug"]).mkdir()
+        (docs / g["slug"] / "index.html").write_text(
+            explainer_page(cfg, g, html_body, by_slug.get(g.get("paper"))), encoding="utf-8")
+        page_dates[g["slug"]] = {"slug": "page:" + g["slug"], "date": "", "abstract_html": html_body}
     if cfg.get("contact"):
         (docs / "contact").mkdir()
         (docs / "contact" / "index.html").write_text(contact_page(cfg, order), encoding="utf-8")
@@ -818,8 +892,10 @@ def build(root, today=None):
         page(cfg, "Not found", '<h1>Page not found</h1><p><a href="/">All papers</a></p>', "/", "", "", base + "/"),
         encoding="utf-8")
     lastmod = page_lastmods(root, papers, today)
-    urls = [(base + "/", max(lastmod.values()))] + \
-           [(f"{base}/papers/{p['slug']}/", lastmod[p["slug"]]) for p in papers]
+    plm = page_lastmods(root, list(page_dates.values()), today, state_key="pages") if page_dates else {}
+    urls = [(base + "/", max(list(lastmod.values()) + list(plm.values())))] + \
+           [(f"{base}/papers/{p['slug']}/", lastmod[p["slug"]]) for p in papers] + \
+           [(f"{base}/{s}/", plm["page:" + s]) for s in page_dates]
     sm = "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
     (docs / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -921,6 +997,17 @@ def check(root):
                 probs.append(f"{p['slug']}: hidden but its page exists")
             if f"/papers/{p['slug']}/" in sitemap:
                 probs.append(f"{p['slug']}: hidden but in sitemap")
+    for g in cfg.get("pages", []):
+        f = docs / g["slug"] / "index.html"
+        if not f.exists():
+            probs.append(f"page {g['slug']}: missing")
+            continue
+        if "—" in f.read_text(encoding="utf-8").split("<main>", 1)[-1]:
+            probs.append(f"page {g['slug']}: contains an em-dash")
+        if f"<loc>{base}/{g['slug']}/</loc>" not in sitemap:
+            probs.append(f"page {g['slug']}: not in sitemap")
+        if g.get("paper") and f'href="{g["slug"]}/index.html"' not in home:
+            probs.append(f"page {g['slug']}: not linked from the home page")
     if cfg.get("contact"):
         if not (docs / "contact" / "index.html").exists():
             probs.append("contact page missing")
