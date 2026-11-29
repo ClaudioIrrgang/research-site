@@ -197,6 +197,9 @@ def validate_cfg(cfg):
     c = cfg.get("contact")
     if c is not None and (not isinstance(c, dict) or c.get("service") not in CONTACT_SERVICES or not c.get("key")):
         errs.append("contact needs a service (web3forms or formspree) and a key")
+    an = cfg.get("analytics")
+    if an is not None and (not isinstance(an, dict) or not re.fullmatch(r"[a-z0-9-]{2,40}", an.get("code", ""))):
+        errs.append("analytics needs a GoatCounter code (lowercase letters, digits, hyphens)")
     if cfg.get("pdf_host", "local") not in ("local", "zenodo"):
         errs.append("pdf_host must be 'local' or 'zenodo'")
     gids = [g["id"] for g in cfg["groups"]]
@@ -385,7 +388,7 @@ def page(cfg, title, body, rel, head_extra="", desc="", canonical="", prev=None,
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(canonical)}">
 {style_tag(cfg, rel)}
-{favicon_tags(cfg, rel)}{head_extra}</head>
+{favicon_tags(cfg, rel)}{analytics_tag(cfg)}{head_extra}</head>
 <body>
 <header class="site">{header_nav(cfg, rel)}{prevnext(prev, nxt)}</header>
 <main>
@@ -404,6 +407,20 @@ def style_tag(cfg, rel):
     if cfg.get("_css"):
         return f"<style>{cfg['_css']}</style>"
     return f'<link rel="stylesheet" href="{rel}style.css">'
+
+
+def analytics_tag(cfg):
+    """GoatCounter (no cookies): page views, referrers, and clicks on links marked data-goatcounter-click."""
+    a = cfg.get("analytics")
+    if not a:
+        return ""
+    return (f'<script data-goatcounter="https://{a["code"]}.goatcounter.com/count" '
+            'async src="https://gc.zgo.at/count.js"></script>\n')
+
+
+def track(cfg, name):
+    """Attribute that makes GoatCounter count a click on this link as event `name`."""
+    return f' data-goatcounter-click="{esc(name)}"' if cfg.get("analytics") else ""
 
 
 def favicon_tags(cfg, rel):
@@ -618,7 +635,7 @@ def paper_page(cfg, p, prev=None, nxt=None):
         if p["zenodo"]:
             actions += f'\n<a class="btn alt" href="{p["landing"]}">Zenodo record</a>'
     else:
-        actions = f'<a class="btn" href="{p["landing"]}">PDF on Zenodo</a>'
+        actions = f'<a class="btn" href="{p["landing"]}"{track(cfg, "zenodo: " + p["slug"])}>PDF on Zenodo</a>'
     if p["doi"]:
         actions += f'\n<span class="doi">DOI <a href="https://doi.org/{p["doi"]}">{p["doi"]}</a></span>'
     extras = ""
@@ -677,7 +694,8 @@ def home_page(cfg, papers):
                 if p["doi"]:
                     links += f' · <a href="https://doi.org/{p["doi"]}">DOI {p["doi"]}</a>'
             else:                                 # the DOI is the Zenodo link: one link, DOI shown as text
-                links = f'<a href="{p["landing"]}">PDF on Zenodo</a>' + (f' · DOI {p["doi"]}' if p["doi"] else "")
+                links = (f'<a href="{p["landing"]}"{track(cfg, "zenodo: " + p["slug"])}>PDF on Zenodo</a>'
+                         + (f' · DOI {p["doi"]}' if p["doi"] else ""))
             items += (f'<li><a class="t" href="papers/{p["slug"]}/index.html">{esc(p["title"])}</a>\n'
                       f'<span class="m">{p["date"][:4]} · {links}</span>\n'
                       f'<details class="abs"><summary>Abstract</summary>{p["abstract_html"]}</details></li>\n')
