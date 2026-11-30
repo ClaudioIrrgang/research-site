@@ -745,7 +745,10 @@ def qa_headings(body_html):
     def one(m):
         anchor, q, ans = m.group(1), m.group(2).strip(), m.group(3).strip()
         if not anchor:
-            base = re.sub(r"[^a-z0-9]+", "-", plain(q).lower()).strip("-")[:60] or "q"
+            base = re.sub(r"[^a-z0-9]+", "-", plain(q).lower()).strip("-")
+            if len(base) > 60:                           # cut at a whole word, never mid-word
+                base = base[:61].rsplit("-", 1)[0]
+            base = base or "q"
             anchor, n = base, 2
             while anchor in used:
                 anchor, n = f"{base}-{n}", n + 1
