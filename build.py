@@ -455,9 +455,9 @@ CONTACT_SERVICES = {
 
 def header_nav(cfg, rel):
     """The one bar at the top of every page: [All papers] [Contact Author] on the left."""
-    links = f'<a href="{rel}index.html">All papers</a>'
+    links = f'<a href="{rel or './'}">All papers</a>'
     if cfg.get("contact"):
-        links += f'<a href="{rel}contact/index.html">Contact Author</a>'
+        links += f'<a href="{rel}contact/">Contact Author</a>'
     return f'<nav class="top">{links}</nav>'
 
 
@@ -465,11 +465,11 @@ def prevnext(prev, nxt):
     """Right side of the bar on paper pages: compact Previous / Next (full titles on hover)."""
     side = ""
     if prev:
-        side += f'<a rel="prev" href="../{prev["slug"]}/index.html" title="{esc(prev["title"])}">← Previous</a>'
+        side += f'<a rel="prev" href="../{prev["slug"]}/" title="{esc(prev["title"])}">← Previous</a>'
     if prev and nxt:
         side += " · "
     if nxt:
-        side += f'<a rel="next" href="../{nxt["slug"]}/index.html" title="{esc(nxt["title"])}">Next →</a>'
+        side += f'<a rel="next" href="../{nxt["slug"]}/" title="{esc(nxt["title"])}">Next →</a>'
     return f'<span class="pn">{side}</span>' if side else ""
 
 
@@ -565,10 +565,10 @@ def banner_html(b, prefix=""):
                f'{prefix}{b["large_webp"]} {w}w" {sizes}>')
         img = f"<picture>{src}{img}</picture>"
     if b.get("link"):                             # a flagship banner opens its paper
-        img = f'<a href="{prefix}papers/{b["link"]}/index.html">{img}</a>'
+        img = f'<a href="{prefix}papers/{b["link"]}/">{img}</a>'
     cap = f'<figcaption>{esc(b["caption"])}</figcaption>' if b.get("caption") else ""
     if cap and b.get("link"):
-        cap = (f'<figcaption><a href="{prefix}papers/{b["link"]}/index.html">'
+        cap = (f'<figcaption><a href="{prefix}papers/{b["link"]}/">'
                f'{esc(b["caption"])}</a></figcaption>')
     return f'<figure class="banner">{img}{cap}</figure>\n'
 
@@ -588,7 +588,7 @@ def pager_html(prev, nxt):
     """Previous / Next links between paper pages (reading order of the home page)."""
     if not prev and not nxt:
         return ""
-    cell = lambda p, cls, label: (f'<a class="{cls}" rel="{cls}" href="../{p["slug"]}/index.html">'
+    cell = lambda p, cls, label: (f'<a class="{cls}" rel="{cls}" href="../{p["slug"]}/">'
                                   f'<span class="dir">{label}</span><span class="pt">{esc(p["title"])}</span></a>'
                                   if p else f'<span class="{cls}"></span>')
     return (f'<nav class="pager" aria-label="Papers">{cell(prev, "prev", "← Previous")}'
@@ -698,6 +698,33 @@ def explainers(cfg, paper_slug):
     return [g for g in cfg.get("pages", []) if g.get("paper") == paper_slug]
 
 
+INTERNAL_INDEX = re.compile(r'href="((?:\.\./)*(?:[\w.-]+/)*)index\.html([?#][^"]*)?"')
+
+
+def clean_links(html_text):
+    """Internal links use the canonical directory form ("papers/x/", "./"), never ".../index.html":
+    one URL per page for search engines. `sitectl preview` serves docs/ over HTTP so these resolve locally."""
+    return INTERNAL_INDEX.sub(lambda m: f'href="{m.group(1) or "./"}{m.group(2) or ""}"', html_text)
+
+
+QA = re.compile(r'<p class="qa"><strong>(?:<span id="([\w-]+)">)?(.*?)(?:</span>)?</strong>\s*(.*?)</p>', re.S)
+
+
+def qa_headings(body_html):
+    """A Q&A paragraph (bold question, answer) becomes an <h3> with an id, then the answer paragraph."""
+    used = set(re.findall(r'id="([\w-]+)"', body_html))
+    def one(m):
+        anchor, q, ans = m.group(1), m.group(2).strip(), m.group(3).strip()
+        if not anchor:
+            base = re.sub(r"[^a-z0-9]+", "-", plain(q).lower()).strip("-")[:60] or "q"
+            anchor, n = base, 2
+            while anchor in used:
+                anchor, n = f"{base}-{n}", n + 1
+            used.add(anchor)
+        return f'<h3 class="qa" id="{anchor}">{q}</h3>\n<p>{ans}</p>' if ans else f'<h3 class="qa" id="{anchor}">{q}</h3>'
+    return QA.sub(one, body_html)
+
+
 def link_terms(html_text, links):
     """Link the first plain-text use of each term (case-insensitive) to its definition; skips links and MathML."""
     if not links:
@@ -724,7 +751,7 @@ def link_terms(html_text, links):
 
 
 def explainer_button(cfg, p):
-    return "".join(f'\n<a class="btn alt" href="../../{g["slug"]}/index.html">{esc(g["title"])}</a>'
+    return "".join(f'\n<a class="btn alt" href="../../{g["slug"]}/">{esc(g["title"])}</a>'
                    for g in explainers(cfg, p["slug"]))
 
 
@@ -739,11 +766,12 @@ def explainer_page(cfg, g, html_body, paper):
     if paper:
         if paper.get("landing"):
             actions += f'<a class="btn" href="{paper["landing"]}"{track(cfg, "zenodo: " + paper["slug"])}>PDF on Zenodo</a>\n'
-        actions += f'<a class="btn alt" href="../papers/{paper["slug"]}/index.html">Paper page</a>'
+        actions += f'<a class="btn alt" href="../papers/{paper["slug"]}/">Paper page</a>'
         if cfg.get("contact"):
             q = urllib.parse.quote(paper["title"])
-            actions += f'\n<a class="btn alt" href="../contact/index.html?paper={q}">Comment on this paper</a>'
+            actions += f'\n<a class="btn alt" href="../contact/?paper={q}">Comment on this paper</a>'
     body_html = body_html.replace("<p><strong>", '<p class="qa"><strong>')   # Q&A: paragraph opens with the question
+    body_html = qa_headings(body_html)
     body = f'<article class="explainer">\n{body_html}\n<p class="actions">{actions}</p>\n</article>'
     desc = g.get("description") or plain(html_body, 200)
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"][:110], "name": g["title"],
@@ -771,7 +799,7 @@ def comment_link(cfg, p):
     if not cfg.get("contact"):
         return ""
     q = urllib.parse.quote(p["title"])
-    return f'\n<a class="btn alt" href="../../contact/index.html?paper={q}">Comment on this paper</a>'
+    return f'\n<a class="btn alt" href="../../contact/?paper={q}">Comment on this paper</a>'
 
 
 def versions_link(p):
@@ -799,10 +827,10 @@ def home_page(cfg, papers):
             else:                                 # the DOI is the Zenodo link: one link, DOI shown as text
                 links = (f'<a href="{p["landing"]}"{track(cfg, "zenodo: " + p["slug"])}>PDF on Zenodo</a>'
                          + (f' · DOI {p["doi"]}' if p["doi"] else ""))
-            items += (f'<li><a class="t" href="papers/{p["slug"]}/index.html">{esc(p["title"])}</a>\n'
+            items += (f'<li><a class="t" href="papers/{p["slug"]}/">{esc(p["title"])}</a>\n'
                       f'<span class="m">{p["date"][:4]} · {links}</span>\n'
                       f'<details class="abs"><summary>Abstract</summary>{p["abstract_html"]}</details>'
-                      + "".join(f'<a class="explain" href="{g["slug"]}/index.html">{esc(g["title"])}</a>'
+                      + "".join(f'<a class="explain" href="{g["slug"]}/">{esc(g["title"])}</a>'
                                 for g in explainers(cfg, p["slug"])) + '</li>\n')
         if items:
             groups.append(f"<h2>{esc(g['title'])}</h2>\n<ul class=\"papers\">\n{items}</ul>")
@@ -903,9 +931,9 @@ def build(root, today=None):
             shutil.copyfile(root / "data" / "pdf" / f"{p['slug']}.pdf", d / pdf_name(cfg, p["slug"]))
         prev = order[i - 1] if i > 0 else None
         nxt = order[i + 1] if i + 1 < len(order) else None
-        (d / "index.html").write_text(paper_page(cfg, p, prev, nxt), encoding="utf-8")
+        (d / "index.html").write_text(clean_links(paper_page(cfg, p, prev, nxt)), encoding="utf-8")
 
-    (docs / "index.html").write_text(home_page(cfg, papers), encoding="utf-8")
+    (docs / "index.html").write_text(clean_links(home_page(cfg, papers)), encoding="utf-8")
     by_slug = {p["slug"]: p for p in papers}
     page_dates = {}
     for g in cfg.get("pages", []):
@@ -915,11 +943,11 @@ def build(root, today=None):
         html_body = src.read_text(encoding="utf-8")
         (docs / g["slug"]).mkdir()
         (docs / g["slug"] / "index.html").write_text(
-            explainer_page(cfg, g, html_body, by_slug.get(g.get("paper"))), encoding="utf-8")
+            clean_links(explainer_page(cfg, g, html_body, by_slug.get(g.get("paper")))), encoding="utf-8")
         page_dates[g["slug"]] = {"slug": "page:" + g["slug"], "date": "", "abstract_html": html_body}
     if cfg.get("contact"):
         (docs / "contact").mkdir()
-        (docs / "contact" / "index.html").write_text(contact_page(cfg, order), encoding="utf-8")
+        (docs / "contact" / "index.html").write_text(clean_links(contact_page(cfg, order)), encoding="utf-8")
     (docs / "404.html").write_text(
         page(cfg, "Not found", '<h1>Page not found</h1><p><a href="/">All papers</a></p>', "/", "", "", base + "/"),
         encoding="utf-8")
@@ -1019,7 +1047,7 @@ def check(root):
             if m.group(1) in titles:
                 probs.append(f"{p['slug']}: duplicate <title> with {titles[m.group(1)]}")
             titles[m.group(1)] = p["slug"]
-        if f'href="papers/{p["slug"]}/index.html"' not in home:
+        if f'href="papers/{p["slug"]}/"' not in home:
             probs.append(f"{p['slug']}: not linked from the home page")
         if f"<loc>{url}</loc>" not in sitemap:
             probs.append(f"{p['slug']}: not in sitemap")
@@ -1038,7 +1066,7 @@ def check(root):
             probs.append(f"page {g['slug']}: contains an em-dash")
         if f"<loc>{base}/{g['slug']}/</loc>" not in sitemap:
             probs.append(f"page {g['slug']}: not in sitemap")
-        if g.get("paper") and f'href="{g["slug"]}/index.html"' not in home:
+        if g.get("paper") and f'href="{g["slug"]}/"' not in home:
             probs.append(f"page {g['slug']}: not linked from the home page")
     if cfg.get("contact"):
         if not (docs / "contact" / "index.html").exists():
