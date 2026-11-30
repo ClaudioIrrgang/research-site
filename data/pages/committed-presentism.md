@@ -32,7 +32,7 @@ In CP, does the quantum state [collapse](https://en.wikipedia.org/wiki/Wave_func
 
 What happened was real when it happened. What is true about it now depends only on the present and the laws of physics.
 
-Here is how CP decides. The paper studies laws that move the world forward one indivisible step at a time (atomic transitions). For such a law, CP looks at every history the law allows that ends in the present we have. It works like a chess puzzle that shows a position and asks which games could have led to it under the rules ([retrograde analysis](https://en.wikipedia.org/wiki/Retrograde_analysis)). Those histories are only a checking device. A statement about the past is true if every such history makes it true, and false if every such history makes it false. Otherwise it is open (it lacks a truth value).
+Here is how CP decides. The paper studies laws that move the world forward one indivisible step at a time (atomic transitions). For such a law, CP looks at every history the law allows that ends in the present we have. It works like a chess puzzle that shows a position and asks which games could have led to it under the rules ([retrograde analysis](https://en.wikipedia.org/wiki/Retrograde_analysis)). Those histories are only a tool for checking statements about the past. A statement about the past is true if every such history makes it true, and false if every such history makes it false. Otherwise it is open (it lacks a truth value).
 
 CP calls this **custodial truth**. The present keeps track of which past possibilities can still be told apart.
 
