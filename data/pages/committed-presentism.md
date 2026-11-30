@@ -36,7 +36,7 @@ Here is how CP decides. The paper studies laws that move the world forward one i
 
 CP calls this **custodial truth**. The present keeps track of which past possibilities can still be told apart.
 
-Think of a sandcastle as the tide comes in. A beach with a castle and a bare beach can end up, under the laws of physics, as the same smooth sand. From then on, "there was a castle" is open. It never becomes false. But suppose the castle was built from red sand on a pale beach. The tide spreads the red grains through the sand, and they stay there. Every history that ends in that present had red sand on the beach, so "there was red sand here" stays true. Note that the arrangement could have been a castle, a mermaid or simply dumped there. The present keeps that distinction, while the castle itself stays open.
+Think of a sandcastle as the tide comes in. A beach with a castle and a bare beach can end up, under the laws of physics, as the same smooth sand. From then on, "there was a castle" is open. It never becomes false. But suppose the castle was built from red sand on a pale beach. The tide spreads the red grains through the sand, and they stay there. Every history that ends in that present had red sand on the beach, so "there was red sand here" stays true. Note that the arrangement could have been a castle, a mermaid or simply dumped there. The present keeps the distinction of red sand on the beach, while the castle itself stays open.
 
 ## The hard lines: questions and answers
 
