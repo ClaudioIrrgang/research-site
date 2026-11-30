@@ -54,8 +54,9 @@ details.abs p { font-size: .9rem; margin: .5rem 0; }
 details.abs[open] { border-left: 2px solid var(--rule); padding-left: .9rem; margin-top: .3rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 1.25rem 0; }
 .btn { font-family: system-ui, sans-serif; font-size: .85rem; padding: .45rem .9rem; border-radius: 4px;
-       background: var(--btn); color: var(--btn-fg); text-decoration: none; border: 1px solid var(--btn); }
-.btn.alt { background: transparent; color: var(--link); }
+       background: transparent; color: var(--link); text-decoration: none; border: 1px solid var(--btn);
+       cursor: pointer; }
+.btn:hover { background: var(--code); }                 /* every button one outline style; no filled "pressed" look */
 .cite { font-size: .95rem; }
 button.copy { font-family: system-ui, sans-serif; font-size: .75rem; color: var(--link); background: transparent;
               border: 1px solid var(--rule); border-radius: 4px; padding: .2rem .6rem; cursor: pointer; }
