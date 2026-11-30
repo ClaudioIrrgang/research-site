@@ -41,7 +41,7 @@ Think of a sandcastle as the tide comes in. A beach with a castle and a bare bea
 ## The hard lines: questions and answers
 
 **Does the past still exist somewhere?**
-Only the present exists. Each domain of common origin has one real present, and that present is all there is.
+Only the present exists. Each domain of common origin has one real present, and that present is all there is. The past was a previous layout of the present but is gone now.
 
 **What decides which distant events are happening now?**
 The sequence of "nows" that CP assumes (the cosmic foliation). Relativity leaves open which distant events are simultaneous with us, so CP adds the foliation. The foliation fixes, for every observer alike, which events share the present and the order in which the present unfolds.
