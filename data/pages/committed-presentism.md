@@ -10,7 +10,7 @@ In the [philosophy of time](https://en.wikipedia.org/wiki/Philosophy_of_time), [
 
 The present also unfolds (CP calls this becoming). In CP, this is a starting point (a primitive posit). Clocks belong to the present, and they keep time as relativity says they should. CP keeps every measurement relativity predicts. It adds one thing relativity leaves open: which distant events share our present.
 
-CP uses the mathematics of spacetime just as relativity does. The geometry describes how the present unfolds under the laws of physics. CP rejects the singular idea that [every event in that picture is equally real](https://en.wikipedia.org/wiki/Eternalism_(philosophy_of_time)#:~:text=all%20existence%20in%20time%20is%20equally%20real) and says that only the present moment is real and becoming.
+CP uses the [mathematics of spacetime](https://en.wikipedia.org/wiki/Spacetime) just as relativity does. The geometry describes how the present unfolds under the laws of physics. CP rejects the singular idea that [every event in that picture is equally real](https://en.wikipedia.org/wiki/Eternalism_(philosophy_of_time)#:~:text=all%20existence%20in%20time%20is%20equally%20real) and says that only the present moment is real and becoming.
 
 ## One present, one history
 
