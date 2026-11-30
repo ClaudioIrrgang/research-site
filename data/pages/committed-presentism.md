@@ -62,10 +62,10 @@ Yes. Two things would do it. A real path through spacetime that loops back to it
 A true statement about the past either stays true or becomes open. A statement about the future can become true or false as things happen. For more research on this topic, see Markosian, ["The Open Past"](https://doi.org/10.1007/BF00989786) (1995), and Del Santo and Gisin, ["The Open Past in an Indeterministic Physics"](https://doi.org/10.1007/s10701-022-00645-y) (2023).
 
 **How does CP differ from the block universe?**
-The [block universe](https://en.wikipedia.org/wiki/Eternalism_(philosophy_of_time)) holds that past, present, and future are all equally real. Under the same laws, it settles every past statement by the one history that actually happened. Whenever CP says a past statement is true or false, it agrees with the block universe. The two part ways only where the possible histories disagree and the present alone leaves the question open. There, CP leaves the question open.
+The [block universe](https://en.wikipedia.org/wiki/Eternalism_(philosophy_of_time)) holds that past, present, and future are all equally real. Under the same laws, it settles every past statement by the one history that actually happened. Whenever CP says a past statement is true or false, it agrees with the block universe. They differ only where the possible histories disagree and the present cannot settle the question. There, the block universe still answers from the one history that happened, and CP leaves the question open.
 
-**Can an experiment tell the two apart?**
-For the version of CP that the paper builds, with spacetime held fixed, both predict the same odds for every measurement that can be made. They differ about what exists. A realization with collapse would make its own predictions. Its collapse rule sets how those predictions depart from quantum mechanics.
+**Can an experiment tell CP and the block universe apart?**
+For the realization the paper builds, with spacetime held fixed, CP and the block universe predict the same odds for every measurement that can be made. They differ about what exists. A collapse realization would make its own predictions, and experiments already look for such departures. An experiment that showed a mark of the present itself would disprove CP's realizations, though not necessarily presentism itself.
 
 ## Read more
 
