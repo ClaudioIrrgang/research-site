@@ -43,6 +43,9 @@ Think of a sandcastle as the tide comes in. A beach with a castle and a bare bea
 **Does the past still exist somewhere?**
 Only the present exists. Each domain of common origin has one real present, and that present is all there is. The past was a previous layout of the present but is gone now.
 
+**Is CP's "presentism" related to Fischer's fallacy on historical facts?**
+No. Historians use "presentism" for judging past people by today's values and knowledge, a mistake the historian David Hackett Fischer called a fallacy. CP is presentism in the philosophy of time: only the present exists. The two share a name and nothing else. See "[Presentism (historical analysis)](https://en.wikipedia.org/wiki/Presentism_(historical_analysis))" for more information.
+
 **What decides which distant events are happening now?**
 Relativity on its own can't tell us what's happening right now in a distant galaxy. Two observers moving differently slice spacetime differently, and as far as the equations go, both slicings are fine. CP picks one slicing and makes it part of the theory. That slicing is the cosmic foliation. It says which events are in our present, and everyone gets the same answer, however they're moving. It also sets the order: the present unfolds from one slice to the next.
 
