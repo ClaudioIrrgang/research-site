@@ -55,6 +55,9 @@ CP works either way. The realization decides. The paper builds one where the qua
 **Can CP be proved wrong?**
 Yes. Two things would do it. A real path through spacetime that loops back to its own starting point (a [closed causal curve](https://en.wikipedia.org/wiki/Closed_timelike_curve)). Or a measurement that breaks the probabilities of quantum mechanics (a violation of the Born statistics). Note that other theories would fall too. A violation of the Born statistics would also break standard quantum mechanics. A real closed causal curve would break every theory that needs one global order of time, including presentism in general.
 
+**[What does CP's term "custodial truth" mean?]{#custodial-truth}**
+It is CP's name for how truth about the past works. The past is gone, but the present still carries its traces, like the red grains in the sand. Those traces keep some past possibilities apart. A statement about the past is true when every history that ends in the present agrees on it. The present acts as the custodian of those truths: what it keeps is the distinction between possibilities, and the past stays gone.
+
 **Can a true statement about the past become false?**
 A true statement about the past either stays true or becomes open. A statement about the future can become true or false as things happen. For more research on this topic, see Markosian, ["The Open Past"](https://doi.org/10.1007/BF00989786) (1995), and Del Santo and Gisin, ["The Open Past in an Indeterministic Physics"](https://doi.org/10.1007/s10701-022-00645-y) (2023).
 
