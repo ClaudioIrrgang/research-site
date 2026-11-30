@@ -59,7 +59,7 @@ CP works either way. The realization decides. The paper builds one where the qua
 Two things. A real path through spacetime that loops back to its own starting point (a closed causal curve). Or a measurement that breaks the probabilities of quantum mechanics (a violation of the Born statistics).
 
 **Can a true statement about the past become false?**
-Never. A true statement about the past either stays true or becomes open. A statement about the future can become true or false as things happen. Within one domain of common origin, everything settled at one present fits together with everything settled at another.
+A true statement about the past either stays true or becomes open. A statement about the future can become true or false as things happen. Within one domain of common origin, everything settled at one present fits together with everything settled at another.
 
 **How does this differ from the block universe?**
 The block universe holds that past, present, and future are all equally real. Under the same laws, it settles every past statement by the one history that actually happened. Whenever CP says a past statement is true or false, it agrees with the block universe. The two part ways only where the possible histories disagree and the present alone leaves the question open. There, CP leaves the question open.
