@@ -47,7 +47,7 @@ Only the present exists. Each domain of common origin has one real present, and 
 Relativity on its own can't tell us what's happening right now in a distant galaxy. Two observers moving differently slice spacetime differently, and as far as the equations go, both slicings are fine. CP picks one slicing and makes it part of the theory. That slicing is the cosmic foliation. It says which events are in our present, and everyone gets the same answer, however they're moving. It also sets the order: the present unfolds from one slice to the next.
 
 **Why does the present unfold?**
-It just does. In CP, unfolding is a basic fact about the world (becoming is primitive). It happens everywhere, observed or unobserved. Even empty, unchanging space unfolds.
+In CP, unfolding is a basic fact about the world, just as the block universe takes that all moments are real as basic. Every theory has to start somewhere, and CP starts here (becoming is a primitive posit). Unfolding happens everywhere, observed or unobserved. Even empty, unchanging space unfolds.
 
 **Is the quantum state a real thing?**
 It is part of the law that governs how the present changes (nomic structure), more like a rule than an object.
