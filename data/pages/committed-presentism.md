@@ -26,7 +26,7 @@ There is one physical world. The quantum state is part of the law that says how 
 
 Measurement is a physical interaction inside a present that is already real.
 
-Does the quantum state collapse? CP leaves that to the specific physical law that fills in the theory's details (a realization). Whatever that law is, it must reproduce the probabilities quantum mechanics predicts for measured results (the Born statistics). The paper builds one realization where the quantum state evolves smoothly the whole time (unitary). It matches quantum mechanics on every observable probability, and a choice of measurement here leaves the odds of results far away unchanged. Two conditions make this work. The real physical quantities must follow those probabilities exactly (quantum equilibrium), and spacetime itself must stay fixed (a fixed background).
+Does the quantum state collapse? CP leaves that to the specific physical law that fills in the theory's details (a realization). Whatever that law is, it must reproduce the probabilities quantum mechanics predicts for measured results (the Born statistics). The paper builds one realization where the quantum state evolves smoothly the whole time (unitary). It matches quantum mechanics on every observable probability. And the odds of results far away stay the same, whatever you choose to measure here. Two conditions make this work. The real physical quantities must follow those probabilities exactly (quantum equilibrium), and spacetime itself must stay fixed (a fixed background).
 
 ## What happens to the past?
 
