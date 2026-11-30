@@ -43,6 +43,8 @@ ul.papers .m { display: block; }
 ul.papers a.explain { font-family: system-ui, sans-serif; font-size: .8rem; display: inline-block; margin-top: .2rem; }
 article.explainer h2 { text-transform: none; letter-spacing: 0; font-size: 1.1rem; color: var(--fg); font-family: inherit; }
 article.explainer p.qa > strong:first-child { display: block; margin-top: 1.1rem; }
+article.explainer h3.qa { font-size: 1rem; line-height: inherit; margin: 1.1rem 0 0; }
+article.explainer h3.qa + p { margin-top: 0; }
 details.abs summary { list-style: none; cursor: pointer; font-family: system-ui, sans-serif;
                       font-size: .8rem; color: var(--link); margin-top: .2rem; width: max-content; }
 details.abs summary::-webkit-details-marker { display: none; }

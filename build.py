@@ -1066,6 +1066,9 @@ def check(root):
             probs.append(f"page {g['slug']}: contains an em-dash")
         if f"<loc>{base}/{g['slug']}/</loc>" not in sitemap:
             probs.append(f"page {g['slug']}: not in sitemap")
+        d = g.get("description", "")
+        if d and not 25 <= len(d) <= 160:
+            probs.append(f"page {g['slug']}: description is {len(d)} characters (Bing and Google want 25-160)")
         if g.get("paper") and f'href="{g["slug"]}/"' not in home:
             probs.append(f"page {g['slug']}: not linked from the home page")
     if cfg.get("contact"):
