@@ -72,16 +72,16 @@
 <main>
 <article>
 <h1>Behaviorally Clean, Distributionally Contaminated: A Detection Boundary for Language Models</h1>
-<p class="byline">Claudio Irrgang · 2026-05-11 · v2 · <a href="https://zenodo.org/search?q=parent.id%3A19633878&f=allversions%3Atrue">all versions</a></p>
-<p class="actions"><a class="btn" href="https://doi.org/10.5281/zenodo.19633878" data-goatcounter-click="zenodo: behaviorally-clean-distributionally-contaminated">Zenodo</a>
+<p class="byline">Claudio Irrgang · 2026-05-11 · v2 · <a href="https://zenodo.org/search?q=parent.id%3A19633878&f=allversions%3Atrue" target="_blank" rel="noopener">all versions</a></p>
+<p class="actions"><a class="btn" href="https://doi.org/10.5281/zenodo.19633878" data-goatcounter-click="zenodo: behaviorally-clean-distributionally-contaminated" target="_blank" rel="noopener">Zenodo</a>
 <a class="btn alt" href="../../contact/?paper=Behaviorally%20Clean%2C%20Distributionally%20Contaminated%3A%20A%20Detection%20Boundary%20for%20Language%20Models">Comment on this paper</a></p>
 <h2>Abstract</h2>
 <p>A language model can produce no consistent signal under the behavioral audits we evaluate while failing distributional ones. We train 839K-parameter character-level autoregressive models (a tokenizer-free control regime) on a single-language corpus with three controlled training-data implants (foreign-marker, in-vocabulary, and hidden-trigger), each dormant under ordinary sampling, and show that their presence persistently shifts the per-token conditional distribution. The Neyman–Pearson log-likelihood-ratio test against a matched clean reference detects this shift decisively; emission-based and reference-free probes do not. The detector’s effective power is governed by reference fidelity: against a matched twin, the null is exactly zero by construction, and the implant is separated at tens of sigma; against an independently seeded clean model, basin variation alone produces a signal on the order of the implant. Across all three implant families and every seed pair tested, basin variation alone produces a signal exceeding the matched-twin implant signal on average. Reference mismatch can therefore mask or mimic contamination across implant families.</p>
 <p>Two further findings sharpen the boundary. Shuffling the token sequence before scoring destroys and reverses the signal, localizing it to conditional structure rather than marginal token frequencies. Clean-data distillation transfers the teacher’s global on-support distributional fingerprint above the clean-distillation baseline across all three implant families, while multi-token behavioral content does not transfer and single-token content transfers only partially. We name this pattern <em>information-stratified transfer</em>.</p>
 <p>This paper is not a detection-method proposal. It demonstrates a detection boundary: the conditions under which the tested detectors succeed, and the training-variation regime they collapse into when those conditions are removed. For the methods evaluated here, decisive audit capability for hidden training-time contamination rests with whoever holds the training lineage; without such access, an auditor is pushed toward a regime in which implant signal and basin noise are quantitatively comparable.</p>
-<p class="note">Supplementary files (ReleaseFiles.zip) are on <a href="https://doi.org/10.5281/zenodo.19633878">Zenodo</a>.</p>
+<p class="note">Supplementary files (ReleaseFiles.zip) are on <a href="https://doi.org/10.5281/zenodo.19633878" target="_blank" rel="noopener">Zenodo</a>.</p>
 <h2>Cite</h2>
-<p class="cite">Irrgang, C. (2026). <em>Behaviorally Clean, Distributionally Contaminated: A Detection Boundary for Language Models</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.19633878">https://doi.org/10.5281/zenodo.19633878</a></p>
+<p class="cite">Irrgang, C. (2026). <em>Behaviorally Clean, Distributionally Contaminated: A Detection Boundary for Language Models</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.19633878" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.19633878</a></p>
 <button class="copy" type="button" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent);this.textContent='Copied'">Copy BibTeX</button>
 <pre class="bib">@misc{irrgang2026behaviorally,
   author    = {Irrgang, Claudio},
@@ -95,55 +95,55 @@
 <h2>References</h2>
 <div class="refs"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-ainsworth2023gitrebasin" class="csl-entry" role="listitem">
-Ainsworth, Samuel K., Jonathan Hayase, and Siddhartha Srinivasa. 2023. <span>“<span class="nocase">Git Re-Basin: Merging Models modulo Permutation Symmetries</span>.”</span> In <em><span class="nocase">International Conference on Learning Representations (ICLR)</span></em>. <a href="https://arxiv.org/abs/2209.04836">https://arxiv.org/abs/2209.04836</a>.
+Ainsworth, Samuel K., Jonathan Hayase, and Siddhartha Srinivasa. 2023. <span>“<span class="nocase">Git Re-Basin: Merging Models modulo Permutation Symmetries</span>.”</span> In <em><span class="nocase">International Conference on Learning Representations (ICLR)</span></em>. <a href="https://arxiv.org/abs/2209.04836" target="_blank" rel="noopener">https://arxiv.org/abs/2209.04836</a>.
 </div>
 <div id="ref-carlini2024poisoning" class="csl-entry" role="listitem">
-Carlini, Nicholas, Matthew Jagielski, Christopher A. Choquette-Choo, Daniel Paleka, Will Pearce, Hyrum Anderson, Andreas Terzis, Kurt Thomas, and Florian Tramèr. 2024. <span>“<span class="nocase">Poisoning Web-Scale Training Datasets is Practical</span>.”</span> In <em><span class="nocase">Proceedings of the 45th IEEE Symposium on Security and Privacy (S&amp;P)</span></em>. <a href="https://arxiv.org/abs/2302.10149">https://arxiv.org/abs/2302.10149</a>.
+Carlini, Nicholas, Matthew Jagielski, Christopher A. Choquette-Choo, Daniel Paleka, Will Pearce, Hyrum Anderson, Andreas Terzis, Kurt Thomas, and Florian Tramèr. 2024. <span>“<span class="nocase">Poisoning Web-Scale Training Datasets is Practical</span>.”</span> In <em><span class="nocase">Proceedings of the 45th IEEE Symposium on Security and Privacy (S&amp;P)</span></em>. <a href="https://arxiv.org/abs/2302.10149" target="_blank" rel="noopener">https://arxiv.org/abs/2302.10149</a>.
 </div>
 <div id="ref-carlini2021extracting" class="csl-entry" role="listitem">
-Carlini, Nicholas, Florian Tramer, Eric Wallace, Matthew Jagielski, Ariel Herbert-Voss, Katherine Lee, Adam Roberts, et al. 2021. <span>“<span class="nocase">Extracting Training Data from Large Language Models</span>.”</span> In <em><span class="nocase">Proceedings of the 30th USENIX Security Symposium</span></em>. <a href="https://arxiv.org/abs/2012.07805">https://arxiv.org/abs/2012.07805</a>.
+Carlini, Nicholas, Florian Tramer, Eric Wallace, Matthew Jagielski, Ariel Herbert-Voss, Katherine Lee, Adam Roberts, et al. 2021. <span>“<span class="nocase">Extracting Training Data from Large Language Models</span>.”</span> In <em><span class="nocase">Proceedings of the 30th USENIX Security Symposium</span></em>. <a href="https://arxiv.org/abs/2012.07805" target="_blank" rel="noopener">https://arxiv.org/abs/2012.07805</a>.
 </div>
 <div id="ref-chen2017targeted" class="csl-entry" role="listitem">
-Chen, Xinyun, Chang Liu, Bo Li, Kimberly Lu, and Dawn Song. 2017. <span>“<span class="nocase">Targeted Backdoor Attacks on Deep Learning Systems Using Data Poisoning</span>.”</span> <em>arXiv Preprint</em>. <a href="https://arxiv.org/abs/1712.05526">https://arxiv.org/abs/1712.05526</a>.
+Chen, Xinyun, Chang Liu, Bo Li, Kimberly Lu, and Dawn Song. 2017. <span>“<span class="nocase">Targeted Backdoor Attacks on Deep Learning Systems Using Data Poisoning</span>.”</span> <em>arXiv Preprint</em>. <a href="https://arxiv.org/abs/1712.05526" target="_blank" rel="noopener">https://arxiv.org/abs/1712.05526</a>.
 </div>
 <div id="ref-cover2006elements" class="csl-entry" role="listitem">
 Cover, Thomas M., and Joy A. Thomas. 2006. <em><span class="nocase">Elements of Information Theory</span></em>. 2nd ed. Wiley-Interscience.
 </div>
 <div id="ref-elhage2022superposition" class="csl-entry" role="listitem">
-Elhage, Nelson, Tristan Hume, Catherine Olsson, Nicholas Schiefer, Tom Henighan, Shauna Kravec, Zac Hatfield-Dodds, et al. 2022. <span>“<span class="nocase">Toy Models of Superposition</span>.”</span> <em>Transformer Circuits Thread</em>. <a href="https://transformer-circuits.pub/2022/toy_model/index.html">https://transformer-circuits.pub/2022/toy_model/index.html</a>.
+Elhage, Nelson, Tristan Hume, Catherine Olsson, Nicholas Schiefer, Tom Henighan, Shauna Kravec, Zac Hatfield-Dodds, et al. 2022. <span>“<span class="nocase">Toy Models of Superposition</span>.”</span> <em>Transformer Circuits Thread</em>. <a href="https://transformer-circuits.pub/2022/toy_model/index.html" target="_blank" rel="noopener">https://transformer-circuits.pub/2022/toy_model/index.html</a>.
 </div>
 <div id="ref-entezari2022role" class="csl-entry" role="listitem">
-Entezari, Rahim, Hanie Sedghi, Olga Saukh, and Behnam Neyshabur. 2022. <span>“<span class="nocase">The Role of Permutation Invariance in Linear Mode Connectivity of Neural Networks</span>.”</span> In <em><span class="nocase">International Conference on Learning Representations (ICLR)</span></em>. <a href="https://arxiv.org/abs/2110.06296">https://arxiv.org/abs/2110.06296</a>.
+Entezari, Rahim, Hanie Sedghi, Olga Saukh, and Behnam Neyshabur. 2022. <span>“<span class="nocase">The Role of Permutation Invariance in Linear Mode Connectivity of Neural Networks</span>.”</span> In <em><span class="nocase">International Conference on Learning Representations (ICLR)</span></em>. <a href="https://arxiv.org/abs/2110.06296" target="_blank" rel="noopener">https://arxiv.org/abs/2110.06296</a>.
 </div>
 <div id="ref-frankle2020linear" class="csl-entry" role="listitem">
-Frankle, Jonathan, Gintare Karolina Dziugaite, Daniel M. Roy, and Michael Carlin. 2020. <span>“<span class="nocase">Linear Mode Connectivity and the Lottery Ticket Hypothesis</span>.”</span> In <em><span class="nocase">Proceedings of the 37th International Conference on Machine Learning (ICML)</span></em>. <a href="https://arxiv.org/abs/1912.05671">https://arxiv.org/abs/1912.05671</a>.
+Frankle, Jonathan, Gintare Karolina Dziugaite, Daniel M. Roy, and Michael Carlin. 2020. <span>“<span class="nocase">Linear Mode Connectivity and the Lottery Ticket Hypothesis</span>.”</span> In <em><span class="nocase">Proceedings of the 37th International Conference on Machine Learning (ICML)</span></em>. <a href="https://arxiv.org/abs/1912.05671" target="_blank" rel="noopener">https://arxiv.org/abs/1912.05671</a>.
 </div>
 <div id="ref-garipov2018loss" class="csl-entry" role="listitem">
-Garipov, Timur, Pavel Izmailov, Dmitrii Podoprikhin, Dmitry P. Vetrov, and Andrew Gordon Wilson. 2018. <span>“<span class="nocase">Loss Surfaces, Mode Connectivity, and Fast Ensembling of <span>DNN</span>s</span>.”</span> In <em><span class="nocase">Advances in Neural Information Processing Systems (NeurIPS)</span></em>. <a href="https://arxiv.org/abs/1802.10026">https://arxiv.org/abs/1802.10026</a>.
+Garipov, Timur, Pavel Izmailov, Dmitrii Podoprikhin, Dmitry P. Vetrov, and Andrew Gordon Wilson. 2018. <span>“<span class="nocase">Loss Surfaces, Mode Connectivity, and Fast Ensembling of <span>DNN</span>s</span>.”</span> In <em><span class="nocase">Advances in Neural Information Processing Systems (NeurIPS)</span></em>. <a href="https://arxiv.org/abs/1802.10026" target="_blank" rel="noopener">https://arxiv.org/abs/1802.10026</a>.
 </div>
 <div id="ref-goldwasser2022planting" class="csl-entry" role="listitem">
-Goldwasser, Shafi, Michael P. Kim, Vinod Vaikuntanathan, and Or Zamir. 2022. <span>“<span class="nocase">Planting Undetectable Backdoors in Machine Learning Models</span>.”</span> In <em><span class="nocase">Proceedings of the 63rd IEEE Annual Symposium on Foundations of Computer Science (FOCS)</span></em>. <a href="https://arxiv.org/abs/2204.06974">https://arxiv.org/abs/2204.06974</a>.
+Goldwasser, Shafi, Michael P. Kim, Vinod Vaikuntanathan, and Or Zamir. 2022. <span>“<span class="nocase">Planting Undetectable Backdoors in Machine Learning Models</span>.”</span> In <em><span class="nocase">Proceedings of the 63rd IEEE Annual Symposium on Foundations of Computer Science (FOCS)</span></em>. <a href="https://arxiv.org/abs/2204.06974" target="_blank" rel="noopener">https://arxiv.org/abs/2204.06974</a>.
 </div>
 <div id="ref-gu2017badnets" class="csl-entry" role="listitem">
-Gu, Tianyu, Brendan Dolan-Gavitt, and Siddharth Garg. 2017. <span>“<span class="nocase">BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain</span>.”</span> <em>arXiv Preprint</em>. <a href="https://arxiv.org/abs/1708.06733">https://arxiv.org/abs/1708.06733</a>.
+Gu, Tianyu, Brendan Dolan-Gavitt, and Siddharth Garg. 2017. <span>“<span class="nocase">BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain</span>.”</span> <em>arXiv Preprint</em>. <a href="https://arxiv.org/abs/1708.06733" target="_blank" rel="noopener">https://arxiv.org/abs/1708.06733</a>.
 </div>
 <div id="ref-hinton2015distilling" class="csl-entry" role="listitem">
-Hinton, Geoffrey, Oriol Vinyals, and Jeff Dean. 2015. <span>“<span class="nocase">Distilling the Knowledge in a Neural Network</span>.”</span> <em>arXiv Preprint</em>. <a href="https://arxiv.org/abs/1503.02531">https://arxiv.org/abs/1503.02531</a>.
+Hinton, Geoffrey, Oriol Vinyals, and Jeff Dean. 2015. <span>“<span class="nocase">Distilling the Knowledge in a Neural Network</span>.”</span> <em>arXiv Preprint</em>. <a href="https://arxiv.org/abs/1503.02531" target="_blank" rel="noopener">https://arxiv.org/abs/1503.02531</a>.
 </div>
 <div id="ref-hubinger2024sleeper" class="csl-entry" role="listitem">
-Hubinger, Evan, Carson Denison, Jesse Mu, Mike Lambert, Meg Tong, Monte MacDiarmid, Tamera Lanham, et al. 2024. <span>“<span class="nocase">Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training</span>.”</span> <em>arXiv Preprint</em>. <a href="https://arxiv.org/abs/2401.05566">https://arxiv.org/abs/2401.05566</a>.
+Hubinger, Evan, Carson Denison, Jesse Mu, Mike Lambert, Meg Tong, Monte MacDiarmid, Tamera Lanham, et al. 2024. <span>“<span class="nocase">Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training</span>.”</span> <em>arXiv Preprint</em>. <a href="https://arxiv.org/abs/2401.05566" target="_blank" rel="noopener">https://arxiv.org/abs/2401.05566</a>.
 </div>
 <div id="ref-irrgang2025ris" class="csl-entry" role="listitem">
-Irrgang, Claudio. 2025a. <span>“<span class="nocase">Recursive Interaction Systems: Non-Identifiability, Emergence, and Metastability</span>.”</span> Zenodo. <a href="https://doi.org/10.5281/zenodo.19197931">https://doi.org/10.5281/zenodo.19197931</a>.
+Irrgang, Claudio. 2025a. <span>“<span class="nocase">Recursive Interaction Systems: Non-Identifiability, Emergence, and Metastability</span>.”</span> Zenodo. <a href="https://doi.org/10.5281/zenodo.19197931" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.19197931</a>.
 </div>
 <div id="ref-irrgang2025basin" class="csl-entry" role="listitem">
-———. 2025b. <span>“<span class="nocase">The Basin Is the Trajectory: The Loop Closure Principle for Autoregressive Language Models</span>.”</span> Zenodo. <a href="https://doi.org/10.5281/zenodo.19547460">https://doi.org/10.5281/zenodo.19547460</a>.
+———. 2025b. <span>“<span class="nocase">The Basin Is the Trajectory: The Loop Closure Principle for Autoregressive Language Models</span>.”</span> Zenodo. <a href="https://doi.org/10.5281/zenodo.19547460" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.19547460</a>.
 </div>
 <div id="ref-neyman1933ix" class="csl-entry" role="listitem">
 Neyman, Jerzy, and Egon S. Pearson. 1933. <span>“<span class="nocase">IX. On the problem of the most efficient tests of statistical hypotheses</span>.”</span> <em>Philosophical Transactions of the Royal Society of London. Series A</em> 231 (694–706): 289–337.
 </div>
 <div id="ref-uchida2017embedding" class="csl-entry" role="listitem">
-Uchida, Yusuke, Yuki Nagai, Shigeyuki Sakazawa, and Shin’ichi Satoh. 2017. <span>“<span class="nocase">Embedding Watermarks into Deep Neural Networks</span>.”</span> In <em><span class="nocase">Proceedings of the 2017 ACM on International Conference on Multimedia Retrieval (ICMR)</span></em>. <a href="https://arxiv.org/abs/1701.04082">https://arxiv.org/abs/1701.04082</a>.
+Uchida, Yusuke, Yuki Nagai, Shigeyuki Sakazawa, and Shin’ichi Satoh. 2017. <span>“<span class="nocase">Embedding Watermarks into Deep Neural Networks</span>.”</span> In <em><span class="nocase">Proceedings of the 2017 ACM on International Conference on Multimedia Retrieval (ICMR)</span></em>. <a href="https://arxiv.org/abs/1701.04082" target="_blank" rel="noopener">https://arxiv.org/abs/1701.04082</a>.
 </div>
 <div id="ref-wang2019neural" class="csl-entry" role="listitem">
 Wang, Bolun, Yuanshun Yao, Shawn Shan, Huiying Li, Bimal Viswanath, Haitao Zheng, and Ben Y. Zhao. 2019. <span>“<span class="nocase">Neural Cleanse: Identifying and Mitigating Backdoor Attacks in Neural Networks</span>.”</span> In <em><span class="nocase">Proceedings of the 40th IEEE Symposium on Security and Privacy (S&amp;P)</span></em>.
@@ -153,7 +153,7 @@ Xue, Linting, Aditya Barua, Noah Constant, Rami Al-Rfou, Sharan Narang, Mihir Ka
 </div>
 </div></div>
 <h2>License</h2>
-<p class="cite"><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a></p>
+<p class="cite"><a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">Creative Commons Attribution 4.0 International (CC BY 4.0)</a></p>
 <h2>Keywords</h2>
 <p class="kw">Language Model Safety, Training Data Contamination, Distributional Detection, Likelihood Ratio Test, Matched Twin Reference, Behavioral Audit, Latent Implant, Backdoor Detection, Knowledge Distillation, Information Stratified Transfer, Model Fingerprinting, Autoregressive Transformer, AI Safety, AI Alignment, Language Models, Statistical Forensics, Adversarial Machine Learning, Membership Inference, Model Watermarking, Recursive Interaction Systems</p>
 </article>
@@ -161,7 +161,7 @@ Xue, Linting, Aditya Barua, Noah Constant, Rami Al-Rfou, Sharan Narang, Mihir Ka
 
 </main>
 <footer>
-<p>Claudio Irrgang · <a href="https://orcid.org/0009-0002-1567-2283">ORCID 0009-0002-1567-2283</a> · <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Irrgang%2C%20Claudio%22">Zenodo</a></p>
+<p>Claudio Irrgang · <a href="https://orcid.org/0009-0002-1567-2283" target="_blank" rel="noopener">ORCID 0009-0002-1567-2283</a> · <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Irrgang%2C%20Claudio%22" target="_blank" rel="noopener">Zenodo</a></p>
 </footer>
 </body>
 </html>

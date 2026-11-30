@@ -740,6 +740,20 @@ def clean_links(html_text):
     return INTERNAL_INDEX.sub(lambda m: f'href="{m.group(1) or "./"}{m.group(2) or ""}"', html_text)
 
 
+def external_new_tab(html_text, base):
+    """Links to other sites open in a new tab (rel="noopener" so the new page cannot reach this one);
+    links within the site, absolute or relative, stay in the same tab."""
+    host = urllib.parse.urlparse(base).netloc
+    def one(m):
+        tag, url = m.group(0), m.group(1)
+        if urllib.parse.urlparse(url).netloc in ("", host) or "target=" in tag:
+            return tag
+        if ' rel="' in tag:                                  # one rel attribute: merge, never duplicate
+            return re.sub(r' rel="([^"]*)"', r' rel="\1 noopener"', tag, count=1)[:-1] + ' target="_blank">'
+        return tag[:-1] + ' target="_blank" rel="noopener">'
+    return re.sub(r'<a\b[^>]*\bhref="(https?://[^"]+)"[^>]*>', one, html_text)
+
+
 QA = re.compile(r'<p class="qa"><strong>(?:<span id="([\w-]+)">)?(.*?)(?:</span>)?</strong>\s*(.*?)</p>', re.S)
 
 
@@ -969,9 +983,9 @@ def build(root, today=None):
             shutil.copyfile(root / "data" / "pdf" / f"{p['slug']}.pdf", d / pdf_name(cfg, p["slug"]))
         prev = order[i - 1] if i > 0 else None
         nxt = order[i + 1] if i + 1 < len(order) else None
-        (d / "index.html").write_text(clean_links(paper_page(cfg, p, prev, nxt)), encoding="utf-8")
+        (d / "index.html").write_text(external_new_tab(clean_links(paper_page(cfg, p, prev, nxt)), base), encoding="utf-8")
 
-    (docs / "index.html").write_text(clean_links(home_page(cfg, papers)), encoding="utf-8")
+    (docs / "index.html").write_text(external_new_tab(clean_links(home_page(cfg, papers)), base), encoding="utf-8")
     by_slug = {p["slug"]: p for p in papers}
     page_dates = {}
     for g in cfg.get("pages", []):
@@ -981,13 +995,13 @@ def build(root, today=None):
         html_body = src.read_text(encoding="utf-8")
         (docs / g["slug"]).mkdir()
         (docs / g["slug"] / "index.html").write_text(
-            clean_links(explainer_page(cfg, g, html_body, by_slug.get(g.get("paper")))), encoding="utf-8")
+            external_new_tab(clean_links(explainer_page(cfg, g, html_body, by_slug.get(g.get("paper")))), base), encoding="utf-8")
         page_dates[g["slug"]] = {"slug": "page:" + g["slug"], "date": "", "abstract_html": html_body}
     if cfg.get("contact"):
         (docs / "contact").mkdir()
-        (docs / "contact" / "index.html").write_text(clean_links(contact_page(cfg, order)), encoding="utf-8")
-    (docs / "404.html").write_text(
-        page(cfg, "Not found", '<h1>Page not found</h1><p><a href="/">All papers</a></p>', "/", "", "", base + "/"),
+        (docs / "contact" / "index.html").write_text(external_new_tab(clean_links(contact_page(cfg, order)), base), encoding="utf-8")
+    (docs / "404.html").write_text(external_new_tab(
+        page(cfg, "Not found", '<h1>Page not found</h1><p><a href="/">All papers</a></p>', "/", "", "", base + "/"), base),
         encoding="utf-8")
     lastmod = page_lastmods(root, papers, today)
     plm = page_lastmods(root, list(page_dates.values()), today, state_key="pages") if page_dates else {}
