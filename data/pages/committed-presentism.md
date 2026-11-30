@@ -6,7 +6,7 @@ CP is a theory of time and [quantum mechanics](https://en.wikipedia.org/wiki/Qua
 
 ## Only the present exists
 
-In the [philosophy of time](https://en.wikipedia.org/wiki/Philosophy_of_time), [presentism](https://en.wikipedia.org/wiki/Presentism_(philosophy_of_time)) is the view that only present things exist. Past things were once part of the present, but they have ceased to be. Some things will come to be, but only present things can exist. Committed Presentism is presentism put into the language of physics. On CP, the present is everything there is. The present holds matter, fields, the shape of space, and every record and trace you and I could ever find. Earlier moments are gone. Later ones belong to the open future.
+In the [philosophy of time](https://en.wikipedia.org/wiki/Philosophy_of_time), [presentism](https://en.wikipedia.org/wiki/Presentism_(philosophy_of_time)) is the view that only present things exist. Past things were once part of the present, but they have ceased to be. Some things will come to be, but only present things can exist. Committed Presentism is presentism put into the language of physics and is more than a metaphysical claim about reality. On CP, the present is everything there is. The present holds matter, fields, the shape of space, and every record and trace you and I could ever find. Earlier moments are gone. Later ones belong to the open future.
 
 The present also unfolds (CP calls this becoming). In CP, this is a starting point (a primitive posit). Clocks belong to the present, and they keep time as relativity says they should.
 
