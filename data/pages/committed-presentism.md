@@ -6,7 +6,7 @@ CP is a theory of time and quantum mechanics, with an account of what is true ab
 
 ## Only the present exists
 
-In the philosophy of time, presentism is the view that only present things exist. Past things were once part of the present, but they have ceased to be. Some things will come to be, but only present things can exist. Committed Presentism is presentism put into the language of physics. On CP, the present is everything there is. The present holds matter, fields, the shape of space, and every record and trace you could ever find. Earlier moments are gone. Later ones belong to the open future.
+In the philosophy of time, presentism is the view that only present things exist. Past things were once part of the present, but they have ceased to be. Some things will come to be, but only present things can exist. Committed Presentism is presentism put into the language of physics. On CP, the present is everything there is. The present holds matter, fields, the shape of space, and every record and trace you and I could ever find. Earlier moments are gone. Later ones belong to the open future.
 
 The present also unfolds (CP calls this becoming). In CP, this is a starting point (a primitive posit). Clocks belong to the present, and they keep time as relativity says they should.
 
@@ -26,7 +26,7 @@ There is one physical world. The quantum state is part of the law that says how 
 
 Measurement is a physical interaction inside a present that is already real.
 
-Does the quantum state collapse? CP leaves that to the specific physical law that fills in the theory's details (a realization). Whatever that law is, it must reproduce the probabilities quantum mechanics predicts for measured results (the Born statistics). The paper builds one realization where the quantum state evolves smoothly the whole time (unitary). It matches quantum mechanics on every observable probability. And the odds of results far away stay the same, whatever you choose to measure here. Two conditions make this work. The real physical quantities must match those probabilities (quantum equilibrium), and spacetime itself must stay fixed (a fixed background).
+Does the quantum state collapse? CP leaves that to the specific physical law that fills in the theory's details (a realization). Whatever that law is, it must reproduce the probabilities quantum mechanics predicts for measured results (the Born statistics). The paper builds one realization where the quantum state evolves smoothly the whole time (unitary). It matches quantum mechanics on every observable probability. And the odds of results far away stay the same, whatever we choose to measure here. Two conditions make this work. The real physical quantities must match those probabilities (quantum equilibrium), and spacetime itself must stay fixed (a fixed background).
 
 ## What happens to the past?
 
@@ -65,7 +65,7 @@ A true statement about the past either stays true or becomes open. A statement a
 The block universe holds that past, present, and future are all equally real. Under the same laws, it settles every past statement by the one history that actually happened. Whenever CP says a past statement is true or false, it agrees with the block universe. The two part ways only where the possible histories disagree and the present alone leaves the question open. There, CP leaves the question open.
 
 **Can an experiment tell the two apart?**
-For the version of CP that the paper builds, with spacetime held fixed, both predict the same odds for every measurement you can make. They differ about what exists. A realization with collapse would make its own predictions. Its collapse rule sets how those predictions depart from quantum mechanics.
+For the version of CP that the paper builds, with spacetime held fixed, both predict the same odds for every measurement that can be made. They differ about what exists. A realization with collapse would make its own predictions. Its collapse rule sets how those predictions depart from quantum mechanics.
 
 ## Read more
 
