@@ -65,7 +65,7 @@ A true statement about the past either stays true or becomes open. A statement a
 The [block universe](https://en.wikipedia.org/wiki/Eternalism_(philosophy_of_time)) holds that past, present, and future are all equally real. Under the same laws, it settles every past statement by the one history that actually happened. Whenever CP says a past statement is true or false, it agrees with the block universe. They differ only where the possible histories disagree and the present cannot settle the question. There, the block universe still answers from the one history that happened, and CP leaves the question open.
 
 **Can an experiment tell CP and the block universe apart?**
-For the realization the paper builds, with spacetime held fixed, CP and the block universe predict the same odds for every measurement that can be made. They differ about what exists, and both use primitive posits with no way of telling which one is true within the limits of experimental physics. Whereas the block says everything is real with no becoming, CP says only the present is real and becoming. An experiment that showed a mark of the present itself would disprove CP's realizations, though not necessarily presentism itself.
+For the realization the paper builds, with spacetime held fixed, CP and the block universe predict the same odds for every measurement that can be made. Whereas the block says everything is real with no becoming, CP says only the present is real and becoming. They differ about what exists, and both use primitive posits with no way of telling which one is true within the limits of experimental physics. An experiment that showed a mark of the present itself would disprove CP's realizations, though not necessarily presentism itself.
 
 ## Read more
 
