@@ -717,6 +717,7 @@ def explainer_page(cfg, g, html_body, paper):
         if cfg.get("contact"):
             q = urllib.parse.quote(paper["title"])
             actions += f'\n<a class="btn alt" href="../contact/index.html?paper={q}">Comment on this paper</a>'
+    body_html = body_html.replace("<p><strong>", '<p class="qa"><strong>')   # Q&A: paragraph opens with the question
     body = f'<article class="explainer">\n{body_html}\n<p class="actions">{actions}</p>\n</article>'
     desc = g.get("description") or plain(html_body, 200)
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"][:110], "name": g["title"],
