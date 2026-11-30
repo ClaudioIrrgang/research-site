@@ -352,6 +352,7 @@ def collect(root, cfg=None, include_hidden=False):
         else:
             base["abstract_html"] = clean(base["description"])
             base["abstract_txt"] = plain(base["description"])
+        base["abstract_html"] = link_terms(base["abstract_html"], p.get("term_links"))
         base["tex_warnings"] = tex.get("warnings", [])
         base["references_html"] = tex.get("references_html", "")
         base["references"] = tex.get("references", [])
@@ -697,6 +698,31 @@ def explainers(cfg, paper_slug):
     return [g for g in cfg.get("pages", []) if g.get("paper") == paper_slug]
 
 
+def link_terms(html_text, links):
+    """Link the first plain-text use of each term (case-insensitive) to its definition; skips links and MathML."""
+    if not links:
+        return html_text
+    parts = re.split(r"(<[^>]+>)", html_text)
+    done, depth = set(), {"a": 0, "math": 0}
+    for i, part in enumerate(parts):
+        m = re.match(r"<(/?)(a|math)\b", part)
+        if m:
+            depth[m.group(2)] += -1 if m.group(1) else 1
+            continue
+        if part.startswith("<") or depth["a"] or depth["math"]:
+            continue
+        for term, href in links.items():
+            if term in done:
+                continue
+            hit = re.search(r"\b" + re.escape(term) + r"\b", part, re.I)
+            if hit:
+                part = (part[:hit.start()] + f'<a class="term" href="{esc(href)}">' + hit.group(0) + "</a>"
+                        + part[hit.end():])
+                done.add(term)
+        parts[i] = part
+    return "".join(parts)
+
+
 def explainer_button(cfg, p):
     return "".join(f'\n<a class="btn alt" href="../../{g["slug"]}/index.html">{esc(g["title"])}</a>'
                    for g in explainers(cfg, p["slug"]))
@@ -727,6 +753,11 @@ def explainer_page(cfg, g, html_body, paper):
     if paper:
         ld["about"] = {"@type": "ScholarlyArticle", "name": paper.get("citation_title") or paper["title"],
                        "url": f"{base}/papers/{paper['slug']}/"}
+    if g.get("terms"):
+        ld["keywords"] = [tm["name"] for tm in g["terms"]]
+        ld["mentions"] = [{"@type": "DefinedTerm", "name": tm["name"], "url": f"{url}#{tm['anchor']}",
+                           **({"description": tm["description"]} if tm.get("description") else {})}
+                          for tm in g["terms"]]
     head = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
     og = [("og:type", "article"), ("og:url", url), ("og:title", g["title"]), ("og:description", desc),
           ("og:site_name", cfg["name"])]

@@ -82,6 +82,9 @@
       "doi": "10.5281/zenodo.20696244",
       "tex": {
         "main": "../CommittedPresentism/whitepaper.tex"
+      },
+      "term_links": {
+        "custodial truth": "https://research.cvicad.com/committed-presentism/#custodial-truth"
       }
     },
     {
@@ -172,7 +175,14 @@
       "title": "What Is Committed Presentism?",
       "paper": "committed-presentism",
       "description": "Committed Presentism is a theory of time which states that only the present exists: the past no longer exists and the future does not. Each domain of common origin has exactly one real present, which unfolds. A plain-language introduction with questions and answers.",
-      "byline": "A primer"
+      "byline": "A primer",
+      "terms": [
+        {
+          "name": "custodial truth",
+          "anchor": "custodial-truth",
+          "description": "Committed Presentism's name for truth about the past: a statement about the past is true when every history the law allows that ends in the present makes it true. The present keeps the distinction between past possibilities, and the past stays gone."
+        }
+      ]
     }
   ]
 }
