@@ -22,7 +22,7 @@ Relativity leaves open [which distant events are happening now](https://en.wikip
 
 ## What about quantum mechanics?
 
-There is one physical world. The quantum state is part of the law. It works like a rule (nomic structure) that says how that world changes. The alternatives it describes are possibilities, all within this one world. What we observe are the values of real physical quantities, and their law deals in probabilities. So the future stays open wherever the law allows more than one outcome.
+There is one physical world. The quantum state is part of the law. It works like a rule (nomic structure) that says how that world changes. The alternatives it describes are possibilities, all within this one world. What we observe are the values of real physical quantities, and their law deals in probabilities. Where the law allows more than one outcome, chance decides which one happens, and the future stays open.
 
 Measurement is a physical interaction inside a present that is already real.
 
