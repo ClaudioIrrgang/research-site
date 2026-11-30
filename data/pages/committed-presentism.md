@@ -44,7 +44,7 @@ Think of a sandcastle as the tide comes in. A beach with a castle and a bare bea
 Only the present exists. Each domain of common origin has one real present, and that present is all there is. The past was a previous layout of the present but is gone now.
 
 **What decides which distant events are happening now?**
-The sequence of "nows" that CP assumes (the cosmic foliation). Relativity leaves open which distant events are simultaneous with us, so CP adds the foliation. The foliation fixes, for every observer alike, which events share the present and the order in which the present unfolds.
+Relativity on its own can't tell us what's happening right now in a distant galaxy. Two observers moving differently slice spacetime differently, and as far as the equations go, both slicings are fine. CP picks one slicing and makes it part of the theory. That slicing is the cosmic foliation. It says which events are in our present, and everyone gets the same answer, however they're moving. It also sets the order: the present unfolds from one slice to the next.
 
 **Why does the present unfold?**
 It just does. In CP, unfolding is a basic fact about the world (becoming is primitive). It happens everywhere, observed or unobserved. Even empty, unchanging space unfolds.
