@@ -2,11 +2,11 @@
 
 Picture a star in a distant galaxy. The light we see from it left billions of years ago, and the light it gives off today stays beyond our reach forever. Whatever is happening there, right now, is it at the same time as us? Committed Presentism (CP) says yes. The star belongs to the same present as you and I do, and it's the only present there is.
 
-CP is a theory of time and quantum mechanics, with an account of what is true about the past. Its core claim is simple. Only the present exists. The past no longer exists, and the future does not.
+CP is a theory of time and [quantum mechanics](https://en.wikipedia.org/wiki/Quantum_mechanics), with an account of what is true about the past. Its core claim is simple. Only the present exists. The past no longer exists, and the future does not.
 
 ## Only the present exists
 
-In the philosophy of time, presentism is the view that only present things exist. Past things were once part of the present, but they have ceased to be. Some things will come to be, but only present things can exist. Committed Presentism is presentism put into the language of physics. On CP, the present is everything there is. The present holds matter, fields, the shape of space, and every record and trace you and I could ever find. Earlier moments are gone. Later ones belong to the open future.
+In the [philosophy of time](https://en.wikipedia.org/wiki/Philosophy_of_time), [presentism](https://en.wikipedia.org/wiki/Presentism_(philosophy_of_time)) is the view that only present things exist. Past things were once part of the present, but they have ceased to be. Some things will come to be, but only present things can exist. Committed Presentism is presentism put into the language of physics. On CP, the present is everything there is. The present holds matter, fields, the shape of space, and every record and trace you and I could ever find. Earlier moments are gone. Later ones belong to the open future.
 
 The present also unfolds (CP calls this becoming). In CP, this is a starting point (a primitive posit). Clocks belong to the present, and they keep time as relativity says they should.
 
@@ -14,11 +14,11 @@ CP uses the mathematics of spacetime just as relativity does. The geometry descr
 
 ## One present, one history
 
-Back to the star. Suppose the universe keeps expanding at least at a fixed rate. Then some galaxies drift so far away that they stay out of contact with us forever. Their history and ours still trace back to the same Big Bang, and for CP that shared beginning is what counts. The star is real now, just as the Earth is.
+Back to the star. Suppose the universe keeps expanding at least at a fixed rate. Then some galaxies drift so far away that they stay out of contact with us forever. Their history and ours still trace back to the same [Big Bang](https://en.wikipedia.org/wiki/Big_Bang), and for CP that shared beginning is what counts. The star is real now, just as the Earth is.
 
 CP calls that shared region a domain of common origin. Each one has exactly one real present.
 
-Relativity leaves open which distant events are happening now. CP has to add that piece, so it assumes a way of dividing the universe into a sequence of "nows" (a cosmic foliation). The present lies on one of them. Their order is the order in which the present unfolds.
+Relativity leaves open [which distant events are happening now](https://en.wikipedia.org/wiki/Relativity_of_simultaneity). CP has to add that piece, so it assumes a way of dividing the universe into a sequence of "nows" (a cosmic foliation). The present lies on one of them. Their order is the order in which the present unfolds.
 
 ## What about quantum mechanics?
 
@@ -26,7 +26,7 @@ There is one physical world. The quantum state is part of the law that says how 
 
 Measurement is a physical interaction inside a present that is already real.
 
-Does the quantum state collapse? CP leaves that to the specific physical law that fills in the theory's details (a realization). Whatever that law is, it must reproduce the probabilities quantum mechanics predicts for measured results (the Born statistics). The paper builds one realization where the quantum state evolves smoothly the whole time (unitary). It matches quantum mechanics on every observable probability. And the odds of results far away stay the same, whatever we choose to measure here. Two conditions make this work. The real physical quantities must match those probabilities (quantum equilibrium), and spacetime itself must stay fixed (a fixed background).
+Does the quantum state [collapse](https://en.wikipedia.org/wiki/Wave_function_collapse)? CP leaves that to the specific physical law that fills in the theory's details (a realization). Whatever that law is, it must reproduce the probabilities quantum mechanics predicts for measured results (the [Born statistics](https://en.wikipedia.org/wiki/Born_rule)). The paper builds one realization where the quantum state evolves smoothly the whole time ([unitary](https://en.wikipedia.org/wiki/Unitarity_(physics))). It matches quantum mechanics on every observable probability. And the odds of results far away stay the same, whatever we choose to measure here. Two conditions make this work. The real physical quantities must match those probabilities (quantum equilibrium), and spacetime itself must stay fixed (a fixed background).
 
 ## What happens to the past?
 
@@ -56,13 +56,13 @@ It is part of the law that governs how the present changes (nomic structure), mo
 CP works either way. The realization decides. The paper builds one where the quantum state evolves smoothly (unitary).
 
 **What would prove CP wrong?**
-Two things. A real path through spacetime that loops back to its own starting point (a closed causal curve). Or a measurement that breaks the probabilities of quantum mechanics (a violation of the Born statistics).
+Two things. A real path through spacetime that loops back to its own starting point (a [closed causal curve](https://en.wikipedia.org/wiki/Closed_timelike_curve)). Or a measurement that breaks the probabilities of quantum mechanics (a violation of the Born statistics).
 
 **Can a true statement about the past become false?**
 A true statement about the past either stays true or becomes open. A statement about the future can become true or false as things happen. Within one domain of common origin, everything settled at one present fits together with everything settled at another.
 
 **How does this differ from the block universe?**
-The block universe holds that past, present, and future are all equally real. Under the same laws, it settles every past statement by the one history that actually happened. Whenever CP says a past statement is true or false, it agrees with the block universe. The two part ways only where the possible histories disagree and the present alone leaves the question open. There, CP leaves the question open.
+The [block universe](https://en.wikipedia.org/wiki/Eternalism_(philosophy_of_time)) holds that past, present, and future are all equally real. Under the same laws, it settles every past statement by the one history that actually happened. Whenever CP says a past statement is true or false, it agrees with the block universe. The two part ways only where the possible histories disagree and the present alone leaves the question open. There, CP leaves the question open.
 
 **Can an experiment tell the two apart?**
 For the version of CP that the paper builds, with spacetime held fixed, both predict the same odds for every measurement that can be made. They differ about what exists. A realization with collapse would make its own predictions. Its collapse rule sets how those predictions depart from quantum mechanics.
