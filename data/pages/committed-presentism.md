@@ -49,9 +49,6 @@ Relativity on its own can't tell us what's happening right now in a distant gala
 **Why does the present unfold?**
 In CP, unfolding is a basic fact about the world, just as the block universe takes that all moments are real as basic. Every theory starts from basic ingredients and builds from there. CP starts from "becoming is a primitive posit", just like time and three dimensional space are primitives. Unfolding happens everywhere, observed or unobserved. Even empty, unchanging space unfolds.
 
-**Is the quantum state a real thing?**
-It is part of the law that governs how the present changes (nomic structure), more like a rule than an object.
-
 **Does CP need wavefunction collapse?**
 CP works either way. The realization decides. The paper builds one where the quantum state evolves smoothly (unitary).
 
