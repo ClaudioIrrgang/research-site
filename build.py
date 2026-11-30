@@ -371,6 +371,7 @@ def collect(root, cfg=None, include_hidden=False):
                 base[k] = p[k]
         if p.get("abstract_html") and p["source"] == "zenodo":
             base["description"] = p["abstract_html"]
+        base["links"] = [dict(x) for x in p.get("links", [])]          # extra records: PhilArchive, arXiv, ...
         base.update(slug=p["slug"], group=p["group"], order=p.get("order"),
                     hidden=bool(p.get("hidden")), banner=p.get("banner"))
         tex = load_tex(root, p["slug"])
@@ -693,7 +694,10 @@ def paper_page(cfg, p, prev=None, nxt=None):
         if p["zenodo"]:
             actions += f'\n<a class="btn alt" href="{p["landing"]}">Zenodo record</a>'
     else:
-        actions = f'<a class="btn" href="{p["landing"]}"{track(cfg, "zenodo: " + p["slug"])}>PDF on Zenodo</a>'
+        actions = f'<a class="btn" href="{p["landing"]}"{track(cfg, "zenodo: " + p["slug"])}>Zenodo</a>'
+    for x in p.get("links", []):
+        actions += (f'\n<a class="btn alt" href="{esc(x["url"])}"'
+                    f'{track(cfg, x["label"].lower() + ": " + p["slug"])}>{esc(x["label"])}</a>')
     extras = ""
     if p["extras"]:
         extras = (f'<p class="note">Supplementary files ({esc(", ".join(p["extras"]))}) '
@@ -797,7 +801,7 @@ def explainer_page(cfg, g, html_body, paper):
     actions = ""
     if paper:
         if paper.get("landing"):
-            actions += f'<a class="btn" href="{paper["landing"]}"{track(cfg, "zenodo: " + paper["slug"])}>PDF on Zenodo</a>\n'
+            actions += f'<a class="btn" href="{paper["landing"]}"{track(cfg, "zenodo: " + paper["slug"])}>Zenodo</a>\n'
         actions += f'<a class="btn alt" href="../papers/{paper["slug"]}/">Paper page</a>'
         if cfg.get("contact"):
             q = urllib.parse.quote(paper["title"])

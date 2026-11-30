@@ -85,7 +85,13 @@
       },
       "term_links": {
         "custodial truth": "https://research.cvicad.com/committed-presentism/#custodial-truth"
-      }
+      },
+      "links": [
+        {
+          "label": "PhilArchive",
+          "url": "https://philarchive.org/rec/IRRCPA"
+        }
+      ]
     },
     {
       "slug": "branch-indexical-theorem",
