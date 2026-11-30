@@ -18,7 +18,7 @@ Back to the star. Suppose the universe keeps expanding as we presently believe, 
 
 CP calls that shared region a domain of common origin. Each one has exactly one real present.
 
-Relativity leaves open [which distant events are happening now](https://en.wikipedia.org/wiki/Relativity_of_simultaneity). CP has to add that piece, so it assumes a way of dividing the universe into a sequence of "nows" (a cosmic foliation). The present lies on one of them. Their order is the order in which the present unfolds.
+Relativity leaves open [which distant events are happening now](https://en.wikipedia.org/wiki/Relativity_of_simultaneity). CP settles it with one more piece of structure (a cosmic foliation). The foliation splits spacetime into a sequence of "nows". The present is one of them, and the foliation sets the order in which the present unfolds.
 
 ## What about quantum mechanics?
 
