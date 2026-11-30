@@ -2,7 +2,7 @@
 
 Picture a star in a galaxy so far away that its light will never reach us. Is that star real right now? Committed Presentism (CP) says yes. It belongs to the same present as you do, the only present there is.
 
-CP is a theory of time and quantum mechanics, with an account of what is true about the past. Its core claim is short. Only the present exists. The past no longer exists. The future does not exist.
+CP is a theory of time and quantum mechanics, with an account of what is true about the past. Its core claim is simple. Only the present exists. The past no longer exists. The future does not exist.
 
 ## Only the present exists
 
