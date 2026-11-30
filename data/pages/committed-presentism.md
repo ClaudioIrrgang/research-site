@@ -1,6 +1,6 @@
 # What Is Committed Presentism?
 
-Picture a star in a galaxy so far away that its light will always stay beyond our reach. Is that star real right now? Committed Presentism (CP) says yes. It belongs to the same present as you and I do, and it's the only present there is.
+Picture a star in a distant galaxy. The light we see from it left billions of years ago, and the light it gives off today stays beyond our reach forever. Is that star real right now? Committed Presentism (CP) says yes. It belongs to the same present as you and I do, and it's the only present there is.
 
 CP is a theory of time and quantum mechanics, with an account of what is true about the past. Its core claim is simple. Only the present exists. The past no longer exists, and the future does not.
 
