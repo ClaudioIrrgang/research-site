@@ -55,8 +55,8 @@ It is part of the law that governs how the present changes (nomic structure), mo
 **Does CP need wavefunction collapse?**
 CP works either way. The realization decides. The paper builds one where the quantum state evolves smoothly (unitary).
 
-**What would prove CP wrong?**
-Two things. A real path through spacetime that loops back to its own starting point (a [closed causal curve](https://en.wikipedia.org/wiki/Closed_timelike_curve)). Or a measurement that breaks the probabilities of quantum mechanics (a violation of the Born statistics).
+**Can CP be proved wrong?**
+Yes. Two things would do it. A real path through spacetime that loops back to its own starting point (a [closed causal curve](https://en.wikipedia.org/wiki/Closed_timelike_curve)). Or a measurement that breaks the probabilities of quantum mechanics (a violation of the Born statistics).
 
 **Can a true statement about the past become false?**
 A true statement about the past either stays true or becomes open. A statement about the future can become true or false as things happen. Within one domain of common origin, everything settled at one present fits together with everything settled at another.
