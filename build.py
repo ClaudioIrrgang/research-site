@@ -732,7 +732,7 @@ def explainer_page(cfg, g, html_body, paper):
     """A plain-language page (Markdown source in data/pages/<slug>.md, converted by the skill)."""
     base = cfg["base_url"].rstrip("/")
     url = f"{base}/{g['slug']}/"
-    byline = f'<p class="byline">{esc(cfg["name"])} · {esc(g.get("byline", "plain-language introduction"))}</p>'
+    byline = f'<p class="byline">{esc(cfg["name"])} · {esc(g.get("byline", "introduction"))}</p>'
     body_html = re.sub(r"(</h1>)", r"\1\n" + byline.replace("\\", "\\\\"), html_body, count=1) \
         if "</h1>" in html_body else f"<h1>{esc(g['title'])}</h1>\n{byline}\n{html_body}"
     actions = ""
