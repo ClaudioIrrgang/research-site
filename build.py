@@ -861,7 +861,9 @@ def home_page(cfg, papers):
                 if p["doi"]:
                     links += f' · <a href="https://doi.org/{p["doi"]}">DOI {p["doi"]}</a>'
             else:                                 # the DOI is the Zenodo link: one link, DOI shown as text
-                links = (f'<a href="{p["landing"]}"{track(cfg, "zenodo: " + p["slug"])}>PDF on Zenodo</a>'
+                links = (f'<a href="{p["landing"]}"{track(cfg, "zenodo: " + p["slug"])}>Zenodo</a>'
+                         + "".join(f' · <a href="{esc(x["url"])}"{track(cfg, x["label"].lower() + ": " + p["slug"])}>'
+                                   f'{esc(x["label"])}</a>' for x in p.get("links", []))
                          + (f' · DOI {p["doi"]}' if p["doi"] else ""))
             items += (f'<li><a class="t" href="papers/{p["slug"]}/">{esc(p["title"])}</a>\n'
                       f'<span class="m">{p["date"][:4]} · {links}</span>\n'
