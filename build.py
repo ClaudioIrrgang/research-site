@@ -831,8 +831,13 @@ def explainer_page(cfg, g, html_body, paper):
     if paper:
         ld["about"] = {"@type": "ScholarlyArticle", "name": paper.get("citation_title") or paper["title"],
                        "url": f"{base}/papers/{paper['slug']}/"}
+    kws = list(paper.get("keywords") or []) if paper else []           # the explained paper's keywords
+    for tm in g.get("terms", []):                                       # plus the terms this page defines
+        if tm["name"].lower() not in {k.lower() for k in kws}:
+            kws.append(tm["name"])
+    if kws:
+        ld["keywords"] = kws
     if g.get("terms"):
-        ld["keywords"] = [tm["name"] for tm in g["terms"]]
         ld["mentions"] = [{"@type": "DefinedTerm", "name": tm["name"], "url": f"{url}#{tm['anchor']}",
                            **({"description": tm["description"]} if tm.get("description") else {})}
                           for tm in g["terms"]]
