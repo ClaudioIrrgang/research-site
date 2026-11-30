@@ -2,7 +2,7 @@
 
 Picture a star in a distant galaxy. The light we see from it left billions of years ago, and the light it gives off today stays beyond our reach forever. Whatever is happening there, right now, is it at the same time as us? Committed Presentism (CP) says yes. The star belongs to the same present as you and I do, and it's the only present there is.
 
-CP is a theory of time and [quantum mechanics](https://en.wikipedia.org/wiki/Quantum_mechanics), with an account of what is true about the past. Its core claim is simple. Only the present exists. The past no longer exists, and the future does not.
+CP is a theory of time and [quantum mechanics](https://en.wikipedia.org/wiki/Quantum_mechanics), with an account of what is true about the past and future. Its core claim is simple. Only the present exists. The past no longer exists, and the future does not.
 
 ## Only the present exists
 
