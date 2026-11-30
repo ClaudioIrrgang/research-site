@@ -8,7 +8,7 @@ CP is a theory of time and quantum mechanics, with an account of what is true ab
 
 In the philosophy of time, presentism is the view that only present things exist. Past things have existed, and some things will exist, but neither past nor future things exist now. Committed Presentism is presentism put into the language of physics. On CP, the present is everything there is. That means matter, fields, the shape of space, and every record and trace you could ever find. No earlier moment survives alongside the present. No later moment is waiting for its turn.
 
-The present also unfolds (CP calls this becoming). In CP, this is a starting point, and nothing else explains it (a primitive posit). The unfolding is not a trip along a time dimension. Clocks belong to the present, and they keep time exactly as relativity says they should.
+The present also unfolds (CP calls this becoming). In CP, this is a starting point, and is explained by nothing else (a primitive posit). The unfolding is not a trip along a time dimension. Clocks belong to the present, and they keep time exactly as relativity says they should.
 
 CP uses the mathematics of spacetime just as relativity does. The geometry describes how the present unfolds under the laws of physics. What CP rejects is the idea that every event in that picture, past and future included, is equally real.
 
