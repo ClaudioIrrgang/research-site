@@ -61,7 +61,7 @@ Yes. Two things would do it. A real path through spacetime that loops back to it
 **Can a true statement about the past become false?**
 A true statement about the past either stays true or becomes open. A statement about the future can become true or false as things happen. For more research on this topic, see Markosian, ["The Open Past"](https://doi.org/10.1007/BF00989786) (1995), and Del Santo and Gisin, ["The Open Past in an Indeterministic Physics"](https://doi.org/10.1007/s10701-022-00645-y) (2023).
 
-**How does this differ from the block universe?**
+**How does CP differ from the block universe?**
 The [block universe](https://en.wikipedia.org/wiki/Eternalism_(philosophy_of_time)) holds that past, present, and future are all equally real. Under the same laws, it settles every past statement by the one history that actually happened. Whenever CP says a past statement is true or false, it agrees with the block universe. The two part ways only where the possible histories disagree and the present alone leaves the question open. There, CP leaves the question open.
 
 **Can an experiment tell the two apart?**
