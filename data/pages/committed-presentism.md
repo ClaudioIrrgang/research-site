@@ -34,7 +34,7 @@ What happened was real when it happened. What is true about it now depends only 
 
 Here is how CP decides. The paper studies laws that move the world forward one indivisible step at a time (atomic transitions). For such a law, CP looks at every history the law allows that ends in the present we have. Those histories are only a checking device. A statement about the past is true if every such history makes it true, and false if every such history makes it false. Otherwise it is open (it lacks a truth value).
 
-CP calls this custodial truth. The present keeps track of which past possibilities can still be told apart.
+CP calls this **custodial truth**. The present keeps track of which past possibilities can still be told apart.
 
 Think of a sandcastle as the tide comes in. A beach with a castle and a bare beach can end up, under the laws of physics, as exactly the same smooth sand. From then on, "there was a castle" is open. It never becomes false.
 
