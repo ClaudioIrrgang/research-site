@@ -109,6 +109,35 @@ def plain(desc, n=None):
     return t
 
 
+TITLE_MAX, DESC_MIN, DESC_MAX = 70, 25, 160       # search-engine snippet limits (Bing flags outside these)
+
+
+def title_tag(title, name):
+    """<title> within TITLE_MAX: "Title | Name", else the title alone, else its main title (before the colon)
+    with the name, else a word-cut. citation_title and og:title keep the full title."""
+    for cand in (f"{title} | {name}", title, f"{title.split(':')[0].strip()} | {name}"):
+        if len(cand) <= TITLE_MAX:
+            return cand
+    words = title[:TITLE_MAX - 1].rsplit(" ", 1)[0].split()
+    while len(words) > 1 and words[-1].lower() in {"a", "an", "the", "of", "for", "from", "in", "on", "to", "with",
+                                                    "and", "or", "by", "at"}:
+        words.pop()                                      # never end on a dangling small word
+    return " ".join(words) + "…"
+
+
+def snippet(text, n=DESC_MAX):
+    """Whole sentences up to n characters; a word-cut of the first sentence when it alone is longer."""
+    t = plain(text)
+    if len(t) <= n:
+        return t
+    out = ""
+    for s in re.split(r"(?<=[.!?])\s+", t):
+        if len(out) + len(s) + (1 if out else 0) > n:
+            break
+        out = f"{out} {s}" if out else s
+    return out or t[:n - 1].rsplit(" ", 1)[0] + "…"
+
+
 def display_name(citation_name):
     """'Irrgang, Claudio' -> 'Claudio Irrgang'; a name without a comma is returned unchanged."""
     if "," not in citation_name:
@@ -511,7 +540,7 @@ def contact_page(cfg, papers):
 <script>var s=new URLSearchParams(location.search).get("paper");if(s){{var o=document.getElementById("subject").options;for(var i=0;i<o.length;i++)if(o[i].text==="Comment on: "+s)o[i].selected=true;}}</script>
 </article>"""
     base = cfg["base_url"].rstrip("/")
-    return page(cfg, f"Contact | {cfg['name']}", body, "../", "", f"Contact {cfg['name']}.", base + "/contact/")
+    return page(cfg, f"Contact | {cfg['name']}", body, "../", "", f"Send {cfg['name']} a message or a comment about one of the papers.", base + "/contact/")
 
 
 def lic_line(p):
@@ -687,8 +716,8 @@ def paper_page(cfg, p, prev=None, nxt=None):
 <pre class="bib">{esc(bib)}</pre>
 {note}{refs_html(p)}{lic}{kw}</article>
 {pager_html(prev, nxt)}"""
-    return page(cfg, f"{p['title']} | {cfg['name']}", body, "../../", head,
-                plain(p["abstract_txt"], 300), url, prev, nxt)
+    return page(cfg, title_tag(p["title"], cfg["name"]), body, "../../", head,
+                snippet(p["abstract_txt"]), url, prev, nxt)
 
 
 RESERVED_SLUGS = {"papers", "contact", "img", "index", "404"}
@@ -1043,6 +1072,11 @@ def check(root):
         if f'<link rel="canonical" href="{url}">' not in t:
             probs.append(f"{p['slug']}: canonical link wrong")
         m = re.search(r"<title>([^<]*)</title>", t)
+        if m and len(html.unescape(m.group(1))) > TITLE_MAX:
+            probs.append(f"{p['slug']}: <title> is {len(html.unescape(m.group(1)))} characters (limit {TITLE_MAX})")
+        md = re.search(r'<meta name="description" content="([^"]*)"', t)
+        if md and len(html.unescape(md.group(1))) > DESC_MAX:      # a short abstract is the author's text
+            probs.append(f"{p['slug']}: meta description is {len(html.unescape(md.group(1)))} characters (limit {DESC_MAX})")
         if m:
             if m.group(1) in titles:
                 probs.append(f"{p['slug']}: duplicate <title> with {titles[m.group(1)]}")
@@ -1067,8 +1101,8 @@ def check(root):
         if f"<loc>{base}/{g['slug']}/</loc>" not in sitemap:
             probs.append(f"page {g['slug']}: not in sitemap")
         d = g.get("description", "")
-        if d and not 25 <= len(d) <= 160:
-            probs.append(f"page {g['slug']}: description is {len(d)} characters (Bing and Google want 25-160)")
+        if d and not DESC_MIN <= len(d) <= DESC_MAX:
+            probs.append(f"page {g['slug']}: description is {len(d)} characters (Bing and Google want {DESC_MIN}-{DESC_MAX})")
         if g.get("paper") and f'href="{g["slug"]}/"' not in home:
             probs.append(f"page {g['slug']}: not linked from the home page")
     if cfg.get("contact"):
