@@ -14,7 +14,7 @@ CP uses the [mathematics of spacetime](https://en.wikipedia.org/wiki/Spacetime) 
 
 ## One present, one history
 
-Back to the star. Suppose the universe keeps expanding as we presently believe, with a positive [cosmological constant](https://en.wikipedia.org/wiki/Cosmological_constant). Then some galaxies drift so far away that they stay out of contact with us forever. Their history and ours still trace back to the same [Big Bang](https://en.wikipedia.org/wiki/Big_Bang), and for CP that shared beginning is what counts. The star is real now, just as the Earth is.
+Back to the star. Suppose the universe keeps expanding as we presently believe, with a positive [cosmological constant](https://en.wikipedia.org/wiki/Cosmological_constant). Then some galaxies drift so far away that they stay out of contact with us forever. Their history and ours still trace back to the same [Big Bang](https://en.wikipedia.org/wiki/Big_Bang), and for CP that shared beginning is what makes everything share the present, a membership in the same now. The star is real now, just as the Earth is.
 
 CP calls that shared region a domain of common origin. Each one has exactly one real present.
 
