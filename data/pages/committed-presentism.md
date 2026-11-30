@@ -6,11 +6,11 @@ CP is a theory of time and quantum mechanics, with an account of what is true ab
 
 ## Only the present exists
 
-In the philosophy of time, presentism is the view that only present things exist. Past things have existed, and some things will exist, but only present things exist now. Committed Presentism is presentism put into the language of physics. On CP, the present is everything there is. That means matter, fields, the shape of space, and every record and trace you could ever find. Earlier moments are gone. Later ones belong to the open future.
+In the philosophy of time, presentism is the view that only present things exist. Past things have existed, and some things will exist, but only present things exist now. Committed Presentism is presentism put into the language of physics. On CP, the present is everything there is. The present holds matter, fields, the shape of space, and every record and trace you could ever find. Earlier moments are gone. Later ones belong to the open future.
 
-The present also unfolds (CP calls this becoming). In CP, this is a starting point (a primitive posit). Clocks belong to the present, and they keep time exactly as relativity says they should.
+The present also unfolds (CP calls this becoming). In CP, this is a starting point (a primitive posit). Clocks belong to the present, and they keep time as relativity says they should.
 
-CP uses the mathematics of spacetime just as relativity does. The geometry describes how the present unfolds under the laws of physics. What CP rejects is the idea that every event in that picture, past and future included, is equally real.
+CP uses the mathematics of spacetime just as relativity does. The geometry describes how the present unfolds under the laws of physics. CP rejects the idea that every event in that picture, past and future included, is equally real.
 
 ## One present, one history
 
@@ -22,11 +22,11 @@ Relativity leaves open which distant events are happening now. CP has to add tha
 
 ## What about quantum mechanics?
 
-There is one physical world. The quantum state is part of the law that says how that world changes. It works like a rule (nomic structure). The alternatives it describes are possibilities, all within this one world. What we observe are the values of real physical quantities, and their law deals in probabilities. So the future stays open wherever the law allows more than one outcome.
+There is one physical world. The quantum state is part of the law that says how that world changes. The quantum state works like a rule (nomic structure). The alternatives it describes are possibilities, all within this one world. What we observe are the values of real physical quantities, and their law deals in probabilities. So the future stays open wherever the law allows more than one outcome.
 
 Measurement is a physical interaction inside a present that is already real.
 
-Does the quantum state collapse? CP leaves that to the specific physical law that fills in the theory's details (a realization). Whatever that law is, it must reproduce the probabilities quantum mechanics predicts for measured results (the Born statistics). The paper builds one realization where the quantum state evolves smoothly the whole time (unitary). It matches quantum mechanics on every observable probability. And the odds of results far away stay the same, whatever you choose to measure here. Two conditions make this work. The real physical quantities must follow those probabilities exactly (quantum equilibrium), and spacetime itself must stay fixed (a fixed background).
+Does the quantum state collapse? CP leaves that to the specific physical law that fills in the theory's details (a realization). Whatever that law is, it must reproduce the probabilities quantum mechanics predicts for measured results (the Born statistics). The paper builds one realization where the quantum state evolves smoothly the whole time (unitary). It matches quantum mechanics on every observable probability. And the odds of results far away stay the same, whatever you choose to measure here. Two conditions make this work. The real physical quantities must match those probabilities (quantum equilibrium), and spacetime itself must stay fixed (a fixed background).
 
 ## What happens to the past?
 
@@ -36,15 +36,15 @@ Here is how CP decides. The paper studies laws that move the world forward one i
 
 CP calls this **custodial truth**. The present keeps track of which past possibilities can still be told apart.
 
-Think of a sandcastle as the tide comes in. A beach with a castle and a bare beach can end up, under the laws of physics, as exactly the same smooth sand. From then on, "there was a castle" is open. It never becomes false.
+Think of a sandcastle as the tide comes in. A beach with a castle and a bare beach can end up, under the laws of physics, as the same smooth sand. From then on, "there was a castle" is open. It never becomes false.
 
 ## The hard lines: questions and answers
 
 **Does the past still exist somewhere?**
-Only the present exists. Each domain of common origin has exactly one real present, and that present is all there is.
+Only the present exists. Each domain of common origin has one real present, and that present is all there is.
 
 **What decides which distant events are happening now?**
-The sequence of "nows" that CP assumes (the cosmic foliation). Relativity leaves open which distant events are simultaneous with us, so CP needs it. It fixes, for every observer alike, which events share the present and the order in which the present unfolds.
+The sequence of "nows" that CP assumes (the cosmic foliation). Relativity leaves open which distant events are simultaneous with us, so CP adds the foliation. The foliation fixes, for every observer alike, which events share the present and the order in which the present unfolds.
 
 **Why does the present unfold?**
 It just does. In CP, unfolding is a basic fact about the world (becoming is primitive). It happens everywhere, observed or unobserved. Even empty, unchanging space unfolds.
@@ -69,5 +69,5 @@ For the version of CP that the paper builds, with spacetime held fixed, both pre
 
 ## Read more
 
-The full paper is *Committed Presentism: Quantum Mechanics, Becoming, and Historical Truth*. It states the axioms and proves the results, each within its stated scope. Its DOI, 10.5281/zenodo.20696244, always points to the newest version.
+The full paper is *Committed Presentism: Quantum Mechanics, Becoming, and Historical Truth*. It states the axioms and proves the results. Its DOI, 10.5281/zenodo.20696244, always points to the newest version.
 
