@@ -901,12 +901,14 @@ def home_page(cfg, papers):
 {''.join(groups)}
 {license_html(cfg, papers)}
 {tools_html(cfg)}"""
-    person = {"@context": "https://schema.org", "@type": "Person", "name": cfg["name"], "url": base + "/"}
+    person = {"@type": "Person", "@id": base + "/#person", "name": cfg["name"], "url": base + "/"}
     same = ([f"https://orcid.org/{cfg['orcid']}"] if cfg.get("orcid") else []) + \
         [x["url"] for x in cfg.get("profiles", [])]
     if same:
         person["sameAs"] = same
-    head = f'<script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>\n'
+    site = {"@type": "WebSite", "name": cfg["name"], "url": base + "/", "author": {"@id": base + "/#person"}}
+    ld = {"@context": "https://schema.org", "@graph": [site, person]}
+    head = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
     desc = cfg.get("meta_description", "")
     og = [("og:type", "website"), ("og:url", base + "/"),
           ("og:title", f"{cfg['name']} | {cfg.get('tagline', 'Research papers')}"), ("og:description", desc)]
