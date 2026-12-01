@@ -9,6 +9,8 @@
     "Independent researcher. My work covers the foundations of quantum mechanics and the philosophy of time, and the dynamics of recursive systems in machine learning."
   ],
   "banner": {
+    "medium": "img/banner-800.jpg",
+    "medium_webp": "img/banner-800.webp",
     "small": "img/banner-1200.jpg",
     "large": "img/banner-full.jpg",
     "small_webp": "img/banner-1200.webp",

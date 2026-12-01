@@ -587,11 +587,13 @@ def banner_html(b, prefix=""):
         return ""
     w, h = b.get("width", 2172), b.get("height", 724)
     sizes = 'sizes="(max-width: 44rem) 100vw, 44rem"'
+    mid = f'{prefix}{b["medium"]} 800w, ' if b.get("medium") else ""          # optional 800 px copy
     img = (f'<img src="{prefix}{b["small"]}" '
-           f'srcset="{prefix}{b["small"]} 1200w, {prefix}{b["large"]} {w}w" '
-           f'{sizes} width="{w}" height="{h}" alt="{esc(b["alt"])}">')
+           f'srcset="{mid}{prefix}{b["small"]} 1200w, {prefix}{b["large"]} {w}w" '
+           f'{sizes} width="{w}" height="{h}" fetchpriority="high" alt="{esc(b["alt"])}">')
     if b.get("small_webp") and b.get("large_webp"):
-        src = (f'<source type="image/webp" srcset="{prefix}{b["small_webp"]} 1200w, '
+        mid = f'{prefix}{b["medium_webp"]} 800w, ' if b.get("medium_webp") else ""
+        src = (f'<source type="image/webp" srcset="{mid}{prefix}{b["small_webp"]} 1200w, '
                f'{prefix}{b["large_webp"]} {w}w" {sizes}>')
         img = f"<picture>{src}{img}</picture>"
     if b.get("link"):                             # a flagship banner opens its paper
