@@ -531,7 +531,7 @@ def contact_page(cfg, papers):
 <h1>Contact the author</h1>
 <p>Questions, comments on a paper, or corrections are welcome. Messages are forwarded to {esc(cfg['name'])}.</p>
 <form class="contact" action="{esc(action)}" method="POST">
-{hidden}<input type="checkbox" name="{svc['honeypot']}" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+{hidden}<input type="checkbox" name="{svc['honeypot']}" class="hp" tabindex="-1" aria-hidden="true">
 <label>Your name<input name="name" required autocomplete="name"></label>
 <label>Your email<input name="email" type="email" required autocomplete="email"></label>
 <label>Subject<select name="subject" id="subject">{options}</select></label>
