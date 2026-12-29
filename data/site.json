@@ -165,10 +165,6 @@
     {
       "name": "OpenAlex",
       "url": "https://openalex.org/A5129073459"
-    },
-    {
-      "name": "Academia.edu",
-      "url": "https://independent.academia.edu/CI249"
     }
   ],
   "favicon": true,
